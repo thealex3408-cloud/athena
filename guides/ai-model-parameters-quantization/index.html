@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI model sizes explained: parameters, quantization, context window | Athena</title>
+<meta name="description" content="What 9B, Q4_K_M, GGUF and 32K context mean, how they decide a model's quality, speed and memory use, and how to pick the right version for your PC.">
+<link rel="canonical" href="https://athena.aegispocketlabs.com/guides/ai-model-parameters-quantization/">
+<link rel="alternate" hreflang="en" href="https://athena.aegispocketlabs.com/guides/ai-model-parameters-quantization/">
+<link rel="alternate" hreflang="ru" href="https://athena.aegispocketlabs.com/ru/guides/ai-model-parameters-quantization/">
+<link rel="alternate" hreflang="x-default" href="https://athena.aegispocketlabs.com/guides/ai-model-parameters-quantization/">
+<link rel="icon" href="../../icon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#0d0d0f">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Athena">
+<meta property="og:title" content="AI model sizes explained: parameters, quantization, context window | Athena">
+<meta property="og:description" content="What 9B, Q4_K_M, GGUF and 32K context mean, how they decide a model's quality, speed and memory use, and how to pick the right version for your PC.">
+<meta property="og:url" content="https://athena.aegispocketlabs.com/guides/ai-model-parameters-quantization/">
+<meta property="og:image" content="https://athena.aegispocketlabs.com/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"How to read an AI model's name: parameters, quantization and context, explained","description":"What 9B, Q4_K_M, GGUF and 32K context mean, how they decide a model's quality, speed and memory use, and how to pick the right version for your PC.","dateModified":"2026-12-22","mainEntityOfPage":"https://athena.aegispocketlabs.com/guides/ai-model-parameters-quantization/","inLanguage":"en","author":{"@type":"Organization","name":"Aegis Pocket Labs","url":"https://athena.aegispocketlabs.com/"},"publisher":{"@type":"Organization","name":"Aegis Pocket Labs"}}</script>
+<style>
+:root{color-scheme:dark;--bg:#0d0d0f;--bg2:#121214;--card:#161618;--line:#27272c;--ink:#f3f1ee;--mute:#a9a6a1;--dim:#908d88;--ember:#f29a5c;--gold:#ffd9a8;--deep:#d9653a;--ok:#8fd49a}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.7 Onest,"Segoe UI",system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+a{color:var(--gold);text-underline-offset:3px}
+a:focus-visible{outline:2px solid var(--gold);outline-offset:3px;border-radius:4px}
+img,svg{max-width:100%}
+
+/* the same bar as on the main page */
+nav{position:sticky;top:0;z-index:20;background:#0d0d0fd1;background:color-mix(in srgb,var(--bg) 82%,transparent);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border-bottom:1px solid #1e1e22}
+nav .in{display:flex;align-items:center;gap:24px;height:64px;padding-inline:max(5vw,16px);max-width:calc(1180px + 10vw);margin-inline:auto}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;font-weight:700;font-size:18px;letter-spacing:-.01em;color:var(--ink)}
+.logo svg{width:30px;height:30px}
+.links{display:flex;gap:24px;margin-left:auto;font-size:15px}
+.links a{text-decoration:none;color:var(--mute)}.links a:hover,.links a[aria-current]{color:var(--ink)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;height:50px;padding:0 24px;border-radius:12px;text-decoration:none;font:600 16px Onest,"Segoe UI",sans-serif;white-space:nowrap;transition:transform .15s,filter .15s}
+.btn:active{transform:scale(.98)}
+.buy{background:linear-gradient(180deg,#f7a86e,#e8824a);color:#1d0f07;box-shadow:0 1px 0 #ffffff55 inset,0 10px 30px -12px #f29a5c}
+.buy:hover{filter:brightness(1.07)}
+.ghost{background:#ffffff0a;color:var(--ink);border:1px solid var(--line)}.ghost:hover{background:#ffffff12}
+nav .buy{height:40px;padding:0 16px;font-size:15px;flex:none}
+@media(max-width:720px){.links{display:none}nav .buy{margin-left:auto}}
+
+/* the head of the article: a warm glow behind the title, like the main page's first screen */
+.hero{position:relative;padding:clamp(40px,6vw,76px) max(5vw,16px) clamp(28px,4vw,44px);overflow:hidden;border-bottom:1px solid #1a1a1e}
+.hero::before{content:"";position:absolute;inset:-40% -10% auto;height:520px;background:radial-gradient(60% 60% at 50% 40%,#f29a5c26,#f29a5c0a 45%,transparent 70%);pointer-events:none}
+.hero .in{position:relative;max-width:860px;margin-inline:auto}
+.crumbs{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:14px;color:var(--dim);margin-bottom:18px}
+.crumbs a{color:var(--mute);text-decoration:none}.crumbs a:hover{color:var(--ink)}
+.tag{display:inline-block;font-size:12.5px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--ember);border:1px solid #f29a5c40;background:#f29a5c12;border-radius:99px;padding:4px 12px;margin-bottom:16px}
+h1{font-size:clamp(30px,4.4vw,48px);line-height:1.12;letter-spacing:-.02em;font-weight:600;margin:0 0 16px}
+.byline{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;color:var(--dim);font-size:14.5px}
+.byline svg{width:22px;height:22px;flex:none}
+.byline span{display:inline-flex;align-items:center;gap:8px}
+
+.wrap{max-width:calc(860px + 2 * max(5vw,16px));margin-inline:auto;padding:clamp(26px,4vw,44px) max(5vw,16px) 80px}
+/* what is on the page */
+.toc{border:1px solid var(--line);background:var(--bg2);border-radius:16px;padding:16px 20px;margin-bottom:34px}
+.toc b{display:block;font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--dim);margin-bottom:8px}
+.toc ol{margin:0;padding-left:22px;columns:2;column-gap:32px;font-size:15.5px}
+.toc li{margin:3px 0;break-inside:avoid;color:var(--dim)}
+.toc a{color:var(--mute);text-decoration:none}.toc a:hover{color:var(--gold)}
+@media(max-width:640px){.toc ol{columns:1}}
+
+article h2{font-size:clamp(23px,2.6vw,29px);line-height:1.25;letter-spacing:-.015em;font-weight:600;margin:52px 0 12px;padding-top:6px}
+article h2::before{content:"";display:block;width:44px;height:3px;border-radius:3px;background:linear-gradient(90deg,var(--ember),var(--gold));margin-bottom:16px}
+article h3{font-size:19px;line-height:1.35;font-weight:600;margin:28px 0 6px;color:var(--ink)}
+article p,article li{color:#d6d3ce}
+article p{margin:12px 0}
+article li{margin:7px 0}
+article li::marker{color:var(--ember)}
+article b{color:var(--ink);font-weight:600}
+.lead{font-size:clamp(18px,1.7vw,20.5px);line-height:1.6;color:#e9e6e1;margin-top:0}
+ul,ol{padding-left:24px}
+code{background:#1c1c20;border:1px solid #2a2a30;border-radius:7px;padding:2px 7px;font:14.5px Consolas,"Cascadia Mono",monospace;color:#ffe2bd;white-space:nowrap}
+.card{border:1px solid #3a2a1e;background:linear-gradient(180deg,#1b1613,#151414);border-radius:16px;padding:18px 22px;margin:22px 0;position:relative}
+.card::before{content:"";position:absolute;left:0;top:18px;bottom:18px;width:3px;border-radius:3px;background:linear-gradient(180deg,var(--gold),var(--deep))}
+.card p{margin:4px 0}
+.tw{overflow-x:auto;margin:20px 0;border:1px solid var(--line);border-radius:16px;background:var(--bg2)}
+table{border-collapse:collapse;width:100%;font-size:15.5px;min-width:560px}
+th,td{padding:12px 14px;text-align:left;vertical-align:top;color:#d6d3ce;border-bottom:1px solid #1f1f24}
+tr:last-child td{border-bottom:0}
+thead th{background:#18181b;color:var(--ink);font-weight:600;font-size:14.5px;border-bottom:1px solid var(--line);position:sticky;top:0}
+tbody td:first-child{color:var(--ink);font-weight:500}
+tbody tr:hover td{background:#ffffff05}
+td.y{color:var(--ok);font-weight:500}td.n{color:var(--dim)}
+/* the column of the product this site is about */
+table.cmp th:last-child,table.cmp td:last-child{background:#f29a5c0d;border-left:1px solid #f29a5c33}
+table.cmp thead th:last-child{color:var(--gold)}
+
+/* the offer at the end */
+.cta{display:grid;grid-template-columns:1.05fr .95fr;gap:0;border:1px solid #4a3220;background:linear-gradient(135deg,#221812,#15130f 60%);border-radius:22px;margin:56px 0 0;overflow:hidden;box-shadow:0 30px 80px -50px #f29a5c}
+.cta .t{padding:28px 30px}
+.cta h2{margin:0 0 10px;font-size:25px;line-height:1.25;letter-spacing:-.015em;font-weight:600}
+.cta h2::before{content:none}
+.cta p{color:#d6d3ce;margin:0 0 6px;font-size:16px}
+.cta ul{list-style:none;padding:0;margin:14px 0 20px;display:grid;gap:7px;font-size:15.5px;color:#d6d3ce}
+.cta li{display:flex;gap:9px;align-items:flex-start}
+.cta li svg{width:18px;height:18px;flex:none;margin-top:5px;color:var(--ok)}
+.cta .row{display:flex;flex-wrap:wrap;gap:10px}
+.cta .pic{position:relative;min-height:240px;border-left:1px solid #3a281b;background:#0f0f11}
+.cta .pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:left top}
+@media(max-width:760px){.cta{grid-template-columns:1fr}.cta .pic{min-height:210px;border-left:0;border-top:1px solid #3a281b}}
+
+.more{margin-top:46px}
+.more>b{display:block;font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--dim);margin-bottom:12px}
+.more .g{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}
+.more a{display:block;border:1px solid var(--line);background:var(--card);border-radius:14px;padding:14px 16px;text-decoration:none;color:var(--ink);font-weight:500;line-height:1.4;transition:border-color .15s,transform .15s}
+.more a:hover{border-color:#f29a5c66;transform:translateY(-2px)}
+.more a small{display:block;color:var(--dim);font-weight:400;font-size:14px;margin-top:4px}
+footer{border-top:1px solid #1a1a1e;margin-top:60px;padding:26px max(5vw,16px) 40px;color:var(--dim);font-size:14.5px;text-align:center}
+footer a{color:var(--mute)}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFD9A8"/><stop offset=".55" stop-color="#F29A5C"/><stop offset="1" stop-color="#D9653A"/></linearGradient>
+<radialGradient id="c"><stop offset="0" stop-color="#FFF6E8"/><stop offset=".45" stop-color="#FFC98A"/><stop offset="1" stop-color="#F08A4B" stop-opacity="0"/></radialGradient>
+<linearGradient id="o" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#F29A5C" stop-opacity="0"/><stop offset=".5" stop-color="#FFD9A8"/><stop offset="1" stop-color="#F29A5C" stop-opacity="0"/></linearGradient>
+<symbol id="mark" viewBox="0 0 100 100"><path d="M14 46 A 38 38 0 0 1 86 46" fill="none" stroke="url(#o)" stroke-width="3.2" stroke-linecap="round"/><path d="M27 80 L50 30 L73 80" fill="none" stroke="url(#g)" stroke-width="8.5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="50" cy="62" r="15" fill="url(#c)"/><circle cx="50" cy="62" r="5.2" fill="#FFF6E8"/></symbol>
+<symbol id="ok" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+</defs></svg>
+
+<nav>
+  <div class="in">
+    <a class="logo" href="../../" aria-label="Athena"><svg><use href="#mark"/></svg>Athena</a>
+    <div class="links">
+      <a href="../../#features">Features</a>
+      <a href="../../#devices">Your PC</a>
+      <a href="../../#price">Price</a>
+      <a href="../" aria-current="page">Guides</a>
+    </div>
+    <a class="btn buy" href="../../#buy">Get Athena</a>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="in">
+    <div class="crumbs"><a href="../../">Athena</a><span>/</span><a href="../">Guides</a></div>
+    <span class="tag">Explainer</span>
+    <h1>How to read an AI model's name: parameters, quantization and context, explained</h1>
+    <div class="byline"><span><svg><use href="#mark"/></svg>Aegis Pocket Labs, the maker of Athena</span><span>Updated 2026-12-22</span><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>5 min read</span></div>
+  </div>
+</header>
+
+<div class="wrap">
+<div class="toc" role="navigation" aria-label="On this page"><b>On this page</b><ol><li><a href="#parameters-the-size-of-the-brain">Parameters: the size of the "brain"</a></li><li><a href="#quantization-compressing-the-model">Quantization: compressing the model</a></li><li><a href="#how-much-memory-a-model-needs">How much memory a model needs</a></li><li><a href="#context-window-how-much-it-can-keep-in-mind">Context window: how much it can keep in mind</a></li><li><a href="#other-labels-you-will-meet">Other labels you will meet</a></li><li><a href="#reading-a-name-start-to-finish">Reading a name, start to finish</a></li><li><a href="#how-to-choose-in-three-steps">How to choose, in three steps</a></li></ol></div>
+<article>
+<p class="lead">A model file is called something like <code>Qwen3.5-9B-Q4_K_M.gguf</code>. Every part of that name tells you something: how capable the model is, how much memory it needs and how fast it will run. This page decodes it.</p>
+
+<h2 id="parameters-the-size-of-the-brain">Parameters: the size of the "brain"</h2>
+<p>A language model is, physically, a very long list of numbers. Each number is a <b>parameter</b> (also called a weight): a tiny setting that was adjusted during training. Together they hold everything the model knows about language and the world.</p>
+<p>The count is given in billions and written with a B: <b>4B</b> is four billion parameters, <b>27B</b> twenty-seven billion.</p>
+<ul>
+<li><b>More parameters, more capacity.</b> Larger models hold more knowledge, follow longer chains of reasoning and make fewer silly mistakes.</li>
+<li><b>But size is not everything.</b> How a model was designed and trained matters as much. A well-trained 9B model from this year usually beats a 30B model from a few years ago.</li>
+<li><b>More parameters, more memory and less speed.</b> Every parameter has to be stored and used for every word the model writes.</li>
+</ul>
+<div class="tw"><table>
+<thead><tr><th>Size</th><th>What it is good for</th></tr></thead>
+<tbody>
+<tr><td>1–4B</td><td>Quick answers, summaries, simple questions; runs on almost anything</td></tr>
+<tr><td>7–9B</td><td>A solid everyday assistant: writing, translation, explanations, light coding</td></tr>
+<tr><td>12–14B</td><td>Better reasoning and longer texts</td></tr>
+<tr><td>20–35B</td><td>Complex tasks, serious coding, working with tools</td></tr>
+<tr><td>70B and above</td><td>Close to the big cloud models; needs workstation hardware</td></tr>
+</tbody></table></div>
+
+<h2 id="quantization-compressing-the-model">Quantization: compressing the model</h2>
+<p>As trained, each parameter is stored very precisely, in 16 or 32 bits. That precision is mostly wasted: a model works almost as well when its numbers are rounded. <b>Quantization</b> is that rounding — storing each parameter in fewer bits so the file is several times smaller.</p>
+<p>The label in the file name tells you how far it went:</p>
+<div class="tw"><table>
+<thead><tr><th>Label</th><th>Bits per parameter, roughly</th><th>Size next to the original</th><th>Quality</th></tr></thead>
+<tbody>
+<tr><td>F16 / FP16</td><td>16</td><td>Full size</td><td>The original</td></tr>
+<tr><td>Q8</td><td>8</td><td>About half</td><td>Practically identical</td></tr>
+<tr><td>Q6</td><td>6</td><td>About 40%</td><td>Very close</td></tr>
+<tr><td>Q5</td><td>5</td><td>About a third</td><td>Close</td></tr>
+<tr><td>Q4 (for example Q4_K_M)</td><td>4–5</td><td>Under a third</td><td>Slight loss; the usual choice</td></tr>
+<tr><td>Q3</td><td>3</td><td>About a fifth</td><td>Noticeably weaker</td></tr>
+<tr><td>Q2</td><td>2</td><td>About an eighth</td><td>Often poor; a last resort</td></tr>
+</tbody></table></div>
+<p>The letters after the number (<code>K_M</code>, <code>K_S</code>, <code>K_L</code>) are variants of the method: S is a little smaller, L a little better, M the middle.</p>
+<p><b>Q4 is the sweet spot</b> for most people: about a quarter to a third of the original size with a loss that is hard to notice in everyday use.</p>
+
+<h3>A bigger model compressed, or a smaller one intact?</h3>
+<p>If you have to choose between a larger model at Q4 and a smaller one at Q8 that take the same memory, <b>the larger model at Q4 is almost always better</b>. Parameters matter more than precision — down to about Q4. Below that the damage grows quickly, and a Q2 of a large model is usually worse than a Q4 of the next size down.</p>
+
+<h2 id="how-much-memory-a-model-needs">How much memory a model needs</h2>
+<p>You can estimate it yourself:</p>
+<div class="card"><p><b>File size ≈ parameters (in billions) × bits per parameter ÷ 8, in gigabytes.</b></p><p>A 9B model at Q4 (about 4.8 bits in practice): 9 × 4.8 ÷ 8 ≈ 5.4 GB. Add 1–2 GB for the conversation itself, and it fits a graphics card with 8 GB.</p></div>
+<p>If the result is more than your video memory, the remainder goes to ordinary memory and the model slows down several times. That is why the right question is not "what is the best model" but "what is the best model that fits".</p>
+
+<h2 id="context-window-how-much-it-can-keep-in-mind">Context window: how much it can keep in mind</h2>
+<p>The <b>context window</b> is the amount of text a model can consider at once: your question, the conversation so far, an attached document and its own answer, all together. It is measured in <b>tokens</b> — pieces of words. In English a token is about three quarters of a word; in languages with longer words, such as Russian or German, a word takes more tokens.</p>
+<ul>
+<li><b>4K–8K tokens</b>: a few pages. Enough for chat, tight for documents.</li>
+<li><b>16K–32K</b>: a long conversation or a document of some dozens of pages.</li>
+<li><b>100K and more</b>: whole books or codebases — if your memory allows.</li>
+</ul>
+<p>Two catches. The window a model <em>supports</em> and the window you actually <em>run</em> it with are different: a larger window needs extra memory, so programs set it lower by default. And when a conversation outgrows the window, the oldest part is dropped or condensed — the model "forgets" how the chat began.</p>
+
+<h2 id="other-labels-you-will-meet">Other labels you will meet</h2>
+<ul>
+<li><b>GGUF.</b> The file format used by most programs for running models on home PCs. One file holds the whole model.</li>
+<li><b>Instruct / Chat.</b> A version tuned to follow instructions and hold a conversation. This is the one you want; a "base" model only continues text.</li>
+<li><b>Vision / multimodal.</b> The model can look at pictures as well as read text. Often needs a second, smaller file alongside.</li>
+<li><b>Thinking / reasoning.</b> The model works through a problem step by step before answering. Slower, noticeably better on hard questions.</li>
+<li><b>Active parameters (for example "35B-A3B").</b> Some models are built from many specialised parts and use only a few for each word. Such a model needs memory for all 35 billion parameters but runs almost as fast as a 3B one.</li>
+<li><b>Coder.</b> Trained mainly on programming. Better at code, usually weaker at everything else.</li>
+</ul>
+
+<h2 id="reading-a-name-start-to-finish">Reading a name, start to finish</h2>
+<p>Take <code>Qwen3.5-9B-Instruct-Q4_K_M.gguf</code>:</p>
+<ul>
+<li><b>Qwen3.5</b> — the model family and its generation. Newer generations are better at the same size.</li>
+<li><b>9B</b> — nine billion parameters: a capable everyday model.</li>
+<li><b>Instruct</b> — made for conversation and instructions.</li>
+<li><b>Q4_K_M</b> — compressed to about 4.8 bits per parameter, the usual balanced choice.</li>
+<li><b>.gguf</b> — a single file that local programs can load.</li>
+</ul>
+<p>Estimated size: 9 × 4.8 ÷ 8 ≈ 5.4 GB. It will run fast on a graphics card with 8 GB.</p>
+
+<h2 id="how-to-choose-in-three-steps">How to choose, in three steps</h2>
+<ol>
+<li><b>Find your video memory</b> (Task Manager → Performance → GPU → dedicated memory).</li>
+<li><b>Pick the newest model family</b> you can find in a size whose Q4 file is 1–2 GB smaller than that memory.</li>
+<li><b>Try it on your own tasks.</b> If it is fast and good enough, stop. If it is slow, go one size down; if there is room to spare, one size up.</li>
+</ol>
+<p>More on hardware in our guide on <a href="../graphics-card-for-local-ai/">graphics cards for local AI</a>, and on judging quality in <a href="../how-ai-models-are-measured/">how AI models are measured</a>.</p>
+
+</article>
+
+<section class="cta" aria-label="Athena">
+  <div class="t">
+    <h2>The short way: one installer</h2>
+    <p>Athena sets all of this up for you on Windows and puts it behind one chat window.</p>
+    <ul><li><svg><use href="#ok"/></svg>Checks your hardware and installs models that fit</li><li><svg><use href="#ok"/></svg>Chat, photos, pictures, video, music, voice, documents</li><li><svg><use href="#ok"/></svg>Works offline; no account, nothing leaves your PC</li><li><svg><use href="#ok"/></svg>US$10 once, no subscription</li></ul>
+    <div class="row"><a class="btn buy" href="../../#buy">Get Athena · $10</a><a class="btn ghost" href="../../">See how it works</a></div>
+  </div>
+  <div class="pic"><img src="../../img/app-chat.jpg" alt="Athena answering a question with web search on a Windows PC" width="1200" height="750" loading="lazy"></div>
+</section>
+
+<div class="more">
+<b>More guides</b>
+<div class="g"><a href="../how-ai-models-are-measured/">How AI models are measured: speed, benchmarks, and what the numbers do not tell you<small>5 min read</small></a><a href="../run-ai-locally-on-windows/">How to run AI locally on a Windows PC<small>5 min read</small></a><a href="../graphics-card-for-local-ai/">What graphics card do you need for local AI?<small>4 min read</small></a><a href="../">All guides<small>The full list</small></a></div>
+</div>
+</div>
+
+<footer>Questions or a correction? <a href="mailto:support@aegispocketlabs.com">support@aegispocketlabs.com</a> · <a href="../../terms/">Terms, refunds and privacy</a> · <a href="../../">athena.aegispocketlabs.com</a></footer>
+</body>
+</html>
