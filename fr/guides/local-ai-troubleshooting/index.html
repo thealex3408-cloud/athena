@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>IA locale qui ne marche pas ? Lenteur, mémoire, téléchargements | Athena</title>
+<meta name="description" content="IA locale lente, mémoire insuffisante, modèle qui ne se charge pas ou ne se télécharge pas : que faire sur un PC Windows avec Ollama, ComfyUI ou un outil similaire.">
+<link rel="canonical" href="https://athena.aegispocketlabs.com/fr/guides/local-ai-troubleshooting/">
+<link rel="alternate" hreflang="en" href="https://athena.aegispocketlabs.com/guides/local-ai-troubleshooting/">
+<link rel="alternate" hreflang="ru" href="https://athena.aegispocketlabs.com/ru/guides/local-ai-troubleshooting/">
+<link rel="alternate" hreflang="es" href="https://athena.aegispocketlabs.com/es/guides/local-ai-troubleshooting/">
+<link rel="alternate" hreflang="de" href="https://athena.aegispocketlabs.com/de/guides/local-ai-troubleshooting/">
+<link rel="alternate" hreflang="fr" href="https://athena.aegispocketlabs.com/fr/guides/local-ai-troubleshooting/">
+<link rel="alternate" hreflang="x-default" href="https://athena.aegispocketlabs.com/guides/local-ai-troubleshooting/">
+<link rel="icon" href="../../../favicon.ico" sizes="48x48">
+<link rel="icon" href="../../../icon.svg" type="image/svg+xml">
+<link rel="icon" href="../../../icon-192.png" type="image/png" sizes="192x192">
+<link rel="apple-touch-icon" href="../../../apple-touch-icon.png">
+<meta name="theme-color" content="#0d0d0f">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Athena">
+<meta property="og:title" content="IA locale qui ne marche pas ? Lenteur, mémoire, téléchargements | Athena">
+<meta property="og:description" content="IA locale lente, mémoire insuffisante, modèle qui ne se charge pas ou ne se télécharge pas : que faire sur un PC Windows avec Ollama, ComfyUI ou un outil similaire.">
+<meta property="og:url" content="https://athena.aegispocketlabs.com/fr/guides/local-ai-troubleshooting/">
+<meta property="og:image" content="https://athena.aegispocketlabs.com/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="../../../fonts/onest-latin.woff2" as="font" type="font/woff2" crossorigin>
+<style>@font-face{font-family:"Onest";font-style:normal;font-weight:400 700;font-display:swap;src:url(../../../fonts/onest-cyrillic-ext.woff2) format("woff2");unicode-range:U+0460-052F,U+1C80-1C8A,U+20B4,U+2DE0-2DFF,U+A640-A69F,U+FE2E-FE2F}@font-face{font-family:"Onest";font-style:normal;font-weight:400 700;font-display:swap;src:url(../../../fonts/onest-cyrillic.woff2) format("woff2");unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}@font-face{font-family:"Onest";font-style:normal;font-weight:400 700;font-display:swap;src:url(../../../fonts/onest-latin-ext.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF}@font-face{font-family:"Onest";font-style:normal;font-weight:400 700;font-display:swap;src:url(../../../fonts/onest-latin.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}</style>
+<script type="application/ld+json">[{"@context":"https://schema.org","@type":"Article","headline":"Ton IA locale ne marche pas ? Les problèmes courants et leurs solutions","description":"IA locale lente, mémoire insuffisante, modèle qui ne se charge pas ou ne se télécharge pas : que faire sur un PC Windows avec Ollama, ComfyUI ou un outil similaire.","dateModified":"2026-12-22","mainEntityOfPage":"https://athena.aegispocketlabs.com/fr/guides/local-ai-troubleshooting/","inLanguage":"fr","image":"https://athena.aegispocketlabs.com/og.png","author":{"@type":"Organization","name":"Aegis Pocket Labs","url":"https://athena.aegispocketlabs.com/"},"publisher":{"@type":"Organization","name":"Aegis Pocket Labs","logo":{"@type":"ImageObject","url":"https://athena.aegispocketlabs.com/icon-512.png"}}},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Athena","item":"https://athena.aegispocketlabs.com/fr/"},{"@type":"ListItem","position":2,"name":"Guides","item":"https://athena.aegispocketlabs.com/fr/guides/"},{"@type":"ListItem","position":3,"name":"Ton IA locale ne marche pas ? Les problèmes courants et leurs solutions","item":"https://athena.aegispocketlabs.com/fr/guides/local-ai-troubleshooting/"}]}]</script>
+<style>
+:root{color-scheme:dark;--bg:#0d0d0f;--bg2:#121214;--card:#161618;--line:#27272c;--ink:#f3f1ee;--mute:#a9a6a1;--dim:#908d88;--ember:#f29a5c;--gold:#ffd9a8;--deep:#d9653a;--ok:#8fd49a}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.7 Onest,"Segoe UI",system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+a{color:var(--gold);text-underline-offset:3px}
+a:focus-visible{outline:2px solid var(--gold);outline-offset:3px;border-radius:4px}
+img,svg{max-width:100%}
+
+/* the same bar as on the main page */
+nav{position:sticky;top:0;z-index:20;background:#0d0d0fd1;background:color-mix(in srgb,var(--bg) 82%,transparent);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border-bottom:1px solid #1e1e22}
+nav .in{display:flex;align-items:center;gap:24px;height:64px;padding-inline:max(5vw,16px);max-width:calc(1180px + 10vw);margin-inline:auto}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;font-weight:700;font-size:18px;letter-spacing:-.01em;color:var(--ink)}
+.logo svg{width:30px;height:30px}
+.links{display:flex;gap:24px;margin-left:auto;font-size:15px}
+.links a{text-decoration:none;color:var(--mute)}.links a:hover,.links a[aria-current]{color:var(--ink)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;height:50px;padding:0 24px;border-radius:12px;text-decoration:none;font:600 16px Onest,"Segoe UI",sans-serif;white-space:nowrap;transition:transform .15s,filter .15s}
+.btn:active{transform:scale(.98)}
+.buy{background:linear-gradient(180deg,#f7a86e,#e8824a);color:#1d0f07;box-shadow:0 1px 0 #ffffff55 inset,0 10px 30px -12px #f29a5c}
+.buy:hover{filter:brightness(1.07)}
+.ghost{background:#ffffff0a;color:var(--ink);border:1px solid var(--line)}.ghost:hover{background:#ffffff12}
+nav .buy{height:40px;padding:0 16px;font-size:15px;flex:none}
+@media(max-width:720px){.links{display:none}nav .buy{margin-left:auto}}
+
+/* the head of the article: a warm glow behind the title, like the main page's first screen */
+.hero{position:relative;padding:clamp(40px,6vw,76px) max(5vw,16px) clamp(28px,4vw,44px);overflow:hidden;border-bottom:1px solid #1a1a1e}
+.hero::before{content:"";position:absolute;inset:-40% -10% auto;height:520px;background:radial-gradient(60% 60% at 50% 40%,#f29a5c26,#f29a5c0a 45%,transparent 70%);pointer-events:none}
+.hero .in{position:relative;max-width:860px;margin-inline:auto}
+.crumbs{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:14px;color:var(--dim);margin-bottom:18px}
+.crumbs a{color:var(--mute);text-decoration:none}.crumbs a:hover{color:var(--ink)}
+.tag{display:inline-block;font-size:12.5px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--ember);border:1px solid #f29a5c40;background:#f29a5c12;border-radius:99px;padding:4px 12px;margin-bottom:16px}
+h1{font-size:clamp(30px,4.4vw,48px);line-height:1.12;letter-spacing:-.02em;font-weight:600;margin:0 0 16px}
+.byline{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;color:var(--dim);font-size:14.5px}
+.byline svg{width:22px;height:22px;flex:none}
+.byline span{display:inline-flex;align-items:center;gap:8px}
+
+.wrap{max-width:calc(860px + 2 * max(5vw,16px));margin-inline:auto;padding:clamp(26px,4vw,44px) max(5vw,16px) 80px}
+/* what is on the page */
+.toc{border:1px solid var(--line);background:var(--bg2);border-radius:16px;padding:16px 20px;margin-bottom:34px}
+.toc b{display:block;font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--dim);margin-bottom:8px}
+.toc ol{margin:0;padding-left:22px;columns:2;column-gap:32px;font-size:15.5px}
+.toc li{margin:3px 0;break-inside:avoid;color:var(--dim)}
+.toc a{color:var(--mute);text-decoration:none}.toc a:hover{color:var(--gold)}
+@media(max-width:640px){.toc ol{columns:1}}
+
+article h2{font-size:clamp(23px,2.6vw,29px);line-height:1.25;letter-spacing:-.015em;font-weight:600;margin:52px 0 12px;padding-top:6px}
+article h2::before{content:"";display:block;width:44px;height:3px;border-radius:3px;background:linear-gradient(90deg,var(--ember),var(--gold));margin-bottom:16px}
+article h3{font-size:19px;line-height:1.35;font-weight:600;margin:28px 0 6px;color:var(--ink)}
+article p,article li{color:#d6d3ce}
+article p{margin:12px 0}
+article li{margin:7px 0}
+article li::marker{color:var(--ember)}
+article b{color:var(--ink);font-weight:600}
+.lead{font-size:clamp(18px,1.7vw,20.5px);line-height:1.6;color:#e9e6e1;margin-top:0}
+ul,ol{padding-left:24px}
+code{background:#1c1c20;border:1px solid #2a2a30;border-radius:7px;padding:2px 7px;font:14.5px Consolas,"Cascadia Mono",monospace;color:#ffe2bd;white-space:nowrap}
+.card{border:1px solid #3a2a1e;background:linear-gradient(180deg,#1b1613,#151414);border-radius:16px;padding:18px 22px;margin:22px 0;position:relative}
+.card::before{content:"";position:absolute;left:0;top:18px;bottom:18px;width:3px;border-radius:3px;background:linear-gradient(180deg,var(--gold),var(--deep))}
+.card p{margin:4px 0}
+.tw{overflow-x:auto;margin:20px 0;border:1px solid var(--line);border-radius:16px;background:var(--bg2)}
+table{border-collapse:collapse;width:100%;font-size:15.5px;min-width:560px}
+th,td{padding:12px 14px;text-align:left;vertical-align:top;color:#d6d3ce;border-bottom:1px solid #1f1f24}
+tr:last-child td{border-bottom:0}
+thead th{background:#18181b;color:var(--ink);font-weight:600;font-size:14.5px;border-bottom:1px solid var(--line);position:sticky;top:0}
+tbody td:first-child{color:var(--ink);font-weight:500}
+tbody tr:hover td{background:#ffffff05}
+td.y{color:var(--ok);font-weight:500}td.n{color:var(--dim)}
+/* the column of the product this site is about */
+table.cmp th:last-child,table.cmp td:last-child{background:#f29a5c0d;border-left:1px solid #f29a5c33}
+table.cmp thead th:last-child{color:var(--gold)}
+
+/* the offer at the end */
+.cta{display:grid;grid-template-columns:1.05fr .95fr;gap:0;border:1px solid #4a3220;background:linear-gradient(135deg,#221812,#15130f 60%);border-radius:22px;margin:56px 0 0;overflow:hidden;box-shadow:0 30px 80px -50px #f29a5c}
+.cta .t{padding:28px 30px}
+.cta h2{margin:0 0 10px;font-size:25px;line-height:1.25;letter-spacing:-.015em;font-weight:600}
+.cta h2::before{content:none}
+.cta p{color:#d6d3ce;margin:0 0 6px;font-size:16px}
+.cta ul{list-style:none;padding:0;margin:14px 0 20px;display:grid;gap:7px;font-size:15.5px;color:#d6d3ce}
+.cta li{display:flex;gap:9px;align-items:flex-start}
+.cta li svg{width:18px;height:18px;flex:none;margin-top:5px;color:var(--ok)}
+.cta .row{display:flex;flex-wrap:wrap;gap:10px}
+.cta .pic{position:relative;min-height:240px;border-left:1px solid #3a281b;background:#0f0f11}
+.cta .pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:left top}
+@media(max-width:760px){.cta{grid-template-columns:1fr}.cta .pic{min-height:210px;border-left:0;border-top:1px solid #3a281b}}
+
+.more{margin-top:46px}
+.more>b{display:block;font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--dim);margin-bottom:12px}
+.more .g{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}
+.more a{display:block;border:1px solid var(--line);background:var(--card);border-radius:14px;padding:14px 16px;text-decoration:none;color:var(--ink);font-weight:500;line-height:1.4;transition:border-color .15s,transform .15s}
+.more a:hover{border-color:#f29a5c66;transform:translateY(-2px)}
+.more a small{display:block;color:var(--dim);font-weight:400;font-size:14px;margin-top:4px}
+footer{border-top:1px solid #1a1a1e;margin-top:60px;padding:26px max(5vw,16px) 40px;color:var(--dim);font-size:14.5px;text-align:center}
+footer a{color:var(--mute)}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFD9A8"/><stop offset=".55" stop-color="#F29A5C"/><stop offset="1" stop-color="#D9653A"/></linearGradient>
+<radialGradient id="c"><stop offset="0" stop-color="#FFF6E8"/><stop offset=".45" stop-color="#FFC98A"/><stop offset="1" stop-color="#F08A4B" stop-opacity="0"/></radialGradient>
+<linearGradient id="o" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#F29A5C" stop-opacity="0"/><stop offset=".5" stop-color="#FFD9A8"/><stop offset="1" stop-color="#F29A5C" stop-opacity="0"/></linearGradient>
+<symbol id="mark" viewBox="0 0 100 100"><path d="M14 46 A 38 38 0 0 1 86 46" fill="none" stroke="url(#o)" stroke-width="3.2" stroke-linecap="round"/><path d="M27 80 L50 30 L73 80" fill="none" stroke="url(#g)" stroke-width="8.5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="50" cy="62" r="15" fill="url(#c)"/><circle cx="50" cy="62" r="5.2" fill="#FFF6E8"/></symbol>
+<symbol id="ok" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+</defs></svg>
+
+<nav>
+  <div class="in">
+    <a class="logo" href="../../" aria-label="Athena"><svg><use href="#mark"/></svg>Athena</a>
+    <div class="links">
+      <a href="../../#features">Fonctions</a>
+      <a href="../../#devices">Ton PC</a>
+      <a href="../../#price">Prix</a>
+      <a href="../" aria-current="page">Guides</a>
+    </div>
+    <a class="btn buy" href="../../#buy">Acheter Athena</a>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="in">
+    <div class="crumbs"><a href="../../">Athena</a><span>/</span><a href="../">Guides</a></div>
+    <span class="tag">Dépannage</span>
+    <h1>Ton IA locale ne marche pas ? Les problèmes courants et leurs solutions</h1>
+    <div class="byline"><span><svg><use href="#mark"/></svg>Aegis Pocket Labs, créateur d’Athena</span><span>Mis à jour 2026-12-22</span><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>5 min de lecture</span></div>
+  </div>
+</header>
+
+<div class="wrap">
+<div class="toc" role="navigation" aria-label="Sur cette page"><b>Sur cette page</b><ol><li><a href="#le-mod-le-r-pond-tr-s-lentement">Le modèle répond très lentement</a></li><li><a href="#out-of-memory-m-moire-insuffisante-ou-le-mod-le-s-arr-te-avec-une-erreur">« Out of memory » (mémoire insuffisante), ou le modèle s'arrête avec une erreur</a></li><li><a href="#un-t-l-chargement-s-arr-te-ou-choue">Un téléchargement s'arrête ou échoue</a></li><li><a href="#le-moteur-ne-d-marre-pas-ou-ne-r-pond-pas">Le moteur ne démarre pas ou ne répond pas</a></li><li><a href="#la-g-n-ration-d-images-choue">La génération d'images échoue</a></li><li><a href="#le-pilote-graphique">Le pilote graphique</a></li><li><a href="#pas-assez-d-espace-disque">Pas assez d'espace disque</a></li><li><a href="#les-r-ponses-sont-fausses-ou-bizarres">Les réponses sont fausses ou bizarres</a></li><li><a href="#quand-rien-n-y-fait">Quand rien n'y fait</a></li></ol></div>
+<article>
+<p class="lead">Presque tous les problèmes d'IA sur ton propre PC se ramènent à quatre choses : la mémoire, le pilote graphique, l'espace disque ou un téléchargement interrompu. Cette page liste les symptômes les plus fréquents et ce qui règle chacun d'eux.</p>
+
+<h2 id="le-mod-le-r-pond-tr-s-lentement">Le modèle répond très lentement</h2>
+<p><b>Ce qui se passe.</b> Le modèle ne tient pas dans la mémoire de la carte graphique : une partie tourne donc sur le processeur, plusieurs fois plus lentement. Ou bien il tourne entièrement sur le processeur.</p>
+<ul>
+<li><b>Regarde ce qui occupe la carte.</b> Ouvre le Gestionnaire des tâches (<b>Ctrl+Maj+Échap</b>), onglet <b>Performances</b>, <b>GPU</b>. Si la « Mémoire GPU dédiée » est presque pleine avant même de commencer, autre chose l'utilise.</li>
+<li><b>Ferme les jeux et les programmes lourds.</b> Un jeu garde de la mémoire vidéo même quand il est réduit. Les navigateurs avec beaucoup d'onglets et les logiciels de montage vidéo aussi.</li>
+<li><b>Prends un modèle plus petit.</b> Un modèle qui tient en entier est plus rapide qu'un plus gros qui ne tient pas. Avec Ollama, la commande <code>ollama ps</code> montre quelle part d'un modèle chargé se trouve sur la carte graphique.</li>
+<li><b>Garde des conversations plus courtes.</b> Une discussion très longue demande plus de mémoire ; en commencer une nouvelle la libère.</li>
+<li><b>Sur un portable, branche le chargeur</b> et vérifie que le programme utilise la carte graphique dédiée, pas la carte intégrée.</li>
+</ul>
+
+<h2 id="out-of-memory-m-moire-insuffisante-ou-le-mod-le-s-arr-te-avec-une-erreur">« Out of memory » (mémoire insuffisante), ou le modèle s'arrête avec une erreur</h2>
+<p><b>Ce qui se passe.</b> Il n'y avait pas assez de mémoire vidéo libre (ou de mémoire vive) au moment où le modèle a essayé de se charger. Les messages varient : « out of memory » (mémoire insuffisante), « CUDA error » (erreur CUDA), « llama runner process has terminated » (le processus du moteur s'est arrêté), ou le moteur qui se ferme tout simplement.</p>
+<ul>
+<li><b>Ferme ce qui occupe la mémoire</b> — le plus souvent un jeu. Puis réessaie ; rien n'est abîmé.</li>
+<li><b>Ne fais pas tourner deux gros modèles en même temps.</b> Un modèle de chat et un modèle d'images se disputent la même mémoire vidéo. Décharge l'un avant d'utiliser l'autre.</li>
+<li><b>Choisis un modèle plus petit</b> si cela arrive alors que rien d'autre ne tourne.</li>
+<li><b>Redémarre le moteur</b> si la mémoire n'est pas libérée après la fermeture d'un programme : la mémoire d'un processus qui a planté reste parfois réservée jusque-là.</li>
+</ul>
+
+<h2 id="un-t-l-chargement-s-arr-te-ou-choue">Un téléchargement s'arrête ou échoue</h2>
+<p><b>Ce qui se passe.</b> Les fichiers de modèles pèsent plusieurs gigaoctets chacun, et une connexion domestique coupe souvent un instant pendant un long téléchargement.</p>
+<ul>
+<li><b>Relance le même téléchargement.</b> Ollama et la plupart des autres outils reprennent là où ils se sont arrêtés ; ne supprime pas le fichier partiel.</li>
+<li><b>Vérifie l'espace libre sur le disque où vont les modèles</b> — pas seulement sur le disque système. Un téléchargement qui demande 20 Go échoue sans bruit vers la fin quand il n'y a que 15 Go de libres.</li>
+<li><b>Suspends l'analyse antivirus du dossier des modèles</b> si les téléchargements se figent tout à la fin : analyser un fichier de plusieurs gigaoctets peut prendre des minutes et ressembler à un blocage.</li>
+<li><b>Essaie un autre réseau</b> si rien n'arrive du tout. Certains réseaux d'entreprise ou publics bloquent les sites d'où viennent les modèles.</li>
+</ul>
+
+<h2 id="le-moteur-ne-d-marre-pas-ou-ne-r-pond-pas">Le moteur ne démarre pas ou ne répond pas</h2>
+<ul>
+<li><b>Est-il lancé ?</b> Ollama se trouve dans la zone de notification, près de l'horloge. Si l'icône a disparu, lance-le depuis le menu Démarrer.</li>
+<li><b>A-t-il été fermé par une mise à jour ou par toi ?</b> Après une mise à jour de Windows ou une fermeture de session, il n'a peut-être pas redémarré.</li>
+<li><b>Autre chose occupe-t-il son port ?</b> Une deuxième copie, ou un autre programme qui utilise la même adresse, l'empêche de démarrer. Redémarrer le PC règle ça.</li>
+<li><b>Mets-le à jour.</b> Les modèles les plus récents demandent souvent une version récente du moteur et échouent avec une erreur peu claire sur une ancienne.</li>
+</ul>
+
+<h2 id="la-g-n-ration-d-images-choue">La génération d'images échoue</h2>
+<ul>
+<li><b>« Out of memory » (mémoire insuffisante).</b> Réduis la taille de l'image, prends un modèle plus léger et vérifie qu'aucun modèle de chat n'est encore chargé.</li>
+<li><b>« Model not found » (modèle introuvable) ou une tâche refusée.</b> Un fichier de modèle manque ou se trouve dans le mauvais dossier. Les antivirus mettent parfois en quarantaine de gros fichiers inconnus : regarde son historique.</li>
+<li><b>Une image noire ou grise.</b> Le modèle et son fichier de décodeur ne vont pas ensemble, ou le workflow est prévu pour un autre modèle.</li>
+<li><b>Ça démarre et ça se ferme aussitôt.</b> La version installée ne correspond pas à la carte graphique, ou le pilote est trop ancien. Mets le pilote à jour depuis le site du fabricant et utilise la version prévue pour ta carte (NVIDIA ou AMD).</li>
+<li><b>Très lent.</b> Ça tourne sur le processeur. Vérifie la version installée et le pilote comme ci-dessus.</li>
+</ul>
+
+<h2 id="le-pilote-graphique">Le pilote graphique</h2>
+<p>Un vieux pilote est à l'origine de beaucoup de pannes inexpliquées. Mets-le à jour depuis le site de NVIDIA ou d'AMD plutôt que par Windows Update, qui a souvent des mois de retard. Après une mise à jour du pilote, redémarre le PC avant de réessayer.</p>
+
+<h2 id="pas-assez-d-espace-disque">Pas assez d'espace disque</h2>
+<ul>
+<li><b>Trouve où sont les modèles.</b> Ils peuvent être sur un autre disque que le programme. Ollama les garde dans son dossier de modèles ; les modèles d'images sont dans le dossier du générateur lui-même.</li>
+<li><b>Supprime les modèles que tu n'utilises plus.</b> Avec Ollama : <code>ollama list</code> les affiche, <code>ollama rm nom</code> en supprime un.</li>
+<li><b>Déplace-les sur un disque plus grand</b> si le disque système est petit : les moteurs te laissent choisir où les modèles sont stockés.</li>
+</ul>
+
+<h2 id="les-r-ponses-sont-fausses-ou-bizarres">Les réponses sont fausses ou bizarres</h2>
+<ul>
+<li><b>Les petits modèles font plus d'erreurs.</b> Si ton matériel le permet, un modèle plus grand est la vraie solution.</li>
+<li><b>Il oublie le début d'une longue discussion.</b> Chaque modèle ne peut retenir qu'une certaine quantité de texte. Commence une nouvelle conversation et redis ce qui compte.</li>
+<li><b>Il répond dans la mauvaise langue ou ignore les consignes.</b> Dis ce que tu veux dès le début, simplement : langue, longueur, format.</li>
+<li><b>Il invente des faits.</b> Tous les modèles le font, avec assurance. Pour tout ce qui est important, demande une source ou vérifie toi-même.</li>
+</ul>
+
+<h2 id="quand-rien-n-y-fait">Quand rien n'y fait</h2>
+<p>Redémarre le PC — cela libère la mémoire que des programmes n'ont pas rendue, et c'est de loin l'étape la plus efficace. Essaie ensuite le plus petit modèle disponible : s'il marche, le problème vient de la mémoire, pas de l'installation. S'il ne marche pas, les journaux du moteur disent pourquoi ; avec Athena, écris à <a href="mailto:support@aegispocketlabs.com">support@aegispocketlabs.com</a> et nous regarderons ça avec toi.</p>
+
+</article>
+
+<section class="cta" aria-label="Athena">
+  <div class="t">
+    <h2>Le chemin court : un seul installateur</h2>
+    <p>Athena configure tout cela pour toi sous Windows et le réunit dans une seule fenêtre de chat.</p>
+    <ul><li><svg><use href="#ok"/></svg>Vérifie ton matériel et installe les modèles adaptés</li><li><svg><use href="#ok"/></svg>Chat, photos, images, vidéo, musique, voix, documents</li><li><svg><use href="#ok"/></svg>Fonctionne hors ligne ; pas de compte, rien ne quitte ton PC</li><li><svg><use href="#ok"/></svg>10 $ une fois, sans abonnement</li></ul>
+    <div class="row"><a class="btn buy" href="../../#buy">Acheter Athena · $10</a><a class="btn ghost" href="../../">Voir comment ça marche</a></div>
+  </div>
+  <div class="pic"><img src="../../../img/app-chat.jpg" alt="Athena répond à une question avec recherche web sur un PC Windows" width="1200" height="750" loading="lazy"></div>
+</section>
+
+<div class="more">
+<b>Autres guides</b>
+<div class="g"><a href="../ai-model-parameters-quantization/">Comment lire le nom d'un modèle d'IA : paramètres, quantification et contexte expliqués<small>6 min de lecture</small></a><a href="../how-ai-models-are-measured/">Comment on mesure les modèles d'IA : vitesse, benchmarks et ce que les chiffres ne disent pas<small>5 min de lecture</small></a><a href="../best-local-ai-models-by-vram/">Les meilleurs modèles d'IA locale pour ta carte graphique : 4, 8, 12, 16 et 24 Go de mémoire vidéo<small>5 min de lecture</small></a><a href="../">Tous les guides<small>La liste complète</small></a></div>
+</div>
+</div>
+
+<footer>Une question ou une erreur à signaler ? <a href="mailto:support@aegispocketlabs.com">support@aegispocketlabs.com</a> · <a href="../../../terms/">Conditions, remboursements et confidentialité</a> · <a href="../../">athena.aegispocketlabs.com</a></footer>
+</body>
+</html>
