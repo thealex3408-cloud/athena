@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>¿Qué tarjeta gráfica necesitas para IA local? Guía de VRAM | Athena</title>
+<meta name="description" content="Cuánta memoria de vídeo (VRAM) pide la IA local para chat, imágenes, vídeo y música, qué funciona sin tarjeta gráfica y en qué fijarte antes de comprar una.">
+<link rel="canonical" href="https://athena.aegispocketlabs.com/es/guides/graphics-card-for-local-ai/">
+<link rel="alternate" hreflang="en" href="https://athena.aegispocketlabs.com/guides/graphics-card-for-local-ai/">
+<link rel="alternate" hreflang="ru" href="https://athena.aegispocketlabs.com/ru/guides/graphics-card-for-local-ai/">
+<link rel="alternate" hreflang="es" href="https://athena.aegispocketlabs.com/es/guides/graphics-card-for-local-ai/">
+<link rel="alternate" hreflang="x-default" href="https://athena.aegispocketlabs.com/guides/graphics-card-for-local-ai/">
+<link rel="icon" href="../../../favicon.ico" sizes="48x48">
+<link rel="icon" href="../../../icon.svg" type="image/svg+xml">
+<link rel="icon" href="../../../icon-192.png" type="image/png" sizes="192x192">
+<link rel="apple-touch-icon" href="../../../apple-touch-icon.png">
+<meta name="theme-color" content="#0d0d0f">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Athena">
+<meta property="og:title" content="¿Qué tarjeta gráfica necesitas para IA local? Guía de VRAM | Athena">
+<meta property="og:description" content="Cuánta memoria de vídeo (VRAM) pide la IA local para chat, imágenes, vídeo y música, qué funciona sin tarjeta gráfica y en qué fijarte antes de comprar una.">
+<meta property="og:url" content="https://athena.aegispocketlabs.com/es/guides/graphics-card-for-local-ai/">
+<meta property="og:image" content="https://athena.aegispocketlabs.com/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"¿Qué tarjeta gráfica necesitas para la IA local?","description":"Cuánta memoria de vídeo (VRAM) pide la IA local para chat, imágenes, vídeo y música, qué funciona sin tarjeta gráfica y en qué fijarte antes de comprar una.","dateModified":"2026-12-22","mainEntityOfPage":"https://athena.aegispocketlabs.com/es/guides/graphics-card-for-local-ai/","inLanguage":"es","author":{"@type":"Organization","name":"Aegis Pocket Labs","url":"https://athena.aegispocketlabs.com/"},"publisher":{"@type":"Organization","name":"Aegis Pocket Labs"}}</script>
+<style>
+:root{color-scheme:dark;--bg:#0d0d0f;--bg2:#121214;--card:#161618;--line:#27272c;--ink:#f3f1ee;--mute:#a9a6a1;--dim:#908d88;--ember:#f29a5c;--gold:#ffd9a8;--deep:#d9653a;--ok:#8fd49a}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.7 Onest,"Segoe UI",system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+a{color:var(--gold);text-underline-offset:3px}
+a:focus-visible{outline:2px solid var(--gold);outline-offset:3px;border-radius:4px}
+img,svg{max-width:100%}
+
+/* the same bar as on the main page */
+nav{position:sticky;top:0;z-index:20;background:#0d0d0fd1;background:color-mix(in srgb,var(--bg) 82%,transparent);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border-bottom:1px solid #1e1e22}
+nav .in{display:flex;align-items:center;gap:24px;height:64px;padding-inline:max(5vw,16px);max-width:calc(1180px + 10vw);margin-inline:auto}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;font-weight:700;font-size:18px;letter-spacing:-.01em;color:var(--ink)}
+.logo svg{width:30px;height:30px}
+.links{display:flex;gap:24px;margin-left:auto;font-size:15px}
+.links a{text-decoration:none;color:var(--mute)}.links a:hover,.links a[aria-current]{color:var(--ink)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;height:50px;padding:0 24px;border-radius:12px;text-decoration:none;font:600 16px Onest,"Segoe UI",sans-serif;white-space:nowrap;transition:transform .15s,filter .15s}
+.btn:active{transform:scale(.98)}
+.buy{background:linear-gradient(180deg,#f7a86e,#e8824a);color:#1d0f07;box-shadow:0 1px 0 #ffffff55 inset,0 10px 30px -12px #f29a5c}
+.buy:hover{filter:brightness(1.07)}
+.ghost{background:#ffffff0a;color:var(--ink);border:1px solid var(--line)}.ghost:hover{background:#ffffff12}
+nav .buy{height:40px;padding:0 16px;font-size:15px;flex:none}
+@media(max-width:720px){.links{display:none}nav .buy{margin-left:auto}}
+
+/* the head of the article: a warm glow behind the title, like the main page's first screen */
+.hero{position:relative;padding:clamp(40px,6vw,76px) max(5vw,16px) clamp(28px,4vw,44px);overflow:hidden;border-bottom:1px solid #1a1a1e}
+.hero::before{content:"";position:absolute;inset:-40% -10% auto;height:520px;background:radial-gradient(60% 60% at 50% 40%,#f29a5c26,#f29a5c0a 45%,transparent 70%);pointer-events:none}
+.hero .in{position:relative;max-width:860px;margin-inline:auto}
+.crumbs{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:14px;color:var(--dim);margin-bottom:18px}
+.crumbs a{color:var(--mute);text-decoration:none}.crumbs a:hover{color:var(--ink)}
+.tag{display:inline-block;font-size:12.5px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--ember);border:1px solid #f29a5c40;background:#f29a5c12;border-radius:99px;padding:4px 12px;margin-bottom:16px}
+h1{font-size:clamp(30px,4.4vw,48px);line-height:1.12;letter-spacing:-.02em;font-weight:600;margin:0 0 16px}
+.byline{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;color:var(--dim);font-size:14.5px}
+.byline svg{width:22px;height:22px;flex:none}
+.byline span{display:inline-flex;align-items:center;gap:8px}
+
+.wrap{max-width:calc(860px + 2 * max(5vw,16px));margin-inline:auto;padding:clamp(26px,4vw,44px) max(5vw,16px) 80px}
+/* what is on the page */
+.toc{border:1px solid var(--line);background:var(--bg2);border-radius:16px;padding:16px 20px;margin-bottom:34px}
+.toc b{display:block;font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--dim);margin-bottom:8px}
+.toc ol{margin:0;padding-left:22px;columns:2;column-gap:32px;font-size:15.5px}
+.toc li{margin:3px 0;break-inside:avoid;color:var(--dim)}
+.toc a{color:var(--mute);text-decoration:none}.toc a:hover{color:var(--gold)}
+@media(max-width:640px){.toc ol{columns:1}}
+
+article h2{font-size:clamp(23px,2.6vw,29px);line-height:1.25;letter-spacing:-.015em;font-weight:600;margin:52px 0 12px;padding-top:6px}
+article h2::before{content:"";display:block;width:44px;height:3px;border-radius:3px;background:linear-gradient(90deg,var(--ember),var(--gold));margin-bottom:16px}
+article h3{font-size:19px;line-height:1.35;font-weight:600;margin:28px 0 6px;color:var(--ink)}
+article p,article li{color:#d6d3ce}
+article p{margin:12px 0}
+article li{margin:7px 0}
+article li::marker{color:var(--ember)}
+article b{color:var(--ink);font-weight:600}
+.lead{font-size:clamp(18px,1.7vw,20.5px);line-height:1.6;color:#e9e6e1;margin-top:0}
+ul,ol{padding-left:24px}
+code{background:#1c1c20;border:1px solid #2a2a30;border-radius:7px;padding:2px 7px;font:14.5px Consolas,"Cascadia Mono",monospace;color:#ffe2bd;white-space:nowrap}
+.card{border:1px solid #3a2a1e;background:linear-gradient(180deg,#1b1613,#151414);border-radius:16px;padding:18px 22px;margin:22px 0;position:relative}
+.card::before{content:"";position:absolute;left:0;top:18px;bottom:18px;width:3px;border-radius:3px;background:linear-gradient(180deg,var(--gold),var(--deep))}
+.card p{margin:4px 0}
+.tw{overflow-x:auto;margin:20px 0;border:1px solid var(--line);border-radius:16px;background:var(--bg2)}
+table{border-collapse:collapse;width:100%;font-size:15.5px;min-width:560px}
+th,td{padding:12px 14px;text-align:left;vertical-align:top;color:#d6d3ce;border-bottom:1px solid #1f1f24}
+tr:last-child td{border-bottom:0}
+thead th{background:#18181b;color:var(--ink);font-weight:600;font-size:14.5px;border-bottom:1px solid var(--line);position:sticky;top:0}
+tbody td:first-child{color:var(--ink);font-weight:500}
+tbody tr:hover td{background:#ffffff05}
+td.y{color:var(--ok);font-weight:500}td.n{color:var(--dim)}
+/* the column of the product this site is about */
+table.cmp th:last-child,table.cmp td:last-child{background:#f29a5c0d;border-left:1px solid #f29a5c33}
+table.cmp thead th:last-child{color:var(--gold)}
+
+/* the offer at the end */
+.cta{display:grid;grid-template-columns:1.05fr .95fr;gap:0;border:1px solid #4a3220;background:linear-gradient(135deg,#221812,#15130f 60%);border-radius:22px;margin:56px 0 0;overflow:hidden;box-shadow:0 30px 80px -50px #f29a5c}
+.cta .t{padding:28px 30px}
+.cta h2{margin:0 0 10px;font-size:25px;line-height:1.25;letter-spacing:-.015em;font-weight:600}
+.cta h2::before{content:none}
+.cta p{color:#d6d3ce;margin:0 0 6px;font-size:16px}
+.cta ul{list-style:none;padding:0;margin:14px 0 20px;display:grid;gap:7px;font-size:15.5px;color:#d6d3ce}
+.cta li{display:flex;gap:9px;align-items:flex-start}
+.cta li svg{width:18px;height:18px;flex:none;margin-top:5px;color:var(--ok)}
+.cta .row{display:flex;flex-wrap:wrap;gap:10px}
+.cta .pic{position:relative;min-height:240px;border-left:1px solid #3a281b;background:#0f0f11}
+.cta .pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:left top}
+@media(max-width:760px){.cta{grid-template-columns:1fr}.cta .pic{min-height:210px;border-left:0;border-top:1px solid #3a281b}}
+
+.more{margin-top:46px}
+.more>b{display:block;font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--dim);margin-bottom:12px}
+.more .g{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}
+.more a{display:block;border:1px solid var(--line);background:var(--card);border-radius:14px;padding:14px 16px;text-decoration:none;color:var(--ink);font-weight:500;line-height:1.4;transition:border-color .15s,transform .15s}
+.more a:hover{border-color:#f29a5c66;transform:translateY(-2px)}
+.more a small{display:block;color:var(--dim);font-weight:400;font-size:14px;margin-top:4px}
+footer{border-top:1px solid #1a1a1e;margin-top:60px;padding:26px max(5vw,16px) 40px;color:var(--dim);font-size:14.5px;text-align:center}
+footer a{color:var(--mute)}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFD9A8"/><stop offset=".55" stop-color="#F29A5C"/><stop offset="1" stop-color="#D9653A"/></linearGradient>
+<radialGradient id="c"><stop offset="0" stop-color="#FFF6E8"/><stop offset=".45" stop-color="#FFC98A"/><stop offset="1" stop-color="#F08A4B" stop-opacity="0"/></radialGradient>
+<linearGradient id="o" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#F29A5C" stop-opacity="0"/><stop offset=".5" stop-color="#FFD9A8"/><stop offset="1" stop-color="#F29A5C" stop-opacity="0"/></linearGradient>
+<symbol id="mark" viewBox="0 0 100 100"><path d="M14 46 A 38 38 0 0 1 86 46" fill="none" stroke="url(#o)" stroke-width="3.2" stroke-linecap="round"/><path d="M27 80 L50 30 L73 80" fill="none" stroke="url(#g)" stroke-width="8.5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="50" cy="62" r="15" fill="url(#c)"/><circle cx="50" cy="62" r="5.2" fill="#FFF6E8"/></symbol>
+<symbol id="ok" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+</defs></svg>
+
+<nav>
+  <div class="in">
+    <a class="logo" href="../../" aria-label="Athena"><svg><use href="#mark"/></svg>Athena</a>
+    <div class="links">
+      <a href="../../#features">Funciones</a>
+      <a href="../../#devices">Tu PC</a>
+      <a href="../../#price">Precio</a>
+      <a href="../" aria-current="page">Guías</a>
+    </div>
+    <a class="btn buy" href="../../#buy">Comprar Athena</a>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="in">
+    <div class="crumbs"><a href="../../">Athena</a><span>/</span><a href="../">Guías</a></div>
+    <span class="tag">Hardware</span>
+    <h1>¿Qué tarjeta gráfica necesitas para la IA local?</h1>
+    <div class="byline"><span><svg><use href="#mark"/></svg>Aegis Pocket Labs, creadores de Athena</span><span>Actualizado 2026-12-22</span><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>4 min de lectura</span></div>
+  </div>
+</header>
+
+<div class="wrap">
+<div class="toc" role="navigation" aria-label="En esta página"><b>En esta página</b><ol><li><a href="#la-nica-cifra-que-importa-la-memoria-de-v-deo">La única cifra que importa: la memoria de vídeo</a></li><li><a href="#chat-qu-cabe-en-cada-caso">Chat: qué cabe en cada caso</a></li><li><a href="#la-memoria-normal-ram-y-el-procesador">La memoria normal (RAM) y el procesador</a></li><li><a href="#im-genes-v-deo-y-m-sica">Imágenes, vídeo y música</a></li><li><a href="#nvidia-amd-o-intel">¿NVIDIA, AMD o Intel?</a></li><li><a href="#si-vas-a-comprar-una-tarjeta-para-ia">Si vas a comprar una tarjeta para IA</a></li><li><a href="#preguntas-frecuentes">Preguntas frecuentes</a></li></ol></div>
+<article>
+<p class="lead">La respuesta sincera es: probablemente la que ya tienes. La IA local se adapta a tu hardware, desde un portátil de oficina hasta un PC para juegos. Esta página explica de qué depende la velocidad y da reglas prácticas para chat, imágenes, vídeo y música.</p>
+
+<h2 id="la-nica-cifra-que-importa-la-memoria-de-v-deo">La única cifra que importa: la memoria de vídeo</h2>
+<p>Para la IA, lo importante no es lo rápida que sea una tarjeta gráfica en los juegos, sino cuánta memoria tiene: la memoria de vídeo, que suele escribirse VRAM. Un modelo tiene que caber en ella para ir a toda velocidad. Si cabe, hasta una tarjeta modesta responde rápido; si no cabe, parte del trabajo pasa al procesador y todo va varias veces más lento.</p>
+<p>Para ver lo que tienes: pulsa <b>Ctrl+Shift+Esc</b>, abre la pestaña <b>Rendimiento</b> y selecciona <b>GPU</b>. La cifra es la «Memoria de GPU dedicada».</p>
+
+<h2 id="chat-qu-cabe-en-cada-caso">Chat: qué cabe en cada caso</h2>
+<p>Los modelos de lenguaje se publican en varios tamaños, que se miden en miles de millones de parámetros (4B, 9B, 27B, etc.). Los modelos más grandes razonan mejor y necesitan más memoria. En la forma comprimida que se usa normalmente en los PC domésticos, una guía aproximada es:</p>
+<div class="tw"><table>
+<thead><tr><th>Memoria de vídeo</th><th>Tamaño de modelo que cabe</th><th>Qué puedes esperar</th></tr></thead>
+<tbody>
+<tr><td>Ninguna (solo procesador)</td><td>Hasta unos 4B</td><td>Funciona, a unas pocas palabras por segundo. Vale para preguntas cortas y resúmenes</td></tr>
+<tr><td>4 GB</td><td>Unos 4B</td><td>Chat diario rápido, tareas sencillas, descripción de fotos</td></tr>
+<tr><td>6–8 GB</td><td>Unos 8–9B</td><td>Un asistente general capaz: redacción, traducción, ayuda con código</td></tr>
+<tr><td>12 GB</td><td>Unos 12–14B</td><td>Claramente más inteligente, documentos más largos, mejor código</td></tr>
+<tr><td>16 GB</td><td>Unos 20–27B</td><td>Buen razonamiento, tareas de varios pasos, herramientas</td></tr>
+<tr><td>24 GB o más</td><td>30B o más</td><td>Los mejores modelos abiertos a toda velocidad</td></tr>
+</tbody></table></div>
+<p>Son aproximaciones: los modelos difieren en su diseño, y las conversaciones largas necesitan memoria adicional. Un modelo algo más grande de la cuenta también funciona, con el resto en la memoria normal, pero a menor velocidad.</p>
+
+<h2 id="la-memoria-normal-ram-y-el-procesador">La memoria normal (RAM) y el procesador</h2>
+<ul>
+<li><b>La RAM</b> es adonde va lo que no cabe en la tarjeta gráfica, y donde vive el modelo entero en un PC que no tiene tarjeta. 8 GB es el mínimo práctico, con 16 GB se va cómodo y con 32 GB los modelos grandes pueden funcionar en parte fuera de la tarjeta.</li>
+<li><b>El procesador</b> importa sobre todo cuando no hay una tarjeta gráfica adecuada. Para los modelos pequeños sirve cualquiera razonablemente reciente con cuatro núcleos o más.</li>
+<li><b>El disco</b> debería ser un SSD si es posible: los modelos son archivos de varios gigabytes y se cargan en memoria cada vez que arrancan.</li>
+</ul>
+
+<h2 id="im-genes-v-deo-y-m-sica">Imágenes, vídeo y música</h2>
+<p>Generar imágenes pesa más que el chat y depende mucho más de la tarjeta gráfica.</p>
+<div class="tw"><table>
+<thead><tr><th>Tarea</th><th>Memoria de vídeo, aproximadamente</th><th>Notas</th></tr></thead>
+<tbody>
+<tr><td>Imágenes, modelos ligeros</td><td>4–6 GB</td><td>Buenos resultados en tamaños moderados, varios segundos por imagen</td></tr>
+<tr><td>Imágenes, modelos actuales</td><td>8–16 GB</td><td>Más nitidez en los detalles, mejor texto y mejores manos; hay versiones reducidas para 8 GB</td></tr>
+<tr><td>Música</td><td>4–12 GB</td><td>Depende del modelo y de la duración de la pista</td></tr>
+<tr><td>Vídeo corto</td><td>12–24 GB</td><td>La tarea más exigente; minutos por clip incluso en tarjetas potentes</td></tr>
+</tbody></table></div>
+<p>Sin tarjeta gráfica se pueden hacer imágenes con los modelos pequeños, pero despacio: minutos en lugar de segundos.</p>
+
+<h2 id="nvidia-amd-o-intel">¿NVIDIA, AMD o Intel?</h2>
+<ul>
+<li><b>NVIDIA</b> tiene el soporte más amplio: casi todos los programas de IA funcionan con ella sin configurar nada. Si compras pensando específicamente en la IA, es la opción segura.</li>
+<li><b>AMD Radeon</b> funciona bien para el chat. Para generar imágenes, las tarjetas recientes son compatibles con la versión adecuada del software; las antiguas tienen más limitaciones.</li>
+<li><b>Intel Arc y los gráficos integrados</b> pueden ejecutar modelos de chat; el soporte para generar imágenes es más reducido.</li>
+</ul>
+<p>Antes de comprar, conviene comprobar en la página de cada programa qué tarjetas admite. La lista de Athena está en la <a href="../../#devices">página principal</a>.</p>
+
+<h2 id="si-vas-a-comprar-una-tarjeta-para-ia">Si vas a comprar una tarjeta para IA</h2>
+<ul>
+<li><b>Compra memoria, no el número de modelo.</b> Para la IA, una tarjeta más antigua con 16 GB gana a una más nueva con 8 GB.</li>
+<li><b>12 GB es un buen punto de partida</b> para chat e imágenes; con <b>16 GB</b> se abren los modelos más potentes; <b>24 GB</b> es para quien quiere lo mejor y, además, vídeo.</li>
+<li><b>Comprueba la fuente de alimentación y el espacio en la caja.</b> Las tarjetas grandes necesitan las dos cosas.</li>
+<li><b>No compres sin probar antes.</b> Empieza con lo que tienes. Mucha gente descubre que su PC actual ya hace lo que necesita.</li>
+</ul>
+
+<h2 id="preguntas-frecuentes">Preguntas frecuentes</h2>
+<h3>¿La IA desgasta mi tarjeta gráfica?</h3>
+<p>No más que los juegos. La tarjeta trabaja a fondo mientras genera una respuesta y descansa entre una y otra.</p>
+<h3>¿Puedo jugar y usar el asistente a la vez?</h3>
+<p>No muy bien. El juego ocupa la memoria de vídeo que necesita el modelo, y uno de los dos saldrá perdiendo; normalmente, el modelo se niega a cargarse. Cierra antes el juego.</p>
+<h3>¿Sirve un portátil?</h3>
+<p>Sí. Un portátil con tarjeta gráfica dedicada se comporta como un PC de sobremesa con la misma cantidad de memoria de vídeo. Un portátil fino sin ella ejecuta los modelos de chat pequeños en el procesador.</p>
+
+</article>
+
+<section class="cta" aria-label="Athena">
+  <div class="t">
+    <h2>El camino corto: un solo instalador</h2>
+    <p>Athena lo configura todo por ti en Windows y lo reúne en una sola ventana de chat.</p>
+    <ul><li><svg><use href="#ok"/></svg>Revisa tu equipo e instala los modelos que le van bien</li><li><svg><use href="#ok"/></svg>Chat, fotos, imágenes, vídeo, música, voz, documentos</li><li><svg><use href="#ok"/></svg>Funciona sin internet; sin cuenta, nada sale de tu PC</li><li><svg><use href="#ok"/></svg>$10 una vez, sin suscripción</li></ul>
+    <div class="row"><a class="btn buy" href="../../#buy">Comprar Athena · $10</a><a class="btn ghost" href="../../">Mira cómo funciona</a></div>
+  </div>
+  <div class="pic"><img src="../../../img/app-chat.jpg" alt="Athena responde a una pregunta con búsqueda web en un PC con Windows" width="1200" height="750" loading="lazy"></div>
+</section>
+
+<div class="more">
+<b>Más guías</b>
+<div class="g"><a href="../local-ai-on-laptop-without-gpu/">IA local en un portátil sin tarjeta gráfica: qué funciona de verdad<small>3 min de lectura</small></a><a href="../lm-studio-ollama-alternatives/">Comparativa de apps de IA local para Windows: LM Studio, Ollama, Jan, Open WebUI, ComfyUI y Athena<small>4 min de lectura</small></a><a href="../ai-without-subscription/">IA sin suscripción: cuánto cuesta tu propio asistente y a qué renuncias<small>3 min de lectura</small></a><a href="../">Todas las guías<small>La lista completa</small></a></div>
+</div>
+</div>
+
+<footer>¿Dudas o has visto un error? <a href="mailto:support@aegispocketlabs.com">support@aegispocketlabs.com</a> · <a href="../../../terms/">Condiciones, reembolsos y privacidad</a> · <a href="../../">athena.aegispocketlabs.com</a></footer>
+</body>
+</html>
