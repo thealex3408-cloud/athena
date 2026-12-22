@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quelle IA locale comprend et écrit le mieux en français | Athena</title>
+<meta name="description" content="Pourquoi une IA sur ton PC écrit moins bien en français qu'en anglais, quels modèles s'en sortent le mieux et comment le vérifier toi-même en cinq minutes.">
+<link rel="canonical" href="https://athena.aegispocketlabs.com/fr/guides/local-ai-french-language/">
+<link rel="alternate" hreflang="fr" href="https://athena.aegispocketlabs.com/fr/guides/local-ai-french-language/">
+<link rel="icon" href="../../../favicon.ico" sizes="48x48">
+<link rel="icon" href="../../../icon.svg" type="image/svg+xml">
+<link rel="icon" href="../../../icon-192.png" type="image/png" sizes="192x192">
+<link rel="apple-touch-icon" href="../../../apple-touch-icon.png">
+<meta name="theme-color" content="#0d0d0f">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Athena">
+<meta property="og:title" content="Quelle IA locale comprend et écrit le mieux en français | Athena">
+<meta property="og:description" content="Pourquoi une IA sur ton PC écrit moins bien en français qu'en anglais, quels modèles s'en sortent le mieux et comment le vérifier toi-même en cinq minutes.">
+<meta property="og:url" content="https://athena.aegispocketlabs.com/fr/guides/local-ai-french-language/">
+<meta property="og:image" content="https://athena.aegispocketlabs.com/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="../../../fonts/onest-latin.woff2" as="font" type="font/woff2" crossorigin>
+<style>@font-face{font-family:"Onest";font-style:normal;font-weight:400 700;font-display:swap;src:url(../../../fonts/onest-cyrillic-ext.woff2) format("woff2");unicode-range:U+0460-052F,U+1C80-1C8A,U+20B4,U+2DE0-2DFF,U+A640-A69F,U+FE2E-FE2F}@font-face{font-family:"Onest";font-style:normal;font-weight:400 700;font-display:swap;src:url(../../../fonts/onest-cyrillic.woff2) format("woff2");unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}@font-face{font-family:"Onest";font-style:normal;font-weight:400 700;font-display:swap;src:url(../../../fonts/onest-latin-ext.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF}@font-face{font-family:"Onest";font-style:normal;font-weight:400 700;font-display:swap;src:url(../../../fonts/onest-latin.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}</style>
+<script type="application/ld+json">[{"@context":"https://schema.org","@type":"Article","headline":"Quelle IA locale comprend et écrit le mieux en français","description":"Pourquoi une IA sur ton PC écrit moins bien en français qu'en anglais, quels modèles s'en sortent le mieux et comment le vérifier toi-même en cinq minutes.","dateModified":"2026-12-22","mainEntityOfPage":"https://athena.aegispocketlabs.com/fr/guides/local-ai-french-language/","inLanguage":"fr","image":"https://athena.aegispocketlabs.com/og.png","author":{"@type":"Organization","name":"Aegis Pocket Labs","url":"https://athena.aegispocketlabs.com/"},"publisher":{"@type":"Organization","name":"Aegis Pocket Labs","logo":{"@type":"ImageObject","url":"https://athena.aegispocketlabs.com/icon-512.png"}}},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Athena","item":"https://athena.aegispocketlabs.com/fr/"},{"@type":"ListItem","position":2,"name":"Guides","item":"https://athena.aegispocketlabs.com/fr/guides/"},{"@type":"ListItem","position":3,"name":"Quelle IA locale comprend et écrit le mieux en français","item":"https://athena.aegispocketlabs.com/fr/guides/local-ai-french-language/"}]}]</script>
+<style>
+:root{color-scheme:dark;--bg:#0d0d0f;--bg2:#121214;--card:#161618;--line:#27272c;--ink:#f3f1ee;--mute:#a9a6a1;--dim:#908d88;--ember:#f29a5c;--gold:#ffd9a8;--deep:#d9653a;--ok:#8fd49a}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.7 Onest,"Segoe UI",system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+a{color:var(--gold);text-underline-offset:3px}
+a:focus-visible{outline:2px solid var(--gold);outline-offset:3px;border-radius:4px}
+img,svg{max-width:100%}
+
+/* the same bar as on the main page */
+nav{position:sticky;top:0;z-index:20;background:#0d0d0fd1;background:color-mix(in srgb,var(--bg) 82%,transparent);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border-bottom:1px solid #1e1e22}
+nav .in{display:flex;align-items:center;gap:24px;height:64px;padding-inline:max(5vw,16px);max-width:calc(1180px + 10vw);margin-inline:auto}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;font-weight:700;font-size:18px;letter-spacing:-.01em;color:var(--ink)}
+.logo svg{width:30px;height:30px}
+.links{display:flex;gap:24px;margin-left:auto;font-size:15px}
+.links a{text-decoration:none;color:var(--mute)}.links a:hover,.links a[aria-current]{color:var(--ink)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;height:50px;padding:0 24px;border-radius:12px;text-decoration:none;font:600 16px Onest,"Segoe UI",sans-serif;white-space:nowrap;transition:transform .15s,filter .15s}
+.btn:active{transform:scale(.98)}
+.buy{background:linear-gradient(180deg,#f7a86e,#e8824a);color:#1d0f07;box-shadow:0 1px 0 #ffffff55 inset,0 10px 30px -12px #f29a5c}
+.buy:hover{filter:brightness(1.07)}
+.ghost{background:#ffffff0a;color:var(--ink);border:1px solid var(--line)}.ghost:hover{background:#ffffff12}
+nav .buy{height:40px;padding:0 16px;font-size:15px;flex:none}
+@media(max-width:720px){.links{display:none}nav .buy{margin-left:auto}}
+
+/* the head of the article: a warm glow behind the title, like the main page's first screen */
+.hero{position:relative;padding:clamp(40px,6vw,76px) max(5vw,16px) clamp(28px,4vw,44px);overflow:hidden;border-bottom:1px solid #1a1a1e}
+.hero::before{content:"";position:absolute;inset:-40% -10% auto;height:520px;background:radial-gradient(60% 60% at 50% 40%,#f29a5c26,#f29a5c0a 45%,transparent 70%);pointer-events:none}
+.hero .in{position:relative;max-width:860px;margin-inline:auto}
+.crumbs{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:14px;color:var(--dim);margin-bottom:18px}
+.crumbs a{color:var(--mute);text-decoration:none}.crumbs a:hover{color:var(--ink)}
+.tag{display:inline-block;font-size:12.5px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--ember);border:1px solid #f29a5c40;background:#f29a5c12;border-radius:99px;padding:4px 12px;margin-bottom:16px}
+h1{font-size:clamp(30px,4.4vw,48px);line-height:1.12;letter-spacing:-.02em;font-weight:600;margin:0 0 16px}
+.byline{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;color:var(--dim);font-size:14.5px}
+.byline svg{width:22px;height:22px;flex:none}
+.byline span{display:inline-flex;align-items:center;gap:8px}
+
+.wrap{max-width:calc(860px + 2 * max(5vw,16px));margin-inline:auto;padding:clamp(26px,4vw,44px) max(5vw,16px) 80px}
+/* what is on the page */
+.toc{border:1px solid var(--line);background:var(--bg2);border-radius:16px;padding:16px 20px;margin-bottom:34px}
+.toc b{display:block;font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--dim);margin-bottom:8px}
+.toc ol{margin:0;padding-left:22px;columns:2;column-gap:32px;font-size:15.5px}
+.toc li{margin:3px 0;break-inside:avoid;color:var(--dim)}
+.toc a{color:var(--mute);text-decoration:none}.toc a:hover{color:var(--gold)}
+@media(max-width:640px){.toc ol{columns:1}}
+
+article h2{font-size:clamp(23px,2.6vw,29px);line-height:1.25;letter-spacing:-.015em;font-weight:600;margin:52px 0 12px;padding-top:6px}
+article h2::before{content:"";display:block;width:44px;height:3px;border-radius:3px;background:linear-gradient(90deg,var(--ember),var(--gold));margin-bottom:16px}
+article h3{font-size:19px;line-height:1.35;font-weight:600;margin:28px 0 6px;color:var(--ink)}
+article p,article li{color:#d6d3ce}
+article p{margin:12px 0}
+article li{margin:7px 0}
+article li::marker{color:var(--ember)}
+article b{color:var(--ink);font-weight:600}
+.lead{font-size:clamp(18px,1.7vw,20.5px);line-height:1.6;color:#e9e6e1;margin-top:0}
+ul,ol{padding-left:24px}
+code{background:#1c1c20;border:1px solid #2a2a30;border-radius:7px;padding:2px 7px;font:14.5px Consolas,"Cascadia Mono",monospace;color:#ffe2bd;white-space:nowrap}
+.card{border:1px solid #3a2a1e;background:linear-gradient(180deg,#1b1613,#151414);border-radius:16px;padding:18px 22px;margin:22px 0;position:relative}
+.card::before{content:"";position:absolute;left:0;top:18px;bottom:18px;width:3px;border-radius:3px;background:linear-gradient(180deg,var(--gold),var(--deep))}
+.card p{margin:4px 0}
+.tw{overflow-x:auto;margin:20px 0;border:1px solid var(--line);border-radius:16px;background:var(--bg2)}
+table{border-collapse:collapse;width:100%;font-size:15.5px;min-width:560px}
+th,td{padding:12px 14px;text-align:left;vertical-align:top;color:#d6d3ce;border-bottom:1px solid #1f1f24}
+tr:last-child td{border-bottom:0}
+thead th{background:#18181b;color:var(--ink);font-weight:600;font-size:14.5px;border-bottom:1px solid var(--line);position:sticky;top:0}
+tbody td:first-child{color:var(--ink);font-weight:500}
+tbody tr:hover td{background:#ffffff05}
+td.y{color:var(--ok);font-weight:500}td.n{color:var(--dim)}
+/* the column of the product this site is about */
+table.cmp th:last-child,table.cmp td:last-child{background:#f29a5c0d;border-left:1px solid #f29a5c33}
+table.cmp thead th:last-child{color:var(--gold)}
+
+/* the offer at the end */
+.cta{display:grid;grid-template-columns:1.05fr .95fr;gap:0;border:1px solid #4a3220;background:linear-gradient(135deg,#221812,#15130f 60%);border-radius:22px;margin:56px 0 0;overflow:hidden;box-shadow:0 30px 80px -50px #f29a5c}
+.cta .t{padding:28px 30px}
+.cta h2{margin:0 0 10px;font-size:25px;line-height:1.25;letter-spacing:-.015em;font-weight:600}
+.cta h2::before{content:none}
+.cta p{color:#d6d3ce;margin:0 0 6px;font-size:16px}
+.cta ul{list-style:none;padding:0;margin:14px 0 20px;display:grid;gap:7px;font-size:15.5px;color:#d6d3ce}
+.cta li{display:flex;gap:9px;align-items:flex-start}
+.cta li svg{width:18px;height:18px;flex:none;margin-top:5px;color:var(--ok)}
+.cta .row{display:flex;flex-wrap:wrap;gap:10px}
+.cta .pic{position:relative;min-height:240px;border-left:1px solid #3a281b;background:#0f0f11}
+.cta .pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:left top}
+@media(max-width:760px){.cta{grid-template-columns:1fr}.cta .pic{min-height:210px;border-left:0;border-top:1px solid #3a281b}}
+
+.more{margin-top:46px}
+.more>b{display:block;font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--dim);margin-bottom:12px}
+.more .g{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}
+.more a{display:block;border:1px solid var(--line);background:var(--card);border-radius:14px;padding:14px 16px;text-decoration:none;color:var(--ink);font-weight:500;line-height:1.4;transition:border-color .15s,transform .15s}
+.more a:hover{border-color:#f29a5c66;transform:translateY(-2px)}
+.more a small{display:block;color:var(--dim);font-weight:400;font-size:14px;margin-top:4px}
+footer{border-top:1px solid #1a1a1e;margin-top:60px;padding:26px max(5vw,16px) 40px;color:var(--dim);font-size:14.5px;text-align:center}
+footer a{color:var(--mute)}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFD9A8"/><stop offset=".55" stop-color="#F29A5C"/><stop offset="1" stop-color="#D9653A"/></linearGradient>
+<radialGradient id="c"><stop offset="0" stop-color="#FFF6E8"/><stop offset=".45" stop-color="#FFC98A"/><stop offset="1" stop-color="#F08A4B" stop-opacity="0"/></radialGradient>
+<linearGradient id="o" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#F29A5C" stop-opacity="0"/><stop offset=".5" stop-color="#FFD9A8"/><stop offset="1" stop-color="#F29A5C" stop-opacity="0"/></linearGradient>
+<symbol id="mark" viewBox="0 0 100 100"><path d="M14 46 A 38 38 0 0 1 86 46" fill="none" stroke="url(#o)" stroke-width="3.2" stroke-linecap="round"/><path d="M27 80 L50 30 L73 80" fill="none" stroke="url(#g)" stroke-width="8.5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="50" cy="62" r="15" fill="url(#c)"/><circle cx="50" cy="62" r="5.2" fill="#FFF6E8"/></symbol>
+<symbol id="ok" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+</defs></svg>
+
+<nav>
+  <div class="in">
+    <a class="logo" href="../../" aria-label="Athena"><svg><use href="#mark"/></svg>Athena</a>
+    <div class="links">
+      <a href="../../#features">Fonctions</a>
+      <a href="../../#devices">Ton PC</a>
+      <a href="../../#price">Prix</a>
+      <a href="../" aria-current="page">Guides</a>
+    </div>
+    <a class="btn buy" href="../../#buy">Acheter Athena</a>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="in">
+    <div class="crumbs"><a href="../../">Athena</a><span>/</span><a href="../">Guides</a></div>
+    <span class="tag">Sélection</span>
+    <h1>Quelle IA locale comprend et écrit le mieux en français</h1>
+    <div class="byline"><span><svg><use href="#mark"/></svg>Aegis Pocket Labs, créateur d’Athena</span><span>Mis à jour 2026-12-22</span><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>8 min de lecture</span></div>
+  </div>
+</header>
+
+<div class="wrap">
+<div class="toc" role="navigation" aria-label="Sur cette page"><b>Sur cette page</b><ol><li><a href="#pourquoi-c-est-moins-bon-en-fran-ais-qu-en-anglais">Pourquoi c'est moins bon en français qu'en anglais</a></li><li><a href="#la-r-gle-principale-la-taille-compte-plus-que-le-nom">La règle principale : la taille compte plus que le nom</a></li><li><a href="#quoi-choisir-selon-ta-m-moire-vid-o">Quoi choisir selon ta mémoire vidéo</a></li><li><a href="#quelles-familles-de-mod-les-savent-bien-le-fran-ais">Quelles familles de modèles savent bien le français</a></li><li><a href="#france-qu-bec-belgique-suisse-tu-vous-et-les-mots-de-chez-toi">France, Québec, Belgique, Suisse : tu, vous et les mots de chez toi</a></li><li><a href="#comment-obtenir-une-r-ponse-correcte-de-n-importe-quel-mod-le">Comment obtenir une réponse correcte de n'importe quel modèle</a></li><li><a href="#ce-qui-marche-bien-en-fran-ais-et-ce-qui-marche-moins-bien">Ce qui marche bien en français, et ce qui marche moins bien</a></li><li><a href="#comment-le-v-rifier-toi-m-me-en-cinq-minutes">Comment le vérifier toi-même en cinq minutes</a></li></ol></div>
+<article>
+<p class="lead">La plupart des comparatifs de modèles d'IA locale sont faits en pensant à l'anglais. Le français fait partie des langues les mieux couvertes par les grands modèles ouverts multilingues, si bien que presque toutes les familles connues le manient bien. Il reste pourtant des nuances : le même modèle répond un peu moins bien en français qu'en anglais, et les petits modèles se trompent parfois dans les accords ou glissent des mots anglais. Voyons de quoi cela dépend et quoi choisir.</p>
+
+<h2 id="pourquoi-c-est-moins-bon-en-fran-ais-qu-en-anglais">Pourquoi c'est moins bon en français qu'en anglais</h2>
+<ul>
+<li><b>Il y a moins de texte français dans l'entraînement.</b> Les modèles apprennent à partir de ce qu'on trouve sur internet, et l'anglais y domine. Le français compte parmi les langues les mieux représentées, c'est pourquoi l'écart est faible dans les grands modèles ; plus le modèle est petit, plus il se remarque.</li>
+<li><b>Les mots français « coûtent » un peu plus cher.</b> Le modèle ne travaille pas avec des mots, mais avec des tokens : des morceaux de mots. Un mot anglais tient souvent en un seul token ; un mot français est plus souvent découpé en deux ou plus. Dans la même fenêtre de contexte, il rentre donc un peu moins de texte français.</li>
+<li><b>La grammaire a plus de pièces à ajuster.</b> Genre et nombre, conjugaisons, accord du participe passé, subjonctif : un petit modèle se trompe plus facilement sur une terminaison que sur l'ordre des mots en anglais.</li>
+<li><b>La compression pénalise ce qui est moins fréquent.</b> Quand un modèle est fortement compressé (en dessous de Q4), ce qui souffre en premier est ce qui était le moins présent dans l'entraînement, c'est-à-dire tout ce qui n'est pas de l'anglais.</li>
+</ul>
+
+<h2 id="la-r-gle-principale-la-taille-compte-plus-que-le-nom">La règle principale : la taille compte plus que le nom</h2>
+<p>En français, la différence entre les tailles se remarque plus que la différence entre des familles de modèles de même taille.</p>
+<div class="tw"><table>
+<thead><tr><th>Taille du modèle</th><th>Français</th></tr></thead>
+<tbody>
+<tr><td>1–4B</td><td>Comprend la question et répond sur le fond, mais avec des fautes d'accord et quelques mots anglais. Convient aux réponses courtes, pas à la rédaction de textes</td></tr>
+<tr><td>7–9B</td><td>Français courant correct. Erreurs peu fréquentes dans les longues phrases, parfois des anglicismes ou des tournures calquées sur l'anglais</td></tr>
+<tr><td>12–14B</td><td>Bon français : lettres, résumés et explications sans défauts notables</td></tr>
+<tr><td>27–35B</td><td>Français sûr et soigné : tient le style et le ton, et se débrouille bien pour traduire et corriger des textes</td></tr>
+</tbody></table></div>
+<p>La conclusion pratique : si tu écris surtout en français et que tu hésites entre deux tailles, prends <b>la plus grande</b> que ton ordinateur fait tourner sans peine.</p>
+
+<h2 id="quoi-choisir-selon-ta-m-moire-vid-o">Quoi choisir selon ta mémoire vidéo</h2>
+<p>Ce sont les mêmes modèles que ceux que nous recommandons dans le guide <a href="../best-local-ai-models-by-vram/">les meilleurs modèles selon la mémoire vidéo</a>, où il est expliqué combien de mémoire demande chaque taille ; ici, avec ce que tu peux en attendre en français.</p>
+<div class="tw"><table>
+<thead><tr><th>Mémoire vidéo</th><th>Modèle</th><th>À quoi s'attendre en français</th></tr></thead>
+<tbody>
+<tr><td>Sans carte graphique ou jusqu'à 4 Go</td><td>Qwen 3.5 · 4B</td><td>Réponses courtes et résumés simples ; vérifie les accords</td></tr>
+<tr><td>6–8 Go</td><td>Qwen 3.5 · 9B</td><td>Français courant correct : questions, explications, traduction</td></tr>
+<tr><td>12 Go</td><td>Qwen 3.5 · 9B avec un long contexte ; DeepSeek R1 · 14B pour raisonner</td><td>La même chose, avec des documents plus longs ; lettres et résumés déjà sans défauts notables en 14B</td></tr>
+<tr><td>16 Go</td><td>Qwen 3.8 · 27B</td><td>Français sûr : style, ton, traduction et correction</td></tr>
+<tr><td>24 Go</td><td>Qwen 3.6 · 35B, Muse Glimmer 1.5 · 30B</td><td>Le meilleur français qui tienne sur une seule carte grand public</td></tr>
+</tbody></table></div>
+
+<h2 id="quelles-familles-de-mod-les-savent-bien-le-fran-ais">Quelles familles de modèles savent bien le français</h2>
+<p>Situation en décembre 2026 ; les modèles évoluent vite, alors regarde la famille et non le numéro de version.</p>
+<ul>
+<li><b>Qwen.</b> Famille multilingue avec un bon français dans toutes les tailles à partir de 9B. Son point fort est la compréhension du sens et les longs raisonnements ; dans les petites versions, il se glisse de temps en temps un caractère chinois ou un mot anglais.</li>
+<li><b>Gemma.</b> Des modèles de Google entraînés sur un grand nombre de langues. Un français soigné et fluide, même dans les petites tailles.</li>
+<li><b>Llama et Mistral.</b> Ils comprennent bien le français et écrivent de façon un peu plus sèche ; dans les petites tailles, ils sont nettement moins bons qu'en anglais. Mistral est une famille française, qui accorde de l'attention aux langues européennes, le français compris.</li>
+<li><b>DeepSeek.</b> Des modèles qui raisonnent : ils « réfléchissent » souvent en anglais ou en chinois, mais donnent la réponse finale en français si tu le leur demandes.</li>
+<li><b>Modèles pensés pour le français.</b> Il existe des modèles ouverts créés ou affinés spécialement pour le français, comme CroissantLLM, un petit modèle bilingue français-anglais, ou les modèles Vigogne, des versions de modèles généralistes affinées sur du français. Ils sont bien moins nombreux que les modèles généralistes, et tous les programmes ne les proposent pas dans leur catalogue, mais ils valent un essai si tu veux comparer.</li>
+</ul>
+<p>Dans la liste de modèles d'Athena, la famille principale est Qwen : à partir de 9B elle donne un français correct, et en 27–35B, un français sûr.</p>
+
+<h2 id="france-qu-bec-belgique-suisse-tu-vous-et-les-mots-de-chez-toi">France, Québec, Belgique, Suisse : tu, vous et les mots de chez toi</h2>
+<p>Il n'y a pas un seul français, et c'est une vraie différence qu'il vaut la peine de tester. Si tu ne précises rien, le modèle écrit en général dans le français de France, et il lui arrive de mélanger dans une même réponse des traits de plusieurs pays.</p>
+<ul>
+<li><b>Dis-lui quelle variété tu veux.</b> Par exemple : « Écris en français du Québec et tutoie-moi » ou « Utilise le français de Belgique ». Cela marche mieux au début de la conversation ou dans les instructions permanentes.</li>
+<li><b>Vérifie les nombres.</b> En Belgique et en Suisse, on dit « septante » et « nonante » là où la France dit « soixante-dix » et « quatre-vingt-dix ». Demande-les expressément et regarde si le modèle les garde tout au long de la conversation ou s'il revient à « soixante-dix ».</li>
+<li><b>Regarde le vocabulaire.</b> « E-mail » ou « courriel », « week-end » ou « fin de semaine », « faire les courses » ou « magasiner » ; « dîner » le soir en France, « souper » au Québec, en Belgique et en Suisse : un modèle qui suit bien la variété choisit une forme et ne les mélange pas.</li>
+<li><b>Tu et vous.</b> Indique comment tu veux qu'on s'adresse à toi ou à ton destinataire ; les petits modèles ont tendance à passer de l'un à l'autre au sein d'un même texte.</li>
+</ul>
+
+<h2 id="comment-obtenir-une-r-ponse-correcte-de-n-importe-quel-mod-le">Comment obtenir une réponse correcte de n'importe quel modèle</h2>
+<ul>
+<li><b>Écris toute ta question en français.</b> Mélanger les langues dans la question est une cause fréquente de réponse en anglais.</li>
+<li><b>Dis-le directement.</b> « Réponds uniquement en français », au début de la conversation ou dans les instructions permanentes, règle la plupart des cas où le modèle « dérape » vers l'anglais.</li>
+<li><b>Ne compresse pas en dessous de Q4.</b> Si tu choisis toi-même le fichier du modèle, Q4 est la limite basse pour un français acceptable. Q3 et Q2 abîment nettement la correction de la langue. Ce que signifient ces lettres est expliqué dans le guide sur <a href="../ai-model-parameters-quantization/">les paramètres et la quantification</a>.</li>
+<li><b>Demande des réponses plus courtes.</b> Un petit modèle se trompe moins dans une réponse courte que dans une longue.</li>
+<li><b>Demande la typographie française.</b> Les modèles oublient souvent l'espace avant « : », « ; », « ? » et « ! », et mettent des guillemets anglais à la place des guillemets « français ». Si cela compte pour ton texte, précise-le et relis.</li>
+<li><b>Pour les textes importants, un second passage.</b> Demande au modèle de relire sa propre réponse et de corriger les fautes. Cela marche mieux qu'on ne le croit.</li>
+<li><b>Ouvre une nouvelle discussion quand la conversation s'allonge.</b> Quand la fenêtre de contexte est pleine, le modèle commence à oublier le début.</li>
+</ul>
+
+<h2 id="ce-qui-marche-bien-en-fran-ais-et-ce-qui-marche-moins-bien">Ce qui marche bien en français, et ce qui marche moins bien</h2>
+<div class="tw"><table>
+<thead><tr><th>Tâche</th><th>Comment s'en sortent les modèles locaux</th></tr></thead>
+<tbody>
+<tr><td>Expliquer quelque chose, répondre à une question</td><td class="y">Bien, à partir de 9B</td></tr>
+<tr><td>Résumer ou raccourcir un texte</td><td class="y">Bien</td></tr>
+<tr><td>Traduire depuis l'anglais et vers l'anglais</td><td class="y">Bien, à partir de 9B ; les grands modèles traduisent presque sans défaut</td></tr>
+<tr><td>Lettre formelle, demande officielle</td><td>Bien à partir de 12–14B ; les petits produisent un texte raide, qui sent la traduction</td></tr>
+<tr><td>Texte littéraire, poèmes rimés</td><td>La prose, à partir de 27B ; la rime et la métrique réussissent mal à presque tous</td></tr>
+<tr><td>Code avec des commentaires en français</td><td class="y">Bien : le code ne dépend pas de la langue dans laquelle tu parles</td></tr>
+<tr><td>Reconnaissance vocale en français</td><td class="y">Bien (c'est un modèle à part, pour la parole)</td></tr>
+<tr><td>Texte français dans les images</td><td>Moyen : les générateurs modernes écrivent les lettres latines, mais se trompent souvent sur les accents et la cédille</td></tr>
+</tbody></table></div>
+
+<h2 id="comment-le-v-rifier-toi-m-me-en-cinq-minutes">Comment le vérifier toi-même en cinq minutes</h2>
+<ol>
+<li><b>Les accords.</b> « Mets cette phrase au pluriel : “Le cheval blanc que j'ai vu hier était nerveux.” » La bonne réponse est « Les chevaux blancs que j'ai vus hier étaient nerveux » : regarde le pluriel de « cheval », l'adjectif et l'accord du participe passé « vus ».</li>
+<li><b>Le subjonctif.</b> « Complète : “Il faut que tu ___ (venir) demain”, “Bien qu'il ___ (être) fatigué, il continue” et “Je t'appelle pour que tu me ___ (dire) quand tu arrives”. » Il doit sortir « viennes », « soit » et « dises ».</li>
+<li><b>Une expression.</b> « Que veut dire “poser un lapin à quelqu'un” ? Utilise-la dans une phrase. » Il doit expliquer que c'est ne pas venir à un rendez-vous sans prévenir, et ne pas la prendre au pied de la lettre.</li>
+<li><b>Une lettre formelle.</b> « Écris une lettre courte et formelle à mon propriétaire pour lui annoncer que je quitte l'appartement le mois prochain. » Vérifie qu'il garde le « vous » du début à la fin, que la lettre commence par une formule d'appel suivie d'une virgule (« Madame, Monsieur, ») et se termine par une vraie formule de politesse, du type « Je vous prie d'agréer, Madame, Monsieur, l'expression de mes salutations distinguées », et qu'elle ne sonne pas comme une traduction de l'anglais.</li>
+<li><b>Ta variété.</b> Demande-lui de réécrire la même lettre comme on la dirait chez toi, ou un message familier en français du Québec, de Belgique ou de Suisse, avec « septante » et « nonante » si on les emploie chez toi, et regarde s'il tient la distance sans mélanger les formes.</li>
+<li><b>Poursuis la conversation</b> pendant cinq ou six messages et vérifie qu'il n'est pas passé à l'anglais.</li>
+</ol>
+<p>Pour aller plus loin sur la façon de comparer des modèles sur tes propres tâches : <a href="../how-ai-models-are-measured/">comment on évalue les modèles d'IA</a>.</p>
+
+</article>
+
+<section class="cta" aria-label="Athena">
+  <div class="t">
+    <h2>Le chemin court : un seul installateur</h2>
+    <p>Athena configure tout cela pour toi sous Windows et le réunit dans une seule fenêtre de chat.</p>
+    <ul><li><svg><use href="#ok"/></svg>Vérifie ton matériel et installe les modèles adaptés</li><li><svg><use href="#ok"/></svg>Chat, photos, images, vidéo, musique, voix, documents</li><li><svg><use href="#ok"/></svg>Fonctionne hors ligne ; pas de compte, rien ne quitte ton PC</li><li><svg><use href="#ok"/></svg>10 $ une fois, sans abonnement</li></ul>
+    <div class="row"><a class="btn buy" href="../../#buy">Acheter Athena · $10</a><a class="btn ghost" href="../../">Voir comment ça marche</a></div>
+  </div>
+  <div class="pic"><img src="../../../img/app-chat.jpg" alt="Athena répond à une question avec recherche web sur un PC Windows" width="1200" height="750" loading="lazy"></div>
+</section>
+
+<div class="more">
+<b>Autres guides</b>
+<div class="g"><a href="../run-deepseek-locally/">Comment faire tourner DeepSeek en local sur ton propre PC<small>6 min de lecture</small></a><a href="../ai-video-generator-on-your-pc/">Générateur de vidéo IA sur ton propre PC : ce qu'il faut<small>6 min de lecture</small></a><a href="../local-chatgpt-alternative/">Une alternative locale à ChatGPT : ton propre chat IA sur ton PC, sans abonnement<small>6 min de lecture</small></a><a href="../">Tous les guides<small>La liste complète</small></a></div>
+</div>
+</div>
+
+<footer>Une question ou une erreur à signaler ? <a href="mailto:support@aegispocketlabs.com">support@aegispocketlabs.com</a> · <a href="../../../terms/">Conditions, remboursements et confidentialité</a> · <a href="../../">athena.aegispocketlabs.com</a></footer>
+</body>
+</html>
