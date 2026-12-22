@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Как запустить ИИ локально на Windows: простая инструкция | Athena</title>
+<title>Как установить нейросеть на компьютер: инструкция для Windows | Athena</title>
 <meta name="description" content="Что нужно, чтобы запустить ИИ на своём компьютере с Windows: железо, программы, модели и шаги — вручную или одним установщиком.">
 <link rel="canonical" href="https://athena.aegispocketlabs.com/ru/guides/run-ai-locally-on-windows/">
 <link rel="alternate" hreflang="en" href="https://athena.aegispocketlabs.com/guides/run-ai-locally-on-windows/">
@@ -13,14 +13,14 @@
 <meta name="theme-color" content="#0d0d0f">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Athena">
-<meta property="og:title" content="Как запустить ИИ локально на Windows: простая инструкция | Athena">
+<meta property="og:title" content="Как установить нейросеть на компьютер: инструкция для Windows | Athena">
 <meta property="og:description" content="Что нужно, чтобы запустить ИИ на своём компьютере с Windows: железо, программы, модели и шаги — вручную или одним установщиком.">
 <meta property="og:url" content="https://athena.aegispocketlabs.com/ru/guides/run-ai-locally-on-windows/">
 <meta property="og:image" content="https://athena.aegispocketlabs.com/og.png">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700&display=swap" rel="stylesheet">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Как запустить ИИ на своём компьютере с Windows","description":"Что нужно, чтобы запустить ИИ на своём компьютере с Windows: железо, программы, модели и шаги — вручную или одним установщиком.","dateModified":"2026-12-22","mainEntityOfPage":"https://athena.aegispocketlabs.com/ru/guides/run-ai-locally-on-windows/","inLanguage":"ru","author":{"@type":"Organization","name":"Aegis Pocket Labs","url":"https://athena.aegispocketlabs.com/"},"publisher":{"@type":"Organization","name":"Aegis Pocket Labs"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Как установить и запустить нейросеть на своём компьютере с Windows","description":"Что нужно, чтобы запустить ИИ на своём компьютере с Windows: железо, программы, модели и шаги — вручную или одним установщиком.","dateModified":"2026-12-22","mainEntityOfPage":"https://athena.aegispocketlabs.com/ru/guides/run-ai-locally-on-windows/","inLanguage":"ru","author":{"@type":"Organization","name":"Aegis Pocket Labs","url":"https://athena.aegispocketlabs.com/"},"publisher":{"@type":"Organization","name":"Aegis Pocket Labs"}}</script>
 <style>
 :root{color-scheme:dark;--bg:#0d0d0f;--bg2:#121214;--card:#161618;--line:#27272c;--ink:#f3f1ee;--mute:#a9a6a1;--dim:#908d88;--ember:#f29a5c;--gold:#ffd9a8;--deep:#d9653a;--ok:#8fd49a}
 *{box-sizing:border-box;min-width:0}
@@ -143,7 +143,7 @@ footer a{color:var(--mute)}
   <div class="in">
     <div class="crumbs"><a href="../../">Athena</a><span>/</span><a href="../">Руководства</a></div>
     <span class="tag">Инструкция</span>
-    <h1>Как запустить ИИ на своём компьютере с Windows</h1>
+    <h1>Как установить и запустить нейросеть на своём компьютере с Windows</h1>
     <div class="byline"><span><svg><use href="#mark"/></svg>Aegis Pocket Labs, разработчик Athena</span><span>Обновлено 2026-12-22</span><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>5 мин чтения</span></div>
   </div>
 </header>
@@ -165,9 +165,9 @@ footer a{color:var(--mute)}
 <h2 id="s2">Какое нужно железо</h2>
 <p>Важнее всего два числа: память видеокарты (видеопамять, её часто обозначают VRAM) и обычная память компьютера (оперативная память, RAM).</p>
 <ul>
-<li><b>Чат.</b> Небольшие языковые модели работают почти на любом компьютере последних нескольких лет, даже без отдельной видеокарты, только медленнее. С 8 GB оперативной памяти общаться в чате уже можно; с 16 GB — комфортнее. Видеокарта с большим объёмом видеопамяти позволяет запускать более крупные и умные модели на хорошей скорости.</li>
+<li><b>Чат.</b> Небольшие языковые модели работают почти на любом компьютере последних нескольких лет, даже без отдельной видеокарты, только медленнее. С 8 ГБ оперативной памяти общаться в чате уже можно; с 16 ГБ — комфортнее. Видеокарта с большим объёмом видеопамяти позволяет запускать более крупные и умные модели на хорошей скорости.</li>
 <li><b>Картинки, видео и музыка.</b> Это намного тяжелее чата, и здесь видеокарта по-настоящему нужна. Шире всего поддерживаются карты NVIDIA; свежие AMD Radeon тоже работают — с подходящей сборкой программ.</li>
-<li><b>Место на диске.</b> Модели — большие файлы. Рассчитывай примерно на 5 GB для базового набора для чата и на 30–60 GB, если нужны ещё картинки, музыка и видео. Второй диск годится: большим файлам не обязательно лежать на системном.</li>
+<li><b>Место на диске.</b> Модели — большие файлы. Рассчитывай примерно на 5 ГБ для базового набора для чата и на 30–60 ГБ, если нужны ещё картинки, музыка и видео. Второй диск годится: большим файлам не обязательно лежать на системном.</li>
 </ul>
 <p>Чтобы узнать, на что способен твой компьютер, ничего покупать не нужно. Начни с маленькой модели; если она работает быстро — попробуй побольше.</p>
 
@@ -226,7 +226,7 @@ footer a{color:var(--mute)}
 
 <div class="more">
 <b>Другие руководства</b>
-<div class="g"><a href="../graphics-card-for-local-ai/">Какая видеокарта нужна для локального ИИ?<small>4 мин чтения</small></a><a href="../local-ai-on-laptop-without-gpu/">Локальный ИИ на ноутбуке без видеокарты: что реально работает<small>3 мин чтения</small></a><a href="../lm-studio-ollama-alternatives/">Сравнение программ для локального ИИ на Windows: LM Studio, Ollama, Jan, Open WebUI, ComfyUI и Athena<small>4 мин чтения</small></a><a href="../">Все руководства<small>Полный список</small></a></div>
+<div class="g"><a href="../graphics-card-for-local-ai/">Какая видеокарта нужна для локальной нейросети?<small>4 мин чтения</small></a><a href="../local-ai-on-laptop-without-gpu/">Локальная нейросеть на ноутбуке без видеокарты: что реально работает<small>3 мин чтения</small></a><a href="../lm-studio-ollama-alternatives/">Сравнение программ для локальных нейросетей на Windows: LM Studio, Ollama, Jan, Open WebUI, ComfyUI и Athena<small>4 мин чтения</small></a><a href="../">Все руководства<small>Полный список</small></a></div>
 </div>
 </div>
 
