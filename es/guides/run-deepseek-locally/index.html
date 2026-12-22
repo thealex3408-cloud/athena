@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DeepSeek en local: cómo usar DeepSeek R1 en tu propio PC | Athena</title>
+<meta name="description" content="DeepSeek R1 en tu PC con Windows: qué tamaño cabe en tu memoria de vídeo, los tres pasos con Ollama, qué velocidad y calidad esperar y problemas habituales.">
+<link rel="canonical" href="https://athena.aegispocketlabs.com/es/guides/run-deepseek-locally/">
+<link rel="alternate" hreflang="en" href="https://athena.aegispocketlabs.com/guides/run-deepseek-locally/">
+<link rel="alternate" hreflang="ru" href="https://athena.aegispocketlabs.com/ru/guides/run-deepseek-locally/">
+<link rel="alternate" hreflang="es" href="https://athena.aegispocketlabs.com/es/guides/run-deepseek-locally/">
+<link rel="alternate" hreflang="de" href="https://athena.aegispocketlabs.com/de/guides/run-deepseek-locally/">
+<link rel="alternate" hreflang="fr" href="https://athena.aegispocketlabs.com/fr/guides/run-deepseek-locally/">
+<link rel="alternate" hreflang="x-default" href="https://athena.aegispocketlabs.com/guides/run-deepseek-locally/">
+<link rel="icon" href="../../../favicon.ico" sizes="48x48">
+<link rel="icon" href="../../../icon.svg" type="image/svg+xml">
+<link rel="icon" href="../../../icon-192.png" type="image/png" sizes="192x192">
+<link rel="apple-touch-icon" href="../../../apple-touch-icon.png">
+<meta name="theme-color" content="#0d0d0f">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Athena">
+<meta property="og:title" content="DeepSeek en local: cómo usar DeepSeek R1 en tu propio PC | Athena">
+<meta property="og:description" content="DeepSeek R1 en tu PC con Windows: qué tamaño cabe en tu memoria de vídeo, los tres pasos con Ollama, qué velocidad y calidad esperar y problemas habituales.">
+<meta property="og:url" content="https://athena.aegispocketlabs.com/es/guides/run-deepseek-locally/">
+<meta property="og:image" content="https://athena.aegispocketlabs.com/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="../../../fonts/onest-latin.woff2" as="font" type="font/woff2" crossorigin>
+<style>@font-face{font-family:"Onest";font-style:normal;font-weight:400 700;font-display:swap;src:url(../../../fonts/onest-cyrillic-ext.woff2) format("woff2");unicode-range:U+0460-052F,U+1C80-1C8A,U+20B4,U+2DE0-2DFF,U+A640-A69F,U+FE2E-FE2F}@font-face{font-family:"Onest";font-style:normal;font-weight:400 700;font-display:swap;src:url(../../../fonts/onest-cyrillic.woff2) format("woff2");unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}@font-face{font-family:"Onest";font-style:normal;font-weight:400 700;font-display:swap;src:url(../../../fonts/onest-latin-ext.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF}@font-face{font-family:"Onest";font-style:normal;font-weight:400 700;font-display:swap;src:url(../../../fonts/onest-latin.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}</style>
+<script type="application/ld+json">[{"@context":"https://schema.org","@type":"Article","headline":"Cómo usar DeepSeek en local en tu propio PC","description":"DeepSeek R1 en tu PC con Windows: qué tamaño cabe en tu memoria de vídeo, los tres pasos con Ollama, qué velocidad y calidad esperar y problemas habituales.","dateModified":"2026-12-22","mainEntityOfPage":"https://athena.aegispocketlabs.com/es/guides/run-deepseek-locally/","inLanguage":"es","image":"https://athena.aegispocketlabs.com/og.png","author":{"@type":"Organization","name":"Aegis Pocket Labs","url":"https://athena.aegispocketlabs.com/"},"publisher":{"@type":"Organization","name":"Aegis Pocket Labs","logo":{"@type":"ImageObject","url":"https://athena.aegispocketlabs.com/icon-512.png"}}},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Athena","item":"https://athena.aegispocketlabs.com/es/"},{"@type":"ListItem","position":2,"name":"Guías","item":"https://athena.aegispocketlabs.com/es/guides/"},{"@type":"ListItem","position":3,"name":"Cómo usar DeepSeek en local en tu propio PC","item":"https://athena.aegispocketlabs.com/es/guides/run-deepseek-locally/"}]}]</script>
+<style>
+:root{color-scheme:dark;--bg:#0d0d0f;--bg2:#121214;--card:#161618;--line:#27272c;--ink:#f3f1ee;--mute:#a9a6a1;--dim:#908d88;--ember:#f29a5c;--gold:#ffd9a8;--deep:#d9653a;--ok:#8fd49a}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.7 Onest,"Segoe UI",system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+a{color:var(--gold);text-underline-offset:3px}
+a:focus-visible{outline:2px solid var(--gold);outline-offset:3px;border-radius:4px}
+img,svg{max-width:100%}
+
+/* the same bar as on the main page */
+nav{position:sticky;top:0;z-index:20;background:#0d0d0fd1;background:color-mix(in srgb,var(--bg) 82%,transparent);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border-bottom:1px solid #1e1e22}
+nav .in{display:flex;align-items:center;gap:24px;height:64px;padding-inline:max(5vw,16px);max-width:calc(1180px + 10vw);margin-inline:auto}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;font-weight:700;font-size:18px;letter-spacing:-.01em;color:var(--ink)}
+.logo svg{width:30px;height:30px}
+.links{display:flex;gap:24px;margin-left:auto;font-size:15px}
+.links a{text-decoration:none;color:var(--mute)}.links a:hover,.links a[aria-current]{color:var(--ink)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;height:50px;padding:0 24px;border-radius:12px;text-decoration:none;font:600 16px Onest,"Segoe UI",sans-serif;white-space:nowrap;transition:transform .15s,filter .15s}
+.btn:active{transform:scale(.98)}
+.buy{background:linear-gradient(180deg,#f7a86e,#e8824a);color:#1d0f07;box-shadow:0 1px 0 #ffffff55 inset,0 10px 30px -12px #f29a5c}
+.buy:hover{filter:brightness(1.07)}
+.ghost{background:#ffffff0a;color:var(--ink);border:1px solid var(--line)}.ghost:hover{background:#ffffff12}
+nav .buy{height:40px;padding:0 16px;font-size:15px;flex:none}
+@media(max-width:720px){.links{display:none}nav .buy{margin-left:auto}}
+
+/* the head of the article: a warm glow behind the title, like the main page's first screen */
+.hero{position:relative;padding:clamp(40px,6vw,76px) max(5vw,16px) clamp(28px,4vw,44px);overflow:hidden;border-bottom:1px solid #1a1a1e}
+.hero::before{content:"";position:absolute;inset:-40% -10% auto;height:520px;background:radial-gradient(60% 60% at 50% 40%,#f29a5c26,#f29a5c0a 45%,transparent 70%);pointer-events:none}
+.hero .in{position:relative;max-width:860px;margin-inline:auto}
+.crumbs{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:14px;color:var(--dim);margin-bottom:18px}
+.crumbs a{color:var(--mute);text-decoration:none}.crumbs a:hover{color:var(--ink)}
+.tag{display:inline-block;font-size:12.5px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--ember);border:1px solid #f29a5c40;background:#f29a5c12;border-radius:99px;padding:4px 12px;margin-bottom:16px}
+h1{font-size:clamp(30px,4.4vw,48px);line-height:1.12;letter-spacing:-.02em;font-weight:600;margin:0 0 16px}
+.byline{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;color:var(--dim);font-size:14.5px}
+.byline svg{width:22px;height:22px;flex:none}
+.byline span{display:inline-flex;align-items:center;gap:8px}
+
+.wrap{max-width:calc(860px + 2 * max(5vw,16px));margin-inline:auto;padding:clamp(26px,4vw,44px) max(5vw,16px) 80px}
+/* what is on the page */
+.toc{border:1px solid var(--line);background:var(--bg2);border-radius:16px;padding:16px 20px;margin-bottom:34px}
+.toc b{display:block;font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--dim);margin-bottom:8px}
+.toc ol{margin:0;padding-left:22px;columns:2;column-gap:32px;font-size:15.5px}
+.toc li{margin:3px 0;break-inside:avoid;color:var(--dim)}
+.toc a{color:var(--mute);text-decoration:none}.toc a:hover{color:var(--gold)}
+@media(max-width:640px){.toc ol{columns:1}}
+
+article h2{font-size:clamp(23px,2.6vw,29px);line-height:1.25;letter-spacing:-.015em;font-weight:600;margin:52px 0 12px;padding-top:6px}
+article h2::before{content:"";display:block;width:44px;height:3px;border-radius:3px;background:linear-gradient(90deg,var(--ember),var(--gold));margin-bottom:16px}
+article h3{font-size:19px;line-height:1.35;font-weight:600;margin:28px 0 6px;color:var(--ink)}
+article p,article li{color:#d6d3ce}
+article p{margin:12px 0}
+article li{margin:7px 0}
+article li::marker{color:var(--ember)}
+article b{color:var(--ink);font-weight:600}
+.lead{font-size:clamp(18px,1.7vw,20.5px);line-height:1.6;color:#e9e6e1;margin-top:0}
+ul,ol{padding-left:24px}
+code{background:#1c1c20;border:1px solid #2a2a30;border-radius:7px;padding:2px 7px;font:14.5px Consolas,"Cascadia Mono",monospace;color:#ffe2bd;white-space:nowrap}
+.card{border:1px solid #3a2a1e;background:linear-gradient(180deg,#1b1613,#151414);border-radius:16px;padding:18px 22px;margin:22px 0;position:relative}
+.card::before{content:"";position:absolute;left:0;top:18px;bottom:18px;width:3px;border-radius:3px;background:linear-gradient(180deg,var(--gold),var(--deep))}
+.card p{margin:4px 0}
+.tw{overflow-x:auto;margin:20px 0;border:1px solid var(--line);border-radius:16px;background:var(--bg2)}
+table{border-collapse:collapse;width:100%;font-size:15.5px;min-width:560px}
+th,td{padding:12px 14px;text-align:left;vertical-align:top;color:#d6d3ce;border-bottom:1px solid #1f1f24}
+tr:last-child td{border-bottom:0}
+thead th{background:#18181b;color:var(--ink);font-weight:600;font-size:14.5px;border-bottom:1px solid var(--line);position:sticky;top:0}
+tbody td:first-child{color:var(--ink);font-weight:500}
+tbody tr:hover td{background:#ffffff05}
+td.y{color:var(--ok);font-weight:500}td.n{color:var(--dim)}
+/* the column of the product this site is about */
+table.cmp th:last-child,table.cmp td:last-child{background:#f29a5c0d;border-left:1px solid #f29a5c33}
+table.cmp thead th:last-child{color:var(--gold)}
+
+/* the offer at the end */
+.cta{display:grid;grid-template-columns:1.05fr .95fr;gap:0;border:1px solid #4a3220;background:linear-gradient(135deg,#221812,#15130f 60%);border-radius:22px;margin:56px 0 0;overflow:hidden;box-shadow:0 30px 80px -50px #f29a5c}
+.cta .t{padding:28px 30px}
+.cta h2{margin:0 0 10px;font-size:25px;line-height:1.25;letter-spacing:-.015em;font-weight:600}
+.cta h2::before{content:none}
+.cta p{color:#d6d3ce;margin:0 0 6px;font-size:16px}
+.cta ul{list-style:none;padding:0;margin:14px 0 20px;display:grid;gap:7px;font-size:15.5px;color:#d6d3ce}
+.cta li{display:flex;gap:9px;align-items:flex-start}
+.cta li svg{width:18px;height:18px;flex:none;margin-top:5px;color:var(--ok)}
+.cta .row{display:flex;flex-wrap:wrap;gap:10px}
+.cta .pic{position:relative;min-height:240px;border-left:1px solid #3a281b;background:#0f0f11}
+.cta .pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:left top}
+@media(max-width:760px){.cta{grid-template-columns:1fr}.cta .pic{min-height:210px;border-left:0;border-top:1px solid #3a281b}}
+
+.more{margin-top:46px}
+.more>b{display:block;font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--dim);margin-bottom:12px}
+.more .g{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}
+.more a{display:block;border:1px solid var(--line);background:var(--card);border-radius:14px;padding:14px 16px;text-decoration:none;color:var(--ink);font-weight:500;line-height:1.4;transition:border-color .15s,transform .15s}
+.more a:hover{border-color:#f29a5c66;transform:translateY(-2px)}
+.more a small{display:block;color:var(--dim);font-weight:400;font-size:14px;margin-top:4px}
+footer{border-top:1px solid #1a1a1e;margin-top:60px;padding:26px max(5vw,16px) 40px;color:var(--dim);font-size:14.5px;text-align:center}
+footer a{color:var(--mute)}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFD9A8"/><stop offset=".55" stop-color="#F29A5C"/><stop offset="1" stop-color="#D9653A"/></linearGradient>
+<radialGradient id="c"><stop offset="0" stop-color="#FFF6E8"/><stop offset=".45" stop-color="#FFC98A"/><stop offset="1" stop-color="#F08A4B" stop-opacity="0"/></radialGradient>
+<linearGradient id="o" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#F29A5C" stop-opacity="0"/><stop offset=".5" stop-color="#FFD9A8"/><stop offset="1" stop-color="#F29A5C" stop-opacity="0"/></linearGradient>
+<symbol id="mark" viewBox="0 0 100 100"><path d="M14 46 A 38 38 0 0 1 86 46" fill="none" stroke="url(#o)" stroke-width="3.2" stroke-linecap="round"/><path d="M27 80 L50 30 L73 80" fill="none" stroke="url(#g)" stroke-width="8.5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="50" cy="62" r="15" fill="url(#c)"/><circle cx="50" cy="62" r="5.2" fill="#FFF6E8"/></symbol>
+<symbol id="ok" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+</defs></svg>
+
+<nav>
+  <div class="in">
+    <a class="logo" href="../../" aria-label="Athena"><svg><use href="#mark"/></svg>Athena</a>
+    <div class="links">
+      <a href="../../#features">Funciones</a>
+      <a href="../../#devices">Tu PC</a>
+      <a href="../../#price">Precio</a>
+      <a href="../" aria-current="page">Guías</a>
+    </div>
+    <a class="btn buy" href="../../#buy">Comprar Athena</a>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="in">
+    <div class="crumbs"><a href="../../">Athena</a><span>/</span><a href="../">Guías</a></div>
+    <span class="tag">Guía práctica</span>
+    <h1>Cómo usar DeepSeek en local en tu propio PC</h1>
+    <div class="byline"><span><svg><use href="#mark"/></svg>Aegis Pocket Labs, creadores de Athena</span><span>Actualizado 2026-12-22</span><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>6 min de lectura</span></div>
+  </div>
+</header>
+
+<div class="wrap">
+<div class="toc" role="navigation" aria-label="En esta página"><b>En esta página</b><ol><li><a href="#qu-es-deepseek-r1">Qué es DeepSeek R1</a></li><li><a href="#el-modelo-completo-no-cabe-en-un-pc-dom-stico">El modelo completo no cabe en un PC doméstico</a></li><li><a href="#qu-tama-o-para-cada-tarjeta-gr-fica">Qué tamaño para cada tarjeta gráfica</a></li><li><a href="#el-camino-manual-ollama">El camino manual: Ollama</a></li><li><a href="#velocidad-y-calidad-frente-al-chat-en-la-nube">Velocidad y calidad frente al chat en la nube</a></li><li><a href="#privacidad-la-diferencia-de-verdad">Privacidad: la diferencia de verdad</a></li><li><a href="#problemas-habituales">Problemas habituales</a></li><li><a href="#el-camino-corto-athena">El camino corto: Athena</a></li></ol></div>
+<article>
+<p class="lead">DeepSeek R1 es un modelo de razonamiento abierto: sus archivos están publicados, así que puede funcionar en tu propio ordenador y no en los servidores de la empresa. Eso sí, no el modelo completo. Aquí verás qué versión cabe en un PC doméstico, cómo ponerla en marcha y qué puedes esperar.</p>
+
+<div class="card"><p><b>La respuesta corta.</b> Elige el tamaño según tu memoria de vídeo (VRAM): 7B u 8B para 8 GB, 14B para 12 GB, 32B para 24 GB. Instala Ollama, ejecuta un comando y a chatear. Los tamaños y nombres de esta página son una foto de diciembre de 2026.</p></div>
+
+<h2 id="qu-es-deepseek-r1">Qué es DeepSeek R1</h2>
+<p>R1 es un modelo de lenguaje que piensa antes de responder. Primero escribe su razonamiento —qué pide la pregunta, qué camino tomar, dónde puede equivocarse— y solo después da la respuesta. Ese razonamiento se puede leer, y es útil: ves cómo ha llegado hasta ahí y dónde se ha desviado.</p>
+<p>Por eso se le dan bien las tareas de varios pasos: matemáticas, acertijos de lógica, planificación, encontrar un fallo en un argumento o en el código. Para un dato rápido o para reescribir un texto corto, pensar tanto es sobre todo tiempo perdido, y un modelo de chat normal es mejor herramienta.</p>
+<p>Los archivos del modelo son abiertos, y por eso se puede usar en casa.</p>
+
+<h2 id="el-modelo-completo-no-cabe-en-un-pc-dom-stico">El modelo completo no cabe en un PC doméstico</h2>
+<p>El R1 completo tiene 671.000 millones de parámetros. Su archivo ocupa varios cientos de gigabytes y necesita esa misma cantidad de memoria rápida para funcionar. Ninguna tarjeta gráfica de consumo se acerca. Este es el modelo que responde en el chat en la nube.</p>
+<p>Lo que la gente usa en casa son las <b>versiones destiladas</b>: modelos mucho más pequeños, entrenados con las respuestas de R1 para razonar con el mismo estilo. Llevan el nombre DeepSeek R1 y se comportan de forma parecida —primero piensan, luego responden—, pero son modelos más pequeños y saben menos. Conviene tenerlo claro: «DeepSeek en mi PC» significa una versión destilada, no el mismo modelo que en la nube.</p>
+
+<h2 id="qu-tama-o-para-cada-tarjeta-gr-fica">Qué tamaño para cada tarjeta gráfica</h2>
+<p>Un modelo responde rápido solo cuando cabe entero en la memoria de vídeo, con 1–2 GB libres para la conversación. Los tamaños de abajo corresponden a la compresión Q4 habitual.</p>
+<div class="tw"><table>
+<thead><tr><th>Versión</th><th>Tamaño del archivo</th><th>Memoria de vídeo</th><th>Qué puedes esperar</th></tr></thead>
+<tbody>
+<tr><td>1.5B</td><td>Alrededor de 1 GB</td><td>Cualquiera, o ninguna</td><td>Muestra cómo es el razonamiento; demasiado pequeño para trabajar en serio</td></tr>
+<tr><td>7B / 8B</td><td>Unos 5 GB</td><td>8 GB (6 GB va justo)</td><td>Tareas sencillas paso a paso; se equivoca en las más difíciles</td></tr>
+<tr><td>14B</td><td>Unos 9 GB</td><td>12 GB</td><td>La opción sensata para casa: razonamiento sólido a buena velocidad</td></tr>
+<tr><td>32B</td><td>Unos 20 GB</td><td>24 GB</td><td>Claramente más fuerte; lo mejor que cabe en una sola tarjeta de consumo</td></tr>
+<tr><td>70B</td><td>Unos 43 GB</td><td>48 GB o más</td><td>Estaciones de trabajo y equipos con varias tarjetas</td></tr>
+<tr><td>671B (completo)</td><td>Cientos de GB</td><td>Hardware de servidor</td><td>No es para un PC doméstico</td></tr>
+</tbody></table></div>
+<p>Para saber cuánta memoria de vídeo tienes, abre el Administrador de tareas → Rendimiento → GPU y mira la memoria dedicada. Cómo quedan otros modelos con cada cantidad lo tienes en nuestra guía sobre <a href="../best-local-ai-models-by-vram/">los mejores modelos de IA local según la memoria de vídeo</a>.</p>
+
+<h2 id="el-camino-manual-ollama">El camino manual: Ollama</h2>
+<ol>
+<li><b>Instala Ollama.</b> Descárgalo para Windows desde la web oficial y ejecuta el instalador. Funciona en segundo plano y añade el comando <code>ollama</code>.</li>
+<li><b>Descarga el modelo.</b> Abre una terminal y escribe <code>ollama pull deepseek-r1:14b</code>. Cambia <code>14b</code> por el tamaño que quepa en tu tarjeta: <code>7b</code>, <code>8b</code>, <code>32b</code>. La descarga ocupa lo que indica la tabla, así que tarda un rato.</li>
+<li><b>Ejecútalo.</b> Escribe <code>ollama run deepseek-r1:14b</code> y haz una pregunta. Primero aparece el razonamiento y después la respuesta.</li>
+</ol>
+<p>Con eso ya tienes un chat en la terminal. Una ventana con historial de chats, documentos y voz es otro trabajo; el camino completo está en <a href="../run-ai-locally-on-windows/">cómo usar IA local en tu PC con Windows</a>. Si prefieres un programa con interfaz gráfica a una terminal, mira <a href="../ollama-vs-lm-studio/">Ollama vs LM Studio</a>.</p>
+
+<h2 id="velocidad-y-calidad-frente-al-chat-en-la-nube">Velocidad y calidad frente al chat en la nube</h2>
+<ul>
+<li><b>Calidad.</b> El chat en la nube usa el modelo completo en hardware de servidor. Una versión destilada de 14B es claramente más floja: sabe menos, pierde antes el hilo en problemas largos y rinde peor fuera del inglés y el chino. La versión de 32B reduce la distancia, pero no la elimina.</li>
+<li><b>Velocidad.</b> Cuando el modelo cabe en tu memoria de vídeo, el texto aparece más rápido de lo que puedes leer. Pero un modelo de razonamiento escribe mucho antes de empezar la respuesta, así que una pregunta difícil puede llevarle desde varios segundos hasta uno o dos minutos de reflexión.</li>
+<li><b>Extras.</b> El chat en la nube puede buscar en internet. Un modelo local, por sí solo, sabe únicamente lo que aprendió en el entrenamiento.</li>
+<li><b>Límites.</b> En local no hay ninguno: ni cola, ni «servidor ocupado», ni tope diario.</li>
+</ul>
+<p>Un resumen honesto: el R1 local es un asistente de razonamiento capaz para los problemas del día a día, no una copia del servicio en la nube.</p>
+
+<h2 id="privacidad-la-diferencia-de-verdad">Privacidad: la diferencia de verdad</h2>
+<p>En el chat en la nube, todo lo que escribes va a los servidores de la empresa y se trata según sus condiciones. Con un modelo local, nada sale de tu PC. El modelo es un archivo en tu disco; funciona con el cable de red desenchufado. Tus preguntas, los documentos que pegas y el razonamiento del modelo se quedan en tu equipo.</p>
+<p>Para mucha gente, este es el motivo para usarlo en casa, y no el precio: los documentos de trabajo, los asuntos personales y el código sujeto a un acuerdo de confidencialidad se pueden tratar sin enviarlos a ningún sitio.</p>
+
+<h2 id="problemas-habituales">Problemas habituales</h2>
+<ul>
+<li><b>La respuesta va a paso de tortuga.</b> El modelo solo cabe en parte en la memoria de vídeo y el resto se ejecuta en el procesador. Cierra el juego o el navegador con muchas pestañas —también ocupan memoria de vídeo— o baja un tamaño.</li>
+<li><b>Piensa durante muchísimo tiempo.</b> Así funciona este modelo. Haz una pregunta más concreta o usa un modelo de chat normal para las cosas sencillas. El razonamiento solo compensa en las tareas que lo necesitan.</li>
+<li><b>El razonamiento se come la conversación.</b> Un razonamiento largo llena la ventana de contexto, y el modelo empieza a olvidar el principio del chat. Abre un chat nuevo para cada problema nuevo.</li>
+<li><b>Razona bien y aun así se equivoca.</b> Un texto seguro y paso a paso no es una prueba. Comprueba el resultado, sobre todo los números.</li>
+<li><b>La descarga se detiene.</b> Ejecuta otra vez el mismo comando <code>pull</code>; continúa desde donde se quedó.</li>
+</ul>
+<p>Hay más casos en <a href="../local-ai-troubleshooting/">los problemas más comunes de la IA local y cómo solucionarlos</a>.</p>
+
+<h2 id="el-camino-corto-athena">El camino corto: Athena</h2>
+<p>Athena es una aplicación para Windows que instala Ollama y los modelos por ti y los reúne en una sola ventana de chat. Su lista de modelos incluye DeepSeek R1 · 14B (una versión de la comunidad del modelo destilado, de unos 8,4 GB) como opción de razonamiento paso a paso. Durante la instalación, Athena lee tu memoria de vídeo y marca si el modelo irá bien o lento en tu PC. Un aviso honesto: en Athena este modelo solo razona y responde; no busca en internet ni controla el PC. De eso se encargan otros modelos de la lista.</p>
+
+</article>
+
+<section class="cta" aria-label="Athena">
+  <div class="t">
+    <h2>El camino corto: un solo instalador</h2>
+    <p>Athena lo configura todo por ti en Windows y lo reúne en una sola ventana de chat.</p>
+    <ul><li><svg><use href="#ok"/></svg>Revisa tu equipo e instala los modelos que le van bien</li><li><svg><use href="#ok"/></svg>Chat, fotos, imágenes, vídeo, música, voz, documentos</li><li><svg><use href="#ok"/></svg>Funciona sin internet; sin cuenta, nada sale de tu PC</li><li><svg><use href="#ok"/></svg>$10 una vez, sin suscripción</li></ul>
+    <div class="row"><a class="btn buy" href="../../#buy">Comprar Athena · $10</a><a class="btn ghost" href="../../">Mira cómo funciona</a></div>
+  </div>
+  <div class="pic"><img src="../../../img/app-chat.jpg" alt="Athena responde a una pregunta con búsqueda web en un PC con Windows" width="1200" height="750" loading="lazy"></div>
+</section>
+
+<div class="more">
+<b>Más guías</b>
+<div class="g"><a href="../ai-video-generator-on-your-pc/">Generador de vídeo con IA en tu propio PC: qué hace falta<small>6 min de lectura</small></a><a href="../local-chatgpt-alternative/">Alternativa local a ChatGPT: tu propio chat de IA en el PC, sin suscripción<small>6 min de lectura</small></a><a href="../run-ai-locally-on-windows/">Cómo usar IA local en tu PC con Windows<small>5 min de lectura</small></a><a href="../">Todas las guías<small>La lista completa</small></a></div>
+</div>
+</div>
+
+<footer>¿Dudas o has visto un error? <a href="mailto:support@aegispocketlabs.com">support@aegispocketlabs.com</a> · <a href="../../../terms/">Condiciones, reembolsos y privacidad</a> · <a href="../../">athena.aegispocketlabs.com</a></footer>
+</body>
+</html>
