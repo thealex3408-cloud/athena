@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Unzensierte KI-Modelle erklärt: Was sie sind – und was nicht | Athena</title>
+<meta name="description" content="Sogenannte unzensierte („abliterated“) KI-Modelle einfach erklärt: wie sie entstehen, was sie ändern, legitime Einsatzzwecke und was deine Verantwortung bleibt.">
+<link rel="canonical" href="https://athena.aegispocketlabs.com/de/guides/uncensored-local-ai-models/">
+<link rel="alternate" hreflang="en" href="https://athena.aegispocketlabs.com/guides/uncensored-local-ai-models/">
+<link rel="alternate" hreflang="ru" href="https://athena.aegispocketlabs.com/ru/guides/uncensored-local-ai-models/">
+<link rel="alternate" hreflang="es" href="https://athena.aegispocketlabs.com/es/guides/uncensored-local-ai-models/">
+<link rel="alternate" hreflang="de" href="https://athena.aegispocketlabs.com/de/guides/uncensored-local-ai-models/">
+<link rel="alternate" hreflang="fr" href="https://athena.aegispocketlabs.com/fr/guides/uncensored-local-ai-models/">
+<link rel="alternate" hreflang="x-default" href="https://athena.aegispocketlabs.com/guides/uncensored-local-ai-models/">
+<link rel="icon" href="../../../favicon.ico" sizes="48x48">
+<link rel="icon" href="../../../icon.svg" type="image/svg+xml">
+<link rel="icon" href="../../../icon-192.png" type="image/png" sizes="192x192">
+<link rel="apple-touch-icon" href="../../../apple-touch-icon.png">
+<meta name="theme-color" content="#0d0d0f">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Athena">
+<meta property="og:title" content="Unzensierte KI-Modelle erklärt: Was sie sind – und was nicht | Athena">
+<meta property="og:description" content="Sogenannte unzensierte („abliterated“) KI-Modelle einfach erklärt: wie sie entstehen, was sie ändern, legitime Einsatzzwecke und was deine Verantwortung bleibt.">
+<meta property="og:url" content="https://athena.aegispocketlabs.com/de/guides/uncensored-local-ai-models/">
+<meta property="og:image" content="https://athena.aegispocketlabs.com/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="../../../fonts/onest-latin.woff2" as="font" type="font/woff2" crossorigin>
+<style>@font-face{font-family:"Onest";font-style:normal;font-weight:400 700;font-display:swap;src:url(../../../fonts/onest-cyrillic-ext.woff2) format("woff2");unicode-range:U+0460-052F,U+1C80-1C8A,U+20B4,U+2DE0-2DFF,U+A640-A69F,U+FE2E-FE2F}@font-face{font-family:"Onest";font-style:normal;font-weight:400 700;font-display:swap;src:url(../../../fonts/onest-cyrillic.woff2) format("woff2");unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}@font-face{font-family:"Onest";font-style:normal;font-weight:400 700;font-display:swap;src:url(../../../fonts/onest-latin-ext.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF}@font-face{font-family:"Onest";font-style:normal;font-weight:400 700;font-display:swap;src:url(../../../fonts/onest-latin.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}</style>
+<script type="application/ld+json">[{"@context":"https://schema.org","@type":"Article","headline":"„Unzensierte“ KI-Modelle erklärt: was sie sind, warum Menschen sie nutzen und wo die Grenzen liegen","description":"Sogenannte unzensierte („abliterated“) KI-Modelle einfach erklärt: wie sie entstehen, was sie ändern, legitime Einsatzzwecke und was deine Verantwortung bleibt.","dateModified":"2026-12-22","mainEntityOfPage":"https://athena.aegispocketlabs.com/de/guides/uncensored-local-ai-models/","inLanguage":"de","image":"https://athena.aegispocketlabs.com/og.png","author":{"@type":"Organization","name":"Aegis Pocket Labs","url":"https://athena.aegispocketlabs.com/"},"publisher":{"@type":"Organization","name":"Aegis Pocket Labs","logo":{"@type":"ImageObject","url":"https://athena.aegispocketlabs.com/icon-512.png"}}},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Athena","item":"https://athena.aegispocketlabs.com/de/"},{"@type":"ListItem","position":2,"name":"Anleitungen","item":"https://athena.aegispocketlabs.com/de/guides/"},{"@type":"ListItem","position":3,"name":"„Unzensierte“ KI-Modelle erklärt: was sie sind, warum Menschen sie nutzen und wo die Grenzen liegen","item":"https://athena.aegispocketlabs.com/de/guides/uncensored-local-ai-models/"}]}]</script>
+<style>
+:root{color-scheme:dark;--bg:#0d0d0f;--bg2:#121214;--card:#161618;--line:#27272c;--ink:#f3f1ee;--mute:#a9a6a1;--dim:#908d88;--ember:#f29a5c;--gold:#ffd9a8;--deep:#d9653a;--ok:#8fd49a}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.7 Onest,"Segoe UI",system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+a{color:var(--gold);text-underline-offset:3px}
+a:focus-visible{outline:2px solid var(--gold);outline-offset:3px;border-radius:4px}
+img,svg{max-width:100%}
+
+/* the same bar as on the main page */
+nav{position:sticky;top:0;z-index:20;background:#0d0d0fd1;background:color-mix(in srgb,var(--bg) 82%,transparent);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border-bottom:1px solid #1e1e22}
+nav .in{display:flex;align-items:center;gap:24px;height:64px;padding-inline:max(5vw,16px);max-width:calc(1180px + 10vw);margin-inline:auto}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;font-weight:700;font-size:18px;letter-spacing:-.01em;color:var(--ink)}
+.logo svg{width:30px;height:30px}
+.links{display:flex;gap:24px;margin-left:auto;font-size:15px}
+.links a{text-decoration:none;color:var(--mute)}.links a:hover,.links a[aria-current]{color:var(--ink)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;height:50px;padding:0 24px;border-radius:12px;text-decoration:none;font:600 16px Onest,"Segoe UI",sans-serif;white-space:nowrap;transition:transform .15s,filter .15s}
+.btn:active{transform:scale(.98)}
+.buy{background:linear-gradient(180deg,#f7a86e,#e8824a);color:#1d0f07;box-shadow:0 1px 0 #ffffff55 inset,0 10px 30px -12px #f29a5c}
+.buy:hover{filter:brightness(1.07)}
+.ghost{background:#ffffff0a;color:var(--ink);border:1px solid var(--line)}.ghost:hover{background:#ffffff12}
+nav .buy{height:40px;padding:0 16px;font-size:15px;flex:none}
+@media(max-width:720px){.links{display:none}nav .buy{margin-left:auto}}
+
+/* the head of the article: a warm glow behind the title, like the main page's first screen */
+.hero{position:relative;padding:clamp(40px,6vw,76px) max(5vw,16px) clamp(28px,4vw,44px);overflow:hidden;border-bottom:1px solid #1a1a1e}
+.hero::before{content:"";position:absolute;inset:-40% -10% auto;height:520px;background:radial-gradient(60% 60% at 50% 40%,#f29a5c26,#f29a5c0a 45%,transparent 70%);pointer-events:none}
+.hero .in{position:relative;max-width:860px;margin-inline:auto}
+.crumbs{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:14px;color:var(--dim);margin-bottom:18px}
+.crumbs a{color:var(--mute);text-decoration:none}.crumbs a:hover{color:var(--ink)}
+.tag{display:inline-block;font-size:12.5px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--ember);border:1px solid #f29a5c40;background:#f29a5c12;border-radius:99px;padding:4px 12px;margin-bottom:16px}
+h1{font-size:clamp(30px,4.4vw,48px);line-height:1.12;letter-spacing:-.02em;font-weight:600;margin:0 0 16px}
+.byline{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;color:var(--dim);font-size:14.5px}
+.byline svg{width:22px;height:22px;flex:none}
+.byline span{display:inline-flex;align-items:center;gap:8px}
+
+.wrap{max-width:calc(860px + 2 * max(5vw,16px));margin-inline:auto;padding:clamp(26px,4vw,44px) max(5vw,16px) 80px}
+/* what is on the page */
+.toc{border:1px solid var(--line);background:var(--bg2);border-radius:16px;padding:16px 20px;margin-bottom:34px}
+.toc b{display:block;font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--dim);margin-bottom:8px}
+.toc ol{margin:0;padding-left:22px;columns:2;column-gap:32px;font-size:15.5px}
+.toc li{margin:3px 0;break-inside:avoid;color:var(--dim)}
+.toc a{color:var(--mute);text-decoration:none}.toc a:hover{color:var(--gold)}
+@media(max-width:640px){.toc ol{columns:1}}
+
+article h2{font-size:clamp(23px,2.6vw,29px);line-height:1.25;letter-spacing:-.015em;font-weight:600;margin:52px 0 12px;padding-top:6px}
+article h2::before{content:"";display:block;width:44px;height:3px;border-radius:3px;background:linear-gradient(90deg,var(--ember),var(--gold));margin-bottom:16px}
+article h3{font-size:19px;line-height:1.35;font-weight:600;margin:28px 0 6px;color:var(--ink)}
+article p,article li{color:#d6d3ce}
+article p{margin:12px 0}
+article li{margin:7px 0}
+article li::marker{color:var(--ember)}
+article b{color:var(--ink);font-weight:600}
+.lead{font-size:clamp(18px,1.7vw,20.5px);line-height:1.6;color:#e9e6e1;margin-top:0}
+ul,ol{padding-left:24px}
+code{background:#1c1c20;border:1px solid #2a2a30;border-radius:7px;padding:2px 7px;font:14.5px Consolas,"Cascadia Mono",monospace;color:#ffe2bd;white-space:nowrap}
+.card{border:1px solid #3a2a1e;background:linear-gradient(180deg,#1b1613,#151414);border-radius:16px;padding:18px 22px;margin:22px 0;position:relative}
+.card::before{content:"";position:absolute;left:0;top:18px;bottom:18px;width:3px;border-radius:3px;background:linear-gradient(180deg,var(--gold),var(--deep))}
+.card p{margin:4px 0}
+.tw{overflow-x:auto;margin:20px 0;border:1px solid var(--line);border-radius:16px;background:var(--bg2)}
+table{border-collapse:collapse;width:100%;font-size:15.5px;min-width:560px}
+th,td{padding:12px 14px;text-align:left;vertical-align:top;color:#d6d3ce;border-bottom:1px solid #1f1f24}
+tr:last-child td{border-bottom:0}
+thead th{background:#18181b;color:var(--ink);font-weight:600;font-size:14.5px;border-bottom:1px solid var(--line);position:sticky;top:0}
+tbody td:first-child{color:var(--ink);font-weight:500}
+tbody tr:hover td{background:#ffffff05}
+td.y{color:var(--ok);font-weight:500}td.n{color:var(--dim)}
+/* the column of the product this site is about */
+table.cmp th:last-child,table.cmp td:last-child{background:#f29a5c0d;border-left:1px solid #f29a5c33}
+table.cmp thead th:last-child{color:var(--gold)}
+
+/* the offer at the end */
+.cta{display:grid;grid-template-columns:1.05fr .95fr;gap:0;border:1px solid #4a3220;background:linear-gradient(135deg,#221812,#15130f 60%);border-radius:22px;margin:56px 0 0;overflow:hidden;box-shadow:0 30px 80px -50px #f29a5c}
+.cta .t{padding:28px 30px}
+.cta h2{margin:0 0 10px;font-size:25px;line-height:1.25;letter-spacing:-.015em;font-weight:600}
+.cta h2::before{content:none}
+.cta p{color:#d6d3ce;margin:0 0 6px;font-size:16px}
+.cta ul{list-style:none;padding:0;margin:14px 0 20px;display:grid;gap:7px;font-size:15.5px;color:#d6d3ce}
+.cta li{display:flex;gap:9px;align-items:flex-start}
+.cta li svg{width:18px;height:18px;flex:none;margin-top:5px;color:var(--ok)}
+.cta .row{display:flex;flex-wrap:wrap;gap:10px}
+.cta .pic{position:relative;min-height:240px;border-left:1px solid #3a281b;background:#0f0f11}
+.cta .pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:left top}
+@media(max-width:760px){.cta{grid-template-columns:1fr}.cta .pic{min-height:210px;border-left:0;border-top:1px solid #3a281b}}
+
+.more{margin-top:46px}
+.more>b{display:block;font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--dim);margin-bottom:12px}
+.more .g{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}
+.more a{display:block;border:1px solid var(--line);background:var(--card);border-radius:14px;padding:14px 16px;text-decoration:none;color:var(--ink);font-weight:500;line-height:1.4;transition:border-color .15s,transform .15s}
+.more a:hover{border-color:#f29a5c66;transform:translateY(-2px)}
+.more a small{display:block;color:var(--dim);font-weight:400;font-size:14px;margin-top:4px}
+footer{border-top:1px solid #1a1a1e;margin-top:60px;padding:26px max(5vw,16px) 40px;color:var(--dim);font-size:14.5px;text-align:center}
+footer a{color:var(--mute)}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFD9A8"/><stop offset=".55" stop-color="#F29A5C"/><stop offset="1" stop-color="#D9653A"/></linearGradient>
+<radialGradient id="c"><stop offset="0" stop-color="#FFF6E8"/><stop offset=".45" stop-color="#FFC98A"/><stop offset="1" stop-color="#F08A4B" stop-opacity="0"/></radialGradient>
+<linearGradient id="o" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#F29A5C" stop-opacity="0"/><stop offset=".5" stop-color="#FFD9A8"/><stop offset="1" stop-color="#F29A5C" stop-opacity="0"/></linearGradient>
+<symbol id="mark" viewBox="0 0 100 100"><path d="M14 46 A 38 38 0 0 1 86 46" fill="none" stroke="url(#o)" stroke-width="3.2" stroke-linecap="round"/><path d="M27 80 L50 30 L73 80" fill="none" stroke="url(#g)" stroke-width="8.5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="50" cy="62" r="15" fill="url(#c)"/><circle cx="50" cy="62" r="5.2" fill="#FFF6E8"/></symbol>
+<symbol id="ok" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+</defs></svg>
+
+<nav>
+  <div class="in">
+    <a class="logo" href="../../" aria-label="Athena"><svg><use href="#mark"/></svg>Athena</a>
+    <div class="links">
+      <a href="../../#features">Funktionen</a>
+      <a href="../../#devices">Dein PC</a>
+      <a href="../../#price">Preis</a>
+      <a href="../" aria-current="page">Anleitungen</a>
+    </div>
+    <a class="btn buy" href="../../#buy">Athena kaufen</a>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="in">
+    <div class="crumbs"><a href="../../">Athena</a><span>/</span><a href="../">Anleitungen</a></div>
+    <span class="tag">Erklärt</span>
+    <h1>„Unzensierte“ KI-Modelle erklärt: was sie sind, warum Menschen sie nutzen und wo die Grenzen liegen</h1>
+    <div class="byline"><span><svg><use href="#mark"/></svg>Aegis Pocket Labs, die Entwickler von Athena</span><span>Aktualisiert 2026-12-22</span><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>4 Min. Lesezeit</span></div>
+  </div>
+</header>
+
+<div class="wrap">
+<div class="toc" role="navigation" aria-label="Auf dieser Seite"><b>Auf dieser Seite</b><ol><li><a href="#warum-assistenten-ablehnen">Warum Assistenten ablehnen</a></li><li><a href="#was-unzensiert-tats-chlich-bedeutet">Was „unzensiert“ tatsächlich bedeutet</a></li><li><a href="#warum-es-das-nur-bei-lokaler-ki-gibt">Warum es das nur bei lokaler KI gibt</a></li><li><a href="#was-es-nicht-ndert">Was es nicht ändert</a></li><li><a href="#wie-du-eines-vern-nftig-ausw-hlst">Wie du eines vernünftig auswählst</a></li><li><a href="#wo-athena-steht">Wo Athena steht</a></li></ol></div>
+<article>
+<p class="lead">Wer nach einer lokalen KI sucht, sucht oft nach einem „unzensierten“ Modell. Das Wort verspricht mehr, als es bedeutet. Diese Seite erklärt, was solche Modelle wirklich sind, warum ganz normale Menschen sie wollen und was sie nicht ändern.</p>
+
+<h2 id="warum-assistenten-ablehnen">Warum Assistenten ablehnen</h2>
+<p>Sprachmodelle werden in zwei Stufen trainiert. Zuerst lernen sie Sprache und Wissen aus einer riesigen Menge Text. Danach werden sie darauf abgestimmt, sich wie ein Assistent zu verhalten – und ein Teil dieser Abstimmung bringt ihnen bei, manche Anfragen abzulehnen, Warnhinweise anzufügen oder das Gespräch in eine andere Richtung zu lenken.</p>
+<p>Für einen Dienst, den Millionen Fremde nutzen, ist diese Abstimmung sinnvoll. Aber sie ist grob. Ein Modell kann nicht sehen, wer fragt und warum. Deshalb lehnt es oft Dinge ab, die völlig vernünftig sind:</p>
+<ul>
+<li>eine Pflegekraft, die nach Dosierungen und Wechselwirkungen von Medikamenten fragt;</li>
+<li>eine Romanautorin, die einen Tatort oder den Monolog eines Bösewichts schreibt;</li>
+<li>ein Systemadministrator, der wissen will, wie ein Angriff funktioniert, um ihn abzuwehren;</li>
+<li>jemand, der eine offene Frage zur eigenen Gesundheit, zu Recht, Geld oder Beziehungen stellt und statt einer Antwort eine Belehrung bekommt.</li>
+</ul>
+<p>Hinter den meisten Suchen nach „unzensierter KI“ steckt keine Beschwerde über etwas Verbotenes. Es geht darum, von einem Werkzeug wie ein Verdächtiger behandelt zu werden.</p>
+
+<h2 id="was-unzensiert-tats-chlich-bedeutet">Was „unzensiert“ tatsächlich bedeutet</h2>
+<p>Es gibt keine geheime, uneingeschränkte Version der großen Modelle. Was es gibt, sind offen veröffentlichte Modelle, die die Community nach der Veröffentlichung verändert hat. Die häufigste Methode hat einen Fachbegriff: <b>Abliteration</b>.</p>
+<p>Forschende haben herausgefunden, dass die Neigung zum Ablehnen zu einem großen Teil von einem einzelnen, erkennbaren Muster im Modell getragen wird. Bei der Abliteration wird dieses Muster gemessen und entfernt. Das Ergebnis ist dasselbe Modell mit demselben Wissen, das einfach antwortet, statt abzulehnen. So veränderte Modelle tragen im Namen meist den Zusatz „abliterated“ oder „uncensored“ (unzensiert).</p>
+<p>Daraus folgen zwei Dinge, und beide sind wichtig:</p>
+<ul>
+<li><b>Es kommt nichts hinzu.</b> Das Modell gewinnt kein verborgenes Wissen und keine neuen Fähigkeiten. Es weiß genau das, was es vorher wusste; es hört nur auf abzulehnen.</li>
+<li><b>Die Qualität kann sich etwas verschieben.</b> Eine gute Modifikation fällt im Alltag kaum auf; eine nachlässige kann ein Modell etwas weniger treffsicher machen. Sie sind nicht alle gleich gut.</li>
+</ul>
+
+<h2 id="warum-es-das-nur-bei-lokaler-ki-gibt">Warum es das nur bei lokaler KI gibt</h2>
+<p>Ein Cloud-Dienst betreibt sein eigenes Modell auf seinen eigenen Servern nach seinen eigenen Regeln, und diese Regeln gehören zur Abmachung. Bei einem offenen Modell ist das anders: Seine Dateien sind veröffentlicht, jeder darf sie ausführen, und was du auf deinem eigenen Computer ausführst, ist deine Sache. Deshalb gehört diese Art von Modell zur lokalen KI und nicht zu Abos.</p>
+<p>Es hat auch mit Privatsphäre zu tun. Eine offene Frage zu deiner Gesundheit oder deinen Finanzen stellt sich leichter, wenn das Gespräch deinen PC nie verlässt.</p>
+
+<h2 id="was-es-nicht-ndert">Was es nicht ändert</h2>
+<div class="card"><p><b>Ein KI-Modell, das direkt antwortet, ist ein Werkzeug – wie eine Suchmaschine oder eine Bibliothek. Das Gesetz und deine Verantwortung für das, was du mit der Antwort tust, sind genau dieselben wie zuvor.</b></p></div>
+<ul>
+<li><b>Das Gesetz gilt weiterhin.</b> Was in deinem Land zu tun oder herzustellen illegal ist, bleibt illegal – egal, was ein Modell schreibt.</li>
+<li><b>Die Rechte anderer gelten weiterhin.</b> Irgendein Werkzeug zu nutzen, um jemanden zu belästigen, zu betrügen oder sich als jemand anderes auszugeben, oder um Material zu erstellen, das reale Menschen ausbeutet oder ihnen schadet, ist falsch und fast überall eine Straftat.</li>
+<li><b>Es bleibt eine KI.</b> Sie macht Fehler, und zwar mit voller Überzeugung. Ein Modell, das keine Warnhinweise mehr anfügt, erinnert dich auch nicht mehr daran nachzuprüfen. Bei Fragen zu Medizin, Recht, Finanzen oder Sicherheit ist die Antwort ein Ausgangspunkt: Prüf sie nach.</li>
+<li><b>Es ist für Erwachsene.</b> Ein Modell ohne Ablehnungen gibt man keinem Kind in die Hand.</li>
+</ul>
+
+<h2 id="wie-du-eines-vern-nftig-ausw-hlst">Wie du eines vernünftig auswählst</h2>
+<ul>
+<li><b>Geh von einem guten Basismodell aus.</b> Eine modifizierte Version kann nur so viel wie das Modell, aus dem sie entstanden ist.</li>
+<li><b>Bevorzuge bekannte Herausgeber.</b> Nimm Versionen aus Quellen mit Vorgeschichte und vielen Nutzern, keinen unbekannten Upload.</li>
+<li><b>Wähl die Größe passend zu deiner Hardware.</b> Wie bei jedem lokalen Modell gilt: Das Modell, das auf deine Grafikkarte passt, ist das, das schnell antwortet.</li>
+<li><b>Vergleich es mit dem Original.</b> Stell beiden dieselben gewöhnlichen Fragen. Ist die modifizierte Version bei normalen Aufgaben deutlich schlechter, probier eine andere.</li>
+</ul>
+
+<h2 id="wo-athena-steht">Wo Athena steht</h2>
+<p>Athena ist eine Windows-App, die offene Modelle auf deinem eigenen PC installiert und ausführt. Ihre Modellliste enthält Versionen, die direkt antworten, ohne Ablehnungen und Belehrungen – dazu die Werkzeuge drumherum: Dokumente, Bilder, Stimme, Websuche mit einem Schalter zum Abstellen.</p>
+<p>Was wir versprechen, ist eng gefasst und ehrlich: Die Modelle laufen auf deinem Computer, niemand liest deine Gespräche, und die Assistentin beantwortet die Frage, die du gestellt hast. Was du fragst und was du mit den Antworten tust, liegt in deiner Verantwortung, wie es in unseren <a href="../../../terms/">Nutzungsbedingungen</a> steht. Athena ist für Erwachsene gedacht.</p>
+
+</article>
+
+<section class="cta" aria-label="Athena">
+  <div class="t">
+    <h2>Der kurze Weg: ein Installer</h2>
+    <p>Athena richtet all das unter Windows für dich ein und bündelt es in einem einzigen Chatfenster.</p>
+    <ul><li><svg><use href="#ok"/></svg>Prüft deine Hardware und installiert passende Modelle</li><li><svg><use href="#ok"/></svg>Chat, Fotos, Bilder, Video, Musik, Sprache, Dokumente</li><li><svg><use href="#ok"/></svg>Läuft offline; kein Konto, nichts verlässt deinen PC</li><li><svg><use href="#ok"/></svg>Einmalig $10, kein Abo</li></ul>
+    <div class="row"><a class="btn buy" href="../../#buy">Athena kaufen · $10</a><a class="btn ghost" href="../../">So funktioniert es</a></div>
+  </div>
+  <div class="pic"><img src="../../../img/app-chat.jpg" alt="Athena beantwortet eine Frage mit Websuche auf einem Windows-PC" width="1200" height="750" loading="lazy"></div>
+</section>
+
+<div class="more">
+<b>Weitere Anleitungen</b>
+<div class="g"><a href="../local-ai-troubleshooting/">Lokale KI funktioniert nicht? Die häufigsten Probleme und wie du sie löst<small>4 Min. Lesezeit</small></a><a href="../ai-model-parameters-quantization/">So liest du den Namen eines KI-Modells: Parameter, Quantisierung und Kontext erklärt<small>5 Min. Lesezeit</small></a><a href="../how-ai-models-are-measured/">Wie KI-Modelle gemessen werden: Tempo, Benchmarks und was die Zahlen nicht verraten<small>5 Min. Lesezeit</small></a><a href="../">Alle Anleitungen<small>Die ganze Liste</small></a></div>
+</div>
+</div>
+
+<footer>Fragen oder einen Fehler gefunden? <a href="mailto:support@aegispocketlabs.com">support@aegispocketlabs.com</a> · <a href="../../../terms/">Bedingungen, Erstattung und Datenschutz</a> · <a href="../../">athena.aegispocketlabs.com</a></footer>
+</body>
+</html>
