@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How to run AI locally on a Windows PC: a plain guide | Athena</title>
+<meta name="description" content="What you need to run AI on your own Windows computer: the hardware, the programs, the models, and the steps, by hand or with one installer.">
+<link rel="canonical" href="https://athena.aegispocketlabs.com/guides/run-ai-locally-on-windows/">
+<link rel="icon" href="../../icon.svg" type="image/svg+xml">
+<meta property="og:type" content="article">
+<meta property="og:title" content="How to run AI locally on a Windows PC: a plain guide | Athena">
+<meta property="og:description" content="What you need to run AI on your own Windows computer: the hardware, the programs, the models, and the steps, by hand or with one installer.">
+<meta property="og:url" content="https://athena.aegispocketlabs.com/guides/run-ai-locally-on-windows/">
+<meta property="og:image" content="https://athena.aegispocketlabs.com/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"How to run AI locally on a Windows PC","description":"What you need to run AI on your own Windows computer: the hardware, the programs, the models, and the steps, by hand or with one installer.","dateModified":"2026-12-22","mainEntityOfPage":"https://athena.aegispocketlabs.com/guides/run-ai-locally-on-windows/","inLanguage":"en","author":{"@type":"Organization","name":"Aegis Pocket Labs","url":"https://athena.aegispocketlabs.com/"},"publisher":{"@type":"Organization","name":"Aegis Pocket Labs"}}</script>
+<style>
+:root{color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:#0d0d0f;color:#f3f1ee;font:17px/1.7 "Segoe UI",system-ui,-apple-system,Roboto,sans-serif}
+main{max-width:780px;margin:0 auto;padding:36px 22px 70px}
+a{color:#ffd9a8}
+a:focus-visible{outline:2px solid #ffd9a8;outline-offset:2px}
+.back{display:inline-block;margin-bottom:24px;color:#a9a6a1;text-decoration:none}
+h1{font-size:34px;line-height:1.2;margin:0 0 10px}
+h2{font-size:23px;line-height:1.3;margin:42px 0 8px;color:#f29a5c}
+h3{font-size:18px;margin:26px 0 4px}
+p,li{color:#d6d3ce}
+li{margin:5px 0}
+.lead{font-size:19px;color:#e9e6e1}
+.date{color:#908d88;font-size:15px;margin:0 0 18px}
+.card{border:1px solid #27272c;background:#161618;border-radius:12px;padding:16px 20px;margin:18px 0}
+.card p{margin:6px 0}
+ul,ol{padding-left:24px}
+code{background:#1c1c20;border:1px solid #2a2a30;border-radius:6px;padding:1px 6px;font:15px Consolas,"Cascadia Mono",monospace;color:#ffe2bd}
+.tw{overflow-x:auto;margin:16px 0}
+table{border-collapse:collapse;width:100%;font-size:15.5px}
+th,td{border:1px solid #2a2a30;padding:9px 11px;text-align:left;vertical-align:top;color:#d6d3ce}
+th{background:#18181b;color:#f3f1ee}
+td.y{color:#9be29b}td.n{color:#908d88}
+.cta{border:1px solid #5a3a22;background:linear-gradient(180deg,#1f1712,#161312);border-radius:14px;padding:20px 22px;margin:34px 0}
+.cta h2{margin:0 0 6px;color:#ffd9a8;font-size:21px}
+.btn{display:inline-block;margin-top:10px;background:linear-gradient(180deg,#f7ae74,#e37f45);color:#1d0f07;font-weight:700;text-decoration:none;border-radius:10px;padding:11px 20px}
+.more{margin-top:44px;border-top:1px solid #27272c;padding-top:18px}
+.more a{display:block;margin:6px 0}
+footer{color:#908d88;font-size:15px;margin-top:36px}
+</style>
+</head>
+<body>
+<main>
+<a class="back" href="../../">← Athena</a>
+<article>
+<h1>How to run AI locally on a Windows PC</h1>
+<p class="date">Updated 2026-12-22 · by Aegis Pocket Labs, the maker of Athena</p>
+<p class="lead">You can run a capable AI assistant on your own Windows PC, with no subscription and nothing sent to a server. This guide explains what that takes: the hardware, the programs involved, and the steps, first by hand and then the short way.</p>
+
+<h2>What "local AI" means</h2>
+<p>A cloud assistant runs on someone else's computers: you type, your text travels to a data centre, an answer comes back. A local assistant runs the AI model on your own machine. Three things follow from that:</p>
+<ul>
+<li><b>Privacy.</b> Your chats, photos and documents never leave your PC.</li>
+<li><b>No running costs.</b> There is no monthly fee and no message limit; the only cost is electricity.</li>
+<li><b>It works offline.</b> After the models are downloaded, the internet is not needed.</li>
+</ul>
+<p>The trade-off is that your hardware sets the ceiling. A model that fits your graphics card answers quickly; a model that is too big for it runs slowly or not at all.</p>
+
+<h2>What hardware you need</h2>
+<p>Two numbers matter most: the memory of your graphics card (video memory, often written VRAM) and the ordinary memory of the PC (RAM).</p>
+<ul>
+<li><b>Chat.</b> Small language models run on almost any PC from the last several years, even without a separate graphics card, only slower. With 8 GB of RAM you can chat; 16 GB is more comfortable. A graphics card with more video memory lets you run larger, smarter models at a good speed.</li>
+<li><b>Pictures, video and music.</b> These are much heavier than chat and really want a graphics card. NVIDIA cards have the widest support; recent AMD Radeon cards work too with the right build of the software.</li>
+<li><b>Disk space.</b> Models are large files. Plan about 5 GB for a basic chat setup and 30–60 GB if you also want pictures, music and video. A second drive is fine: the big files do not have to live on the system drive.</li>
+</ul>
+<p>You do not need to buy anything to find out what your PC can do. Start with a small model; if it is fast, try a bigger one.</p>
+
+<h2>The pieces of a local AI setup</h2>
+<p>"Local AI" is not one program. A full setup is usually made of these parts:</p>
+<div class="tw"><table>
+<thead><tr><th>Part</th><th>What it does</th><th>Typical choice</th></tr></thead>
+<tbody>
+<tr><td>Model engine</td><td>Loads a language model and runs it on your graphics card or processor</td><td>Ollama, llama.cpp, LM Studio</td></tr>
+<tr><td>Language models</td><td>The "brain": files of several gigabytes each</td><td>Open models such as Qwen or Gemma, in a size that fits your card</td></tr>
+<tr><td>Chat window</td><td>Where you type and read</td><td>The engine's own app, or a separate interface such as Open WebUI</td></tr>
+<tr><td>Image generator</td><td>Draws pictures, makes video and music</td><td>ComfyUI plus a set of model files for each task</td></tr>
+<tr><td>Speech</td><td>Turns your voice into text and answers into speech</td><td>Whisper for listening, Piper for speaking</td></tr>
+<tr><td>Tools</td><td>Lets the model read documents, search the web, work with files</td><td>Extra programs or plug-ins, set up one by one</td></tr>
+</tbody></table></div>
+<p>Each part is free and good. The work is in choosing versions that fit your hardware and making them talk to each other.</p>
+
+<h2>Doing it by hand: the steps</h2>
+<h3>1. Install a model engine</h3>
+<p>Download Ollama for Windows from its official site and run the installer. It works in the background and adds an <code>ollama</code> command.</p>
+<h3>2. Download a model that fits</h3>
+<p>Open a terminal and run a model by name, for example <code>ollama run qwen3:4b</code>. The first run downloads it. Pick the size by your video memory: models are published in several sizes, and the one that fits entirely into your graphics card is the one that answers fast. If the answer crawls, the model is too big: choose a smaller one.</p>
+<h3>3. Add a chat window</h3>
+<p>You can chat in the terminal or in the engine's own app. For a fuller interface with chat history, people often install Open WebUI, which usually means installing Docker first.</p>
+<h3>4. Add pictures</h3>
+<p>Download the portable build of ComfyUI that matches your graphics card, unpack it, then download the model files for the image model you want — typically three or four files that go into specific folders — and load a workflow for that model. Video and music are separate models with their own files and workflows.</p>
+<h3>5. Add voice and documents</h3>
+<p>Speech recognition and a voice need a Python environment with the right packages; reading PDF, Word and Excel files needs a few more. Then the pieces have to be connected to the chat.</p>
+<h3>6. Keep it running</h3>
+<p>The language model and the image model compete for the same video memory, so one has to be unloaded before the other starts. Updates of one part sometimes break another. This is the ongoing cost of a hand-built setup.</p>
+<p>None of this is hard for someone who enjoys it, and you learn a lot. It is an evening or a weekend, depending on how far you go.</p>
+
+<h2>Common problems and what they mean</h2>
+<ul>
+<li><b>The answer is very slow.</b> The model does not fit into video memory and is running partly on the processor. Use a smaller model, or close programs that use the graphics card.</li>
+<li><b>"Out of memory", or the engine stops.</b> Something else is holding the video memory — very often a game, or a browser with many tabs. Close it and try again.</li>
+<li><b>A download breaks at 80%.</b> Model files are huge and home connections drop. Good tools continue from where they stopped; start the same download again instead of deleting the partial file.</li>
+<li><b>The picture generator starts but refuses to draw.</b> A model file is missing or sits in the wrong folder, or the build does not match the graphics driver.</li>
+<li><b>Not enough disk space.</b> Check the drive the models go to, not only the system drive.</li>
+</ul>
+
+<h2>Is a local model as good as a cloud one?</h2>
+<p>For everyday work — explaining, writing, summarising, translating, code, reading a photo or a document — current open models on a decent graphics card are good and fast. The largest cloud models are still ahead on the hardest reasoning tasks, and they do not depend on your hardware. Many people use both: local for anything private and for unlimited everyday use, cloud for the occasional hard problem.</p>
+
+</article>
+<div class="cta">
+<h2>The short way: one installer</h2>
+<p>Athena sets all of this up for you on Windows: it checks your hardware, installs the engines, downloads models that fit and gives you one app for chat, photos, pictures, video, music and voice. US$10 once, no subscription, no account.</p>
+<a class="btn" href="../../#buy">See Athena · $10</a>
+</div>
+<div class="more">
+<b>More guides</b>
+<a href="../lm-studio-ollama-alternatives/">Local AI apps for Windows compared: LM Studio, Ollama, Jan, Open WebUI, ComfyUI and Athena</a><a href="../private-offline-ai-assistant/">A private AI assistant that works offline: what really stays on your PC</a><a href="../">All guides</a>
+</div>
+<footer>Questions or a correction? <a href="mailto:support@aegispocketlabs.com">support@aegispocketlabs.com</a></footer>
+</main>
+</body>
+</html>
