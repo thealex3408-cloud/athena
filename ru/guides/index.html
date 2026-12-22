@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Руководства: ИИ на своём компьютере | Athena</title>
+<meta name="description" content="Простые руководства о локальном ИИ на Windows: что нужно, чем отличаются бесплатные программы, что значит «приватно» и «без интернета».">
+<link rel="canonical" href="https://athena.aegispocketlabs.com/ru/guides/">
+<link rel="alternate" hreflang="en" href="https://athena.aegispocketlabs.com/guides/">
+<link rel="alternate" hreflang="ru" href="https://athena.aegispocketlabs.com/ru/guides/">
+<link rel="alternate" hreflang="x-default" href="https://athena.aegispocketlabs.com/guides/">
+<link rel="icon" href="../../icon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#0d0d0f">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Athena">
+<meta property="og:title" content="Руководства: ИИ на своём компьютере | Athena">
+<meta property="og:description" content="Простые руководства о локальном ИИ на Windows: что нужно, чем отличаются бесплатные программы, что значит «приватно» и «без интернета».">
+<meta property="og:url" content="https://athena.aegispocketlabs.com/ru/guides/">
+<meta property="og:image" content="https://athena.aegispocketlabs.com/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"CollectionPage","name":"Руководства: ИИ на своём компьютере","url":"https://athena.aegispocketlabs.com/ru/guides/","inLanguage":"ru"}</script>
+<style>
+:root{color-scheme:dark;--bg:#0d0d0f;--bg2:#121214;--card:#161618;--line:#27272c;--ink:#f3f1ee;--mute:#a9a6a1;--dim:#908d88;--ember:#f29a5c;--gold:#ffd9a8;--deep:#d9653a;--ok:#8fd49a}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.7 Onest,"Segoe UI",system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+a{color:var(--gold);text-underline-offset:3px}
+a:focus-visible{outline:2px solid var(--gold);outline-offset:3px;border-radius:4px}
+img,svg{max-width:100%}
+
+/* the same bar as on the main page */
+nav{position:sticky;top:0;z-index:20;background:#0d0d0fd1;background:color-mix(in srgb,var(--bg) 82%,transparent);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border-bottom:1px solid #1e1e22}
+nav .in{display:flex;align-items:center;gap:24px;height:64px;padding-inline:max(5vw,16px);max-width:calc(1180px + 10vw);margin-inline:auto}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;font-weight:700;font-size:18px;letter-spacing:-.01em;color:var(--ink)}
+.logo svg{width:30px;height:30px}
+.links{display:flex;gap:24px;margin-left:auto;font-size:15px}
+.links a{text-decoration:none;color:var(--mute)}.links a:hover,.links a[aria-current]{color:var(--ink)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;height:50px;padding:0 24px;border-radius:12px;text-decoration:none;font:600 16px Onest,"Segoe UI",sans-serif;white-space:nowrap;transition:transform .15s,filter .15s}
+.btn:active{transform:scale(.98)}
+.buy{background:linear-gradient(180deg,#f7a86e,#e8824a);color:#1d0f07;box-shadow:0 1px 0 #ffffff55 inset,0 10px 30px -12px #f29a5c}
+.buy:hover{filter:brightness(1.07)}
+.ghost{background:#ffffff0a;color:var(--ink);border:1px solid var(--line)}.ghost:hover{background:#ffffff12}
+nav .buy{height:40px;padding:0 16px;font-size:15px;flex:none}
+@media(max-width:720px){.links{display:none}nav .buy{margin-left:auto}}
+
+/* the head of the article: a warm glow behind the title, like the main page's first screen */
+.hero{position:relative;padding:clamp(40px,6vw,76px) max(5vw,16px) clamp(28px,4vw,44px);overflow:hidden;border-bottom:1px solid #1a1a1e}
+.hero::before{content:"";position:absolute;inset:-40% -10% auto;height:520px;background:radial-gradient(60% 60% at 50% 40%,#f29a5c26,#f29a5c0a 45%,transparent 70%);pointer-events:none}
+.hero .in{position:relative;max-width:860px;margin-inline:auto}
+.crumbs{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:14px;color:var(--dim);margin-bottom:18px}
+.crumbs a{color:var(--mute);text-decoration:none}.crumbs a:hover{color:var(--ink)}
+.tag{display:inline-block;font-size:12.5px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--ember);border:1px solid #f29a5c40;background:#f29a5c12;border-radius:99px;padding:4px 12px;margin-bottom:16px}
+h1{font-size:clamp(30px,4.4vw,48px);line-height:1.12;letter-spacing:-.02em;font-weight:600;margin:0 0 16px}
+.byline{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;color:var(--dim);font-size:14.5px}
+.byline svg{width:22px;height:22px;flex:none}
+.byline span{display:inline-flex;align-items:center;gap:8px}
+
+.wrap{max-width:calc(860px + 2 * max(5vw,16px));margin-inline:auto;padding:clamp(26px,4vw,44px) max(5vw,16px) 80px}
+/* what is on the page */
+.toc{border:1px solid var(--line);background:var(--bg2);border-radius:16px;padding:16px 20px;margin-bottom:34px}
+.toc b{display:block;font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--dim);margin-bottom:8px}
+.toc ol{margin:0;padding-left:22px;columns:2;column-gap:32px;font-size:15.5px}
+.toc li{margin:3px 0;break-inside:avoid;color:var(--dim)}
+.toc a{color:var(--mute);text-decoration:none}.toc a:hover{color:var(--gold)}
+@media(max-width:640px){.toc ol{columns:1}}
+
+article h2{font-size:clamp(23px,2.6vw,29px);line-height:1.25;letter-spacing:-.015em;font-weight:600;margin:52px 0 12px;padding-top:6px}
+article h2::before{content:"";display:block;width:44px;height:3px;border-radius:3px;background:linear-gradient(90deg,var(--ember),var(--gold));margin-bottom:16px}
+article h3{font-size:19px;line-height:1.35;font-weight:600;margin:28px 0 6px;color:var(--ink)}
+article p,article li{color:#d6d3ce}
+article p{margin:12px 0}
+article li{margin:7px 0}
+article li::marker{color:var(--ember)}
+article b{color:var(--ink);font-weight:600}
+.lead{font-size:clamp(18px,1.7vw,20.5px);line-height:1.6;color:#e9e6e1;margin-top:0}
+ul,ol{padding-left:24px}
+code{background:#1c1c20;border:1px solid #2a2a30;border-radius:7px;padding:2px 7px;font:14.5px Consolas,"Cascadia Mono",monospace;color:#ffe2bd;white-space:nowrap}
+.card{border:1px solid #3a2a1e;background:linear-gradient(180deg,#1b1613,#151414);border-radius:16px;padding:18px 22px;margin:22px 0;position:relative}
+.card::before{content:"";position:absolute;left:0;top:18px;bottom:18px;width:3px;border-radius:3px;background:linear-gradient(180deg,var(--gold),var(--deep))}
+.card p{margin:4px 0}
+.tw{overflow-x:auto;margin:20px 0;border:1px solid var(--line);border-radius:16px;background:var(--bg2)}
+table{border-collapse:collapse;width:100%;font-size:15.5px;min-width:560px}
+th,td{padding:12px 14px;text-align:left;vertical-align:top;color:#d6d3ce;border-bottom:1px solid #1f1f24}
+tr:last-child td{border-bottom:0}
+thead th{background:#18181b;color:var(--ink);font-weight:600;font-size:14.5px;border-bottom:1px solid var(--line);position:sticky;top:0}
+tbody td:first-child{color:var(--ink);font-weight:500}
+tbody tr:hover td{background:#ffffff05}
+td.y{color:var(--ok);font-weight:500}td.n{color:var(--dim)}
+/* the column of the product this site is about */
+table.cmp th:last-child,table.cmp td:last-child{background:#f29a5c0d;border-left:1px solid #f29a5c33}
+table.cmp thead th:last-child{color:var(--gold)}
+
+/* the offer at the end */
+.cta{display:grid;grid-template-columns:1.05fr .95fr;gap:0;border:1px solid #4a3220;background:linear-gradient(135deg,#221812,#15130f 60%);border-radius:22px;margin:56px 0 0;overflow:hidden;box-shadow:0 30px 80px -50px #f29a5c}
+.cta .t{padding:28px 30px}
+.cta h2{margin:0 0 10px;font-size:25px;line-height:1.25;letter-spacing:-.015em;font-weight:600}
+.cta h2::before{content:none}
+.cta p{color:#d6d3ce;margin:0 0 6px;font-size:16px}
+.cta ul{list-style:none;padding:0;margin:14px 0 20px;display:grid;gap:7px;font-size:15.5px;color:#d6d3ce}
+.cta li{display:flex;gap:9px;align-items:flex-start}
+.cta li svg{width:18px;height:18px;flex:none;margin-top:5px;color:var(--ok)}
+.cta .row{display:flex;flex-wrap:wrap;gap:10px}
+.cta .pic{position:relative;min-height:240px;border-left:1px solid #3a281b;background:#0f0f11}
+.cta .pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:left top}
+@media(max-width:760px){.cta{grid-template-columns:1fr}.cta .pic{min-height:210px;border-left:0;border-top:1px solid #3a281b}}
+
+.more{margin-top:46px}
+.more>b{display:block;font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--dim);margin-bottom:12px}
+.more .g{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}
+.more a{display:block;border:1px solid var(--line);background:var(--card);border-radius:14px;padding:14px 16px;text-decoration:none;color:var(--ink);font-weight:500;line-height:1.4;transition:border-color .15s,transform .15s}
+.more a:hover{border-color:#f29a5c66;transform:translateY(-2px)}
+.more a small{display:block;color:var(--dim);font-weight:400;font-size:14px;margin-top:4px}
+footer{border-top:1px solid #1a1a1e;margin-top:60px;padding:26px max(5vw,16px) 40px;color:var(--dim);font-size:14.5px;text-align:center}
+footer a{color:var(--mute)}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFD9A8"/><stop offset=".55" stop-color="#F29A5C"/><stop offset="1" stop-color="#D9653A"/></linearGradient>
+<radialGradient id="c"><stop offset="0" stop-color="#FFF6E8"/><stop offset=".45" stop-color="#FFC98A"/><stop offset="1" stop-color="#F08A4B" stop-opacity="0"/></radialGradient>
+<linearGradient id="o" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#F29A5C" stop-opacity="0"/><stop offset=".5" stop-color="#FFD9A8"/><stop offset="1" stop-color="#F29A5C" stop-opacity="0"/></linearGradient>
+<symbol id="mark" viewBox="0 0 100 100"><path d="M14 46 A 38 38 0 0 1 86 46" fill="none" stroke="url(#o)" stroke-width="3.2" stroke-linecap="round"/><path d="M27 80 L50 30 L73 80" fill="none" stroke="url(#g)" stroke-width="8.5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="50" cy="62" r="15" fill="url(#c)"/><circle cx="50" cy="62" r="5.2" fill="#FFF6E8"/></symbol>
+<symbol id="ok" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+</defs></svg>
+
+<nav>
+  <div class="in">
+    <a class="logo" href="../" aria-label="Athena"><svg><use href="#mark"/></svg>Athena</a>
+    <div class="links">
+      <a href="../#features">Возможности</a>
+      <a href="../#devices">Твой ПК</a>
+      <a href="../#price">Цена</a>
+      <a href="./" aria-current="page">Руководства</a>
+    </div>
+    <a class="btn buy" href="../#buy">Купить Athena</a>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="in">
+    <div class="crumbs"><a href="../">Athena</a><span>/</span><span>Руководства</span></div>
+    <span class="tag">Руководства</span>
+    <h1>Руководства: ИИ на своём компьютере</h1>
+    <div class="byline"><span><svg><use href="#mark"/></svg>Aegis Pocket Labs, разработчик Athena</span><span>Обновлено 2026-12-22</span></div>
+  </div>
+</header>
+
+<div class="wrap">
+
+<article>
+<p class="lead">Простые ответы на вопросы, которые задают перед тем, как запустить ИИ на своём компьютере. Пишут разработчики Athena — и честно говорят о бесплатных альтернативах.</p><div class="more" style="margin-top:26px"><div class="g" style="grid-template-columns:1fr"><a href="run-ai-locally-on-windows/" style="padding:20px 22px"><span class="tag" style="margin-bottom:10px">Инструкция</span><span style="display:block;font-size:20px;font-weight:600;line-height:1.3">Как запустить ИИ на своём компьютере с Windows</span><small style="font-size:15.5px;margin-top:8px">Что нужно, чтобы запустить ИИ на своём компьютере с Windows: железо, программы, модели и шаги — вручную или одним установщиком.</small><small style="margin-top:10px;color:var(--ember)">5 мин чтения →</small></a><a href="graphics-card-for-local-ai/" style="padding:20px 22px"><span class="tag" style="margin-bottom:10px">Железо</span><span style="display:block;font-size:20px;font-weight:600;line-height:1.3">Какая видеокарта нужна для локального ИИ?</span><small style="font-size:15.5px;margin-top:8px">Сколько видеопамяти нужно локальному ИИ для чата, картинок, видео и музыки, что работает без видеокарты и на что смотреть перед покупкой.</small><small style="margin-top:10px;color:var(--ember)">4 мин чтения →</small></a><a href="local-ai-on-laptop-without-gpu/" style="padding:20px 22px"><span class="tag" style="margin-bottom:10px">Железо</span><span style="display:block;font-size:20px;font-weight:600;line-height:1.3">Локальный ИИ на ноутбуке без видеокарты: что реально работает</span><small style="font-size:15.5px;margin-top:8px">Что может обычный ноутбук или офисный компьютер без дискретной видеокарты в работе с локальным ИИ, насколько это быстро и как выжать из него максимум.</small><small style="margin-top:10px;color:var(--ember)">3 мин чтения →</small></a><a href="lm-studio-ollama-alternatives/" style="padding:20px 22px"><span class="tag" style="margin-bottom:10px">Сравнение</span><span style="display:block;font-size:20px;font-weight:600;line-height:1.3">Сравнение программ для локального ИИ на Windows: LM Studio, Ollama, Jan, Open WebUI, ComfyUI и Athena</span><small style="font-size:15.5px;margin-top:8px">Честное сравнение популярных способов запустить ИИ на своём компьютере: что делает каждый, что остаётся на тебе и кому он подходит.</small><small style="margin-top:10px;color:var(--ember)">4 мин чтения →</small></a><a href="ai-without-subscription/" style="padding:20px 22px"><span class="tag" style="margin-bottom:10px">Цена</span><span style="display:block;font-size:20px;font-weight:600;line-height:1.3">ИИ без подписки: сколько стоит свой ассистент и от чего придётся отказаться</span><small style="font-size:15.5px;margin-top:8px">Честное сравнение ежемесячной платы за облачный ИИ и ИИ на своём компьютере: реальные расходы, что получаешь, что теряешь и кому что выбрать.</small><small style="margin-top:10px;color:var(--ember)">3 мин чтения →</small></a><a href="ai-image-generator-on-your-pc/" style="padding:20px 22px"><span class="tag" style="margin-bottom:10px">Инструкция</span><span style="display:block;font-size:20px;font-weight:600;line-height:1.3">Как запустить ИИ-генератор картинок на своём компьютере</span><small style="font-size:15.5px;margin-top:8px">Что нужно, чтобы делать ИИ-картинки на своём компьютере с Windows: железо, программы и модели, как написать хорошее описание и частые проблемы.</small><small style="margin-top:10px;color:var(--ember)">4 мин чтения →</small></a><a href="ai-for-documents-without-cloud/" style="padding:20px 22px"><span class="tag" style="margin-bottom:10px">Приватность</span><span style="display:block;font-size:20px;font-weight:600;line-height:1.3">ИИ для твоих документов без загрузки в облако</span><small style="font-size:15.5px;margin-top:8px">Как использовать ИИ для договоров, отчётов, медицинских выписок и других личных документов, не выпуская их с компьютера: что работает и за чем следить.</small><small style="margin-top:10px;color:var(--ember)">4 мин чтения →</small></a><a href="private-offline-ai-assistant/" style="padding:20px 22px"><span class="tag" style="margin-bottom:10px">Приватность</span><span style="display:block;font-size:20px;font-weight:600;line-height:1.3">Приватный ИИ-ассистент, который работает без интернета: что на самом деле остаётся на твоём компьютере</span><small style="font-size:15.5px;margin-top:8px">Как понять, действительно ли ИИ-ассистент приватный: куда уходит твой текст, что значит «без интернета» и как проверить это самому.</small><small style="margin-top:10px;color:var(--ember)">4 мин чтения →</small></a><a href="uncensored-local-ai-models/" style="padding:20px 22px"><span class="tag" style="margin-bottom:10px">Разбор</span><span style="display:block;font-size:20px;font-weight:600;line-height:1.3">ИИ-модели «без цензуры»: что это такое, зачем ими пользуются и где проходят границы</span><small style="font-size:15.5px;margin-top:8px">Просто о так называемых моделях без цензуры («abliterated»): как их делают, что в них меняется, законные применения и что остаётся на твоей ответственности.</small><small style="margin-top:10px;color:var(--ember)">4 мин чтения →</small></a><a href="local-ai-troubleshooting/" style="padding:20px 22px"><span class="tag" style="margin-bottom:10px">Решение проблем</span><span style="display:block;font-size:20px;font-weight:600;line-height:1.3">Локальный ИИ не работает? Частые проблемы и как их исправить</span><small style="font-size:15.5px;margin-top:8px">Почему локальная ИИ-модель тормозит, ей не хватает памяти, она не запускается или не скачивается и что делать на Windows с Ollama, ComfyUI и похожими программами.</small><small style="margin-top:10px;color:var(--ember)">5 мин чтения →</small></a><a href="ai-model-parameters-quantization/" style="padding:20px 22px"><span class="tag" style="margin-bottom:10px">Разбор</span><span style="display:block;font-size:20px;font-weight:600;line-height:1.3">Как читать название ИИ-модели: параметры, квантование и контекст простыми словами</span><small style="font-size:15.5px;margin-top:8px">Что значат 9B, Q4_K_M, GGUF и контекст 32K, как они влияют на качество, скорость и память модели и как выбрать подходящую версию для своего компьютера.</small><small style="margin-top:10px;color:var(--ember)">6 мин чтения →</small></a><a href="how-ai-models-are-measured/" style="padding:20px 22px"><span class="tag" style="margin-bottom:10px">Разбор</span><span style="display:block;font-size:20px;font-weight:600;line-height:1.3">Как оценивают ИИ-модели: скорость, бенчмарки и то, о чём цифры молчат</span><small style="font-size:15.5px;margin-top:8px">Что на самом деле измеряют токены в секунду, баллы бенчмарков и рейтинги, почему они могут обманывать и как самому проверить ИИ-модель за десять минут.</small><small style="margin-top:10px;color:var(--ember)">5 мин чтения →</small></a></div></div>
+</article>
+
+<section class="cta" aria-label="Athena">
+  <div class="t">
+    <h2>Короткий путь: один установщик</h2>
+    <p>Athena сама настроит всё это на Windows и соберёт в одном окне чата.</p>
+    <ul><li><svg><use href="#ok"/></svg>Проверяет железо и ставит модели, которые на нём пойдут</li><li><svg><use href="#ok"/></svg>Чат, фото, картинки, видео, музыка, голос, документы</li><li><svg><use href="#ok"/></svg>Работает без интернета; без аккаунта, ничего не уходит с ПК</li><li><svg><use href="#ok"/></svg>$10 один раз, без подписки</li></ul>
+    <div class="row"><a class="btn buy" href="../#buy">Купить Athena · $10</a><a class="btn ghost" href="../">Как это работает</a></div>
+  </div>
+  <div class="pic"><img src="../../img/app-chat.jpg" alt="Athena отвечает на вопрос с поиском в интернете на компьютере с Windows" width="1200" height="750" loading="lazy"></div>
+</section>
+
+<div class="more">
+<b>Об Athena</b>
+<div class="g"><a href="../">Athena: приватный ИИ на твоём компьютере с Windows<small>Что умеет, на каких ПК работает, цена</small></a><a href="../../terms/">Условия, возврат и конфиденциальность<small>Кто продаёт Athena и как устроен возврат</small></a></div>
+</div>
+</div>
+
+<footer>Вопрос или нашёл ошибку? <a href="mailto:support@aegispocketlabs.com">support@aegispocketlabs.com</a> · <a href="../../terms/">Условия, возврат и конфиденциальность</a> · <a href="../">athena.aegispocketlabs.com</a></footer>
+</body>
+</html>
