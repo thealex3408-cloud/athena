@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Comment mesurer un modèle d'IA : benchmarks, tokens par seconde | Athena</title>
+<meta name="description" content="Ce que mesurent vraiment les tokens par seconde, les scores de benchmarks et les classements, pourquoi ils trompent, et comment juger un modèle en dix minutes.">
+<link rel="canonical" href="https://athena.aegispocketlabs.com/fr/guides/how-ai-models-are-measured/">
+<link rel="alternate" hreflang="en" href="https://athena.aegispocketlabs.com/guides/how-ai-models-are-measured/">
+<link rel="alternate" hreflang="ru" href="https://athena.aegispocketlabs.com/ru/guides/how-ai-models-are-measured/">
+<link rel="alternate" hreflang="es" href="https://athena.aegispocketlabs.com/es/guides/how-ai-models-are-measured/">
+<link rel="alternate" hreflang="de" href="https://athena.aegispocketlabs.com/de/guides/how-ai-models-are-measured/">
+<link rel="alternate" hreflang="fr" href="https://athena.aegispocketlabs.com/fr/guides/how-ai-models-are-measured/">
+<link rel="alternate" hreflang="x-default" href="https://athena.aegispocketlabs.com/guides/how-ai-models-are-measured/">
+<link rel="icon" href="../../../favicon.ico" sizes="48x48">
+<link rel="icon" href="../../../icon.svg" type="image/svg+xml">
+<link rel="icon" href="../../../icon-192.png" type="image/png" sizes="192x192">
+<link rel="apple-touch-icon" href="../../../apple-touch-icon.png">
+<meta name="theme-color" content="#0d0d0f">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Athena">
+<meta property="og:title" content="Comment mesurer un modèle d'IA : benchmarks, tokens par seconde | Athena">
+<meta property="og:description" content="Ce que mesurent vraiment les tokens par seconde, les scores de benchmarks et les classements, pourquoi ils trompent, et comment juger un modèle en dix minutes.">
+<meta property="og:url" content="https://athena.aegispocketlabs.com/fr/guides/how-ai-models-are-measured/">
+<meta property="og:image" content="https://athena.aegispocketlabs.com/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="../../../fonts/onest-latin.woff2" as="font" type="font/woff2" crossorigin>
+<style>@font-face{font-family:"Onest";font-style:normal;font-weight:400 700;font-display:swap;src:url(../../../fonts/onest-cyrillic-ext.woff2) format("woff2");unicode-range:U+0460-052F,U+1C80-1C8A,U+20B4,U+2DE0-2DFF,U+A640-A69F,U+FE2E-FE2F}@font-face{font-family:"Onest";font-style:normal;font-weight:400 700;font-display:swap;src:url(../../../fonts/onest-cyrillic.woff2) format("woff2");unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}@font-face{font-family:"Onest";font-style:normal;font-weight:400 700;font-display:swap;src:url(../../../fonts/onest-latin-ext.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF}@font-face{font-family:"Onest";font-style:normal;font-weight:400 700;font-display:swap;src:url(../../../fonts/onest-latin.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}</style>
+<script type="application/ld+json">[{"@context":"https://schema.org","@type":"Article","headline":"Comment on mesure les modèles d'IA : vitesse, benchmarks et ce que les chiffres ne disent pas","description":"Ce que mesurent vraiment les tokens par seconde, les scores de benchmarks et les classements, pourquoi ils trompent, et comment juger un modèle en dix minutes.","dateModified":"2026-12-22","mainEntityOfPage":"https://athena.aegispocketlabs.com/fr/guides/how-ai-models-are-measured/","inLanguage":"fr","image":"https://athena.aegispocketlabs.com/og.png","author":{"@type":"Organization","name":"Aegis Pocket Labs","url":"https://athena.aegispocketlabs.com/"},"publisher":{"@type":"Organization","name":"Aegis Pocket Labs","logo":{"@type":"ImageObject","url":"https://athena.aegispocketlabs.com/icon-512.png"}}},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Athena","item":"https://athena.aegispocketlabs.com/fr/"},{"@type":"ListItem","position":2,"name":"Guides","item":"https://athena.aegispocketlabs.com/fr/guides/"},{"@type":"ListItem","position":3,"name":"Comment on mesure les modèles d'IA : vitesse, benchmarks et ce que les chiffres ne disent pas","item":"https://athena.aegispocketlabs.com/fr/guides/how-ai-models-are-measured/"}]}]</script>
+<style>
+:root{color-scheme:dark;--bg:#0d0d0f;--bg2:#121214;--card:#161618;--line:#27272c;--ink:#f3f1ee;--mute:#a9a6a1;--dim:#908d88;--ember:#f29a5c;--gold:#ffd9a8;--deep:#d9653a;--ok:#8fd49a}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.7 Onest,"Segoe UI",system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+a{color:var(--gold);text-underline-offset:3px}
+a:focus-visible{outline:2px solid var(--gold);outline-offset:3px;border-radius:4px}
+img,svg{max-width:100%}
+
+/* the same bar as on the main page */
+nav{position:sticky;top:0;z-index:20;background:#0d0d0fd1;background:color-mix(in srgb,var(--bg) 82%,transparent);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border-bottom:1px solid #1e1e22}
+nav .in{display:flex;align-items:center;gap:24px;height:64px;padding-inline:max(5vw,16px);max-width:calc(1180px + 10vw);margin-inline:auto}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;font-weight:700;font-size:18px;letter-spacing:-.01em;color:var(--ink)}
+.logo svg{width:30px;height:30px}
+.links{display:flex;gap:24px;margin-left:auto;font-size:15px}
+.links a{text-decoration:none;color:var(--mute)}.links a:hover,.links a[aria-current]{color:var(--ink)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;height:50px;padding:0 24px;border-radius:12px;text-decoration:none;font:600 16px Onest,"Segoe UI",sans-serif;white-space:nowrap;transition:transform .15s,filter .15s}
+.btn:active{transform:scale(.98)}
+.buy{background:linear-gradient(180deg,#f7a86e,#e8824a);color:#1d0f07;box-shadow:0 1px 0 #ffffff55 inset,0 10px 30px -12px #f29a5c}
+.buy:hover{filter:brightness(1.07)}
+.ghost{background:#ffffff0a;color:var(--ink);border:1px solid var(--line)}.ghost:hover{background:#ffffff12}
+nav .buy{height:40px;padding:0 16px;font-size:15px;flex:none}
+@media(max-width:720px){.links{display:none}nav .buy{margin-left:auto}}
+
+/* the head of the article: a warm glow behind the title, like the main page's first screen */
+.hero{position:relative;padding:clamp(40px,6vw,76px) max(5vw,16px) clamp(28px,4vw,44px);overflow:hidden;border-bottom:1px solid #1a1a1e}
+.hero::before{content:"";position:absolute;inset:-40% -10% auto;height:520px;background:radial-gradient(60% 60% at 50% 40%,#f29a5c26,#f29a5c0a 45%,transparent 70%);pointer-events:none}
+.hero .in{position:relative;max-width:860px;margin-inline:auto}
+.crumbs{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:14px;color:var(--dim);margin-bottom:18px}
+.crumbs a{color:var(--mute);text-decoration:none}.crumbs a:hover{color:var(--ink)}
+.tag{display:inline-block;font-size:12.5px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--ember);border:1px solid #f29a5c40;background:#f29a5c12;border-radius:99px;padding:4px 12px;margin-bottom:16px}
+h1{font-size:clamp(30px,4.4vw,48px);line-height:1.12;letter-spacing:-.02em;font-weight:600;margin:0 0 16px}
+.byline{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;color:var(--dim);font-size:14.5px}
+.byline svg{width:22px;height:22px;flex:none}
+.byline span{display:inline-flex;align-items:center;gap:8px}
+
+.wrap{max-width:calc(860px + 2 * max(5vw,16px));margin-inline:auto;padding:clamp(26px,4vw,44px) max(5vw,16px) 80px}
+/* what is on the page */
+.toc{border:1px solid var(--line);background:var(--bg2);border-radius:16px;padding:16px 20px;margin-bottom:34px}
+.toc b{display:block;font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--dim);margin-bottom:8px}
+.toc ol{margin:0;padding-left:22px;columns:2;column-gap:32px;font-size:15.5px}
+.toc li{margin:3px 0;break-inside:avoid;color:var(--dim)}
+.toc a{color:var(--mute);text-decoration:none}.toc a:hover{color:var(--gold)}
+@media(max-width:640px){.toc ol{columns:1}}
+
+article h2{font-size:clamp(23px,2.6vw,29px);line-height:1.25;letter-spacing:-.015em;font-weight:600;margin:52px 0 12px;padding-top:6px}
+article h2::before{content:"";display:block;width:44px;height:3px;border-radius:3px;background:linear-gradient(90deg,var(--ember),var(--gold));margin-bottom:16px}
+article h3{font-size:19px;line-height:1.35;font-weight:600;margin:28px 0 6px;color:var(--ink)}
+article p,article li{color:#d6d3ce}
+article p{margin:12px 0}
+article li{margin:7px 0}
+article li::marker{color:var(--ember)}
+article b{color:var(--ink);font-weight:600}
+.lead{font-size:clamp(18px,1.7vw,20.5px);line-height:1.6;color:#e9e6e1;margin-top:0}
+ul,ol{padding-left:24px}
+code{background:#1c1c20;border:1px solid #2a2a30;border-radius:7px;padding:2px 7px;font:14.5px Consolas,"Cascadia Mono",monospace;color:#ffe2bd;white-space:nowrap}
+.card{border:1px solid #3a2a1e;background:linear-gradient(180deg,#1b1613,#151414);border-radius:16px;padding:18px 22px;margin:22px 0;position:relative}
+.card::before{content:"";position:absolute;left:0;top:18px;bottom:18px;width:3px;border-radius:3px;background:linear-gradient(180deg,var(--gold),var(--deep))}
+.card p{margin:4px 0}
+.tw{overflow-x:auto;margin:20px 0;border:1px solid var(--line);border-radius:16px;background:var(--bg2)}
+table{border-collapse:collapse;width:100%;font-size:15.5px;min-width:560px}
+th,td{padding:12px 14px;text-align:left;vertical-align:top;color:#d6d3ce;border-bottom:1px solid #1f1f24}
+tr:last-child td{border-bottom:0}
+thead th{background:#18181b;color:var(--ink);font-weight:600;font-size:14.5px;border-bottom:1px solid var(--line);position:sticky;top:0}
+tbody td:first-child{color:var(--ink);font-weight:500}
+tbody tr:hover td{background:#ffffff05}
+td.y{color:var(--ok);font-weight:500}td.n{color:var(--dim)}
+/* the column of the product this site is about */
+table.cmp th:last-child,table.cmp td:last-child{background:#f29a5c0d;border-left:1px solid #f29a5c33}
+table.cmp thead th:last-child{color:var(--gold)}
+
+/* the offer at the end */
+.cta{display:grid;grid-template-columns:1.05fr .95fr;gap:0;border:1px solid #4a3220;background:linear-gradient(135deg,#221812,#15130f 60%);border-radius:22px;margin:56px 0 0;overflow:hidden;box-shadow:0 30px 80px -50px #f29a5c}
+.cta .t{padding:28px 30px}
+.cta h2{margin:0 0 10px;font-size:25px;line-height:1.25;letter-spacing:-.015em;font-weight:600}
+.cta h2::before{content:none}
+.cta p{color:#d6d3ce;margin:0 0 6px;font-size:16px}
+.cta ul{list-style:none;padding:0;margin:14px 0 20px;display:grid;gap:7px;font-size:15.5px;color:#d6d3ce}
+.cta li{display:flex;gap:9px;align-items:flex-start}
+.cta li svg{width:18px;height:18px;flex:none;margin-top:5px;color:var(--ok)}
+.cta .row{display:flex;flex-wrap:wrap;gap:10px}
+.cta .pic{position:relative;min-height:240px;border-left:1px solid #3a281b;background:#0f0f11}
+.cta .pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:left top}
+@media(max-width:760px){.cta{grid-template-columns:1fr}.cta .pic{min-height:210px;border-left:0;border-top:1px solid #3a281b}}
+
+.more{margin-top:46px}
+.more>b{display:block;font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--dim);margin-bottom:12px}
+.more .g{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}
+.more a{display:block;border:1px solid var(--line);background:var(--card);border-radius:14px;padding:14px 16px;text-decoration:none;color:var(--ink);font-weight:500;line-height:1.4;transition:border-color .15s,transform .15s}
+.more a:hover{border-color:#f29a5c66;transform:translateY(-2px)}
+.more a small{display:block;color:var(--dim);font-weight:400;font-size:14px;margin-top:4px}
+footer{border-top:1px solid #1a1a1e;margin-top:60px;padding:26px max(5vw,16px) 40px;color:var(--dim);font-size:14.5px;text-align:center}
+footer a{color:var(--mute)}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFD9A8"/><stop offset=".55" stop-color="#F29A5C"/><stop offset="1" stop-color="#D9653A"/></linearGradient>
+<radialGradient id="c"><stop offset="0" stop-color="#FFF6E8"/><stop offset=".45" stop-color="#FFC98A"/><stop offset="1" stop-color="#F08A4B" stop-opacity="0"/></radialGradient>
+<linearGradient id="o" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#F29A5C" stop-opacity="0"/><stop offset=".5" stop-color="#FFD9A8"/><stop offset="1" stop-color="#F29A5C" stop-opacity="0"/></linearGradient>
+<symbol id="mark" viewBox="0 0 100 100"><path d="M14 46 A 38 38 0 0 1 86 46" fill="none" stroke="url(#o)" stroke-width="3.2" stroke-linecap="round"/><path d="M27 80 L50 30 L73 80" fill="none" stroke="url(#g)" stroke-width="8.5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="50" cy="62" r="15" fill="url(#c)"/><circle cx="50" cy="62" r="5.2" fill="#FFF6E8"/></symbol>
+<symbol id="ok" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+</defs></svg>
+
+<nav>
+  <div class="in">
+    <a class="logo" href="../../" aria-label="Athena"><svg><use href="#mark"/></svg>Athena</a>
+    <div class="links">
+      <a href="../../#features">Fonctions</a>
+      <a href="../../#devices">Ton PC</a>
+      <a href="../../#price">Prix</a>
+      <a href="../" aria-current="page">Guides</a>
+    </div>
+    <a class="btn buy" href="../../#buy">Acheter Athena</a>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="in">
+    <div class="crumbs"><a href="../../">Athena</a><span>/</span><a href="../">Guides</a></div>
+    <span class="tag">Explication</span>
+    <h1>Comment on mesure les modèles d'IA : vitesse, benchmarks et ce que les chiffres ne disent pas</h1>
+    <div class="byline"><span><svg><use href="#mark"/></svg>Aegis Pocket Labs, créateur d’Athena</span><span>Mis à jour 2026-12-22</span><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>5 min de lecture</span></div>
+  </div>
+</header>
+
+<div class="wrap">
+<div class="toc" role="navigation" aria-label="Sur cette page"><b>Sur cette page</b><ol><li><a href="#deux-questions-diff-rentes-quelle-vitesse-et-avec-quelle-qualit">Deux questions différentes : à quelle vitesse, et avec quelle qualité</a></li><li><a href="#la-vitesse-les-tokens-par-seconde">La vitesse : les tokens par seconde</a></li><li><a href="#la-qualit-ce-que-sont-les-benchmarks">La qualité : ce que sont les benchmarks</a></li><li><a href="#pourquoi-les-chiffres-peuvent-tromper">Pourquoi les chiffres peuvent tromper</a></li><li><a href="#ce-qui-compte-et-qu-aucun-benchmark-ne-montre">Ce qui compte et qu'aucun benchmark ne montre</a></li><li><a href="#teste-un-mod-le-toi-m-me-en-dix-minutes">Teste un modèle toi-même en dix minutes</a></li><li><a href="#les-mod-les-d-images-se-mesurent-autrement">Les modèles d'images se mesurent autrement</a></li><li><a href="#en-bref">En bref</a></li></ol></div>
+<article>
+<p class="lead">Chaque nouveau modèle d'IA arrive avec un tableau de scores qui montre qu'il bat les autres. La plupart de ces chiffres mesurent quelque chose de réel, et aucun ne te dit si le modèle sera bon pour <em>toi</em>. Cette page explique les mesures courantes et comment tester un modèle toi-même.</p>
+
+<h2 id="deux-questions-diff-rentes-quelle-vitesse-et-avec-quelle-qualit">Deux questions différentes : à quelle vitesse, et avec quelle qualité</h2>
+<p>La « puissance » en IA, ce sont deux choses distinctes qu'on confond souvent :</p>
+<ul>
+<li><b>La vitesse</b> — le temps que met la réponse à s'afficher. Elle dépend surtout de ton matériel et de la taille du modèle.</li>
+<li><b>La qualité</b> — à quel point la réponse est juste et utile. Elle dépend du modèle lui-même.</li>
+</ul>
+<p>Un petit modèle est rapide et fait plus d'erreurs ; un grand est plus lent et plus intelligent. Choisir un modèle, c'est choisir un point entre les deux.</p>
+
+<h2 id="la-vitesse-les-tokens-par-seconde">La vitesse : les tokens par seconde</h2>
+<p>Les modèles écrivent le texte en <b>tokens</b> — des morceaux de mots, chacun valant à peu près trois quarts d'un mot anglais. La vitesse est donnée en <b>tokens par seconde</b>.</p>
+<div class="tw"><table>
+<thead><tr><th>Tokens par seconde</th><th>Ce que ça donne</th></tr></thead>
+<tbody>
+<tr><td>Moins de 3</td><td>Pénible : tu attends chaque phrase</td></tr>
+<tr><td>5–10</td><td>Utilisable ; plus lent que ta lecture</td></tr>
+<tr><td>15–30</td><td>Confortable : à peu près ta vitesse de lecture</td></tr>
+<tr><td>50 et plus</td><td>La réponse s'affiche presque d'un coup</td></tr>
+</tbody></table></div>
+<p>Trois autres chiffres comptent en pratique :</p>
+<ul>
+<li><b>Le délai avant le premier mot.</b> Le modèle lit toute ta question et la conversation avant de commencer à écrire. Avec un long document joint, cela peut prendre plus de temps que la réponse elle-même.</li>
+<li><b>Le temps de chargement.</b> La première question après une pause est plus lente, car le modèle doit être chargé du disque vers la mémoire.</li>
+<li><b>Le temps de réflexion.</b> Les modèles de raisonnement déroulent le problème avant de répondre. La réponse visible commence plus tard, mais elle est meilleure.</li>
+</ul>
+<p>Les vitesses annoncées en ligne valent pour une carte graphique précise. Le même modèle peut être dix fois plus lent sur un PC où il ne tient pas dans la mémoire vidéo.</p>
+
+<h2 id="la-qualit-ce-que-sont-les-benchmarks">La qualité : ce que sont les benchmarks</h2>
+<p>Un <b>benchmark</b> est une série fixe de questions dont on connaît les réponses. Le modèle répond à toutes et reçoit un score. Les principaux types :</p>
+<ul>
+<li><b>Tests de connaissances.</b> Des milliers de questions à choix multiples sur des matières du lycée et de l'université. Ils montrent ce qu'un modèle sait.</li>
+<li><b>Raisonnement et maths.</b> Des problèmes qui demandent plusieurs étapes. Ils montrent si un modèle sait mener une tâche jusqu'au bout.</li>
+<li><b>Programmation.</b> Le modèle doit écrire un programme qui passe des tests, ou corriger un vrai bug dans un vrai projet. Le score est la part de tâches résolues.</li>
+<li><b>Respect des consignes et usage des outils.</b> Le modèle fait-il ce qu'on lui a demandé, dans le format demandé, et appelle-t-il les outils correctement ?</li>
+<li><b>Préférence humaine.</b> On montre à des personnes deux réponses à la même question, sans leur dire quel modèle a écrit laquelle, et elles choisissent la meilleure. Beaucoup de votes de ce genre donnent un classement.</li>
+</ul>
+
+<h2 id="pourquoi-les-chiffres-peuvent-tromper">Pourquoi les chiffres peuvent tromper</h2>
+<ul>
+<li><b>Les modèles ont peut-être déjà vu les questions.</b> Les benchmarks populaires sont publics, et leurs questions finissent dans les données d'entraînement. Un score élevé peut traduire une bonne mémoire plutôt qu'un bon raisonnement.</li>
+<li><b>Un test mesure une seule chose, étroite.</b> Un modèle en tête d'un benchmark de maths peut écrire des lettres raides et sans vie.</li>
+<li><b>Les scores valent pour le modèle complet.</b> La version compressée que tu fais tourner chez toi est un peu plus faible, et personne ne publie ces chiffres-là.</li>
+<li><b>La plupart des tests sont en anglais.</b> Le classement d'un modèle en russe, en allemand ou en chinois peut être bien différent.</li>
+<li><b>Les créateurs choisissent les tests qu'ils montrent.</b> Une annonce met en avant les tests que le modèle gagne.</li>
+<li><b>Quelques points ne veulent rien dire.</b> Un écart d'un ou deux pour cent reste dans le bruit ; tu ne le sentiras pas.</li>
+<li><b>La moyenne et le pire cas diffèrent.</b> Un modèle peut avoir raison neuf fois sur dix et se tromper lourdement la dixième. Les benchmarks donnent la moyenne.</li>
+</ul>
+<p>Les benchmarks sont utiles pour la vue d'ensemble — quels modèles jouent dans la même catégorie — et mauvais pour départager des voisins.</p>
+
+<h2 id="ce-qui-compte-et-qu-aucun-benchmark-ne-montre">Ce qui compte et qu'aucun benchmark ne montre</h2>
+<ul>
+<li><b>Reconnaît-il qu'il ne sait pas ?</b> Un modèle qui invente une réponse avec assurance est pire qu'un modèle qui dit qu'il n'est pas sûr.</li>
+<li><b>Suit-il tes consignes ?</b> « Trois phrases », « en tableau », « en russe » — et les suit-il encore dix messages plus tard ?</li>
+<li><b>Comment écrit-il ?</b> Certains modèles sont concis et naturels ; d'autres délaient chaque réponse avec des préambules et des avertissements.</li>
+<li><b>Garde-t-il le fil ?</b> Dans une longue conversation, se souvient-il de ce qui a été convenu au début ?</li>
+<li><b>Maîtrise-t-il bien ta langue ?</b> La grammaire, des tournures naturelles, sans glisser vers l'anglais.</li>
+</ul>
+
+<h2 id="teste-un-mod-le-toi-m-me-en-dix-minutes">Teste un modèle toi-même en dix minutes</h2>
+<p>Ton propre test vaut plus que n'importe quel classement, parce qu'il mesure tes tâches à toi. Garde une courte liste et passe-la sur chaque modèle que tu essaies :</p>
+<ol>
+<li><b>Une question dont tu connais la réponse</b>, dans ton propre domaine. Tu verras tout de suite si c'est juste, vague ou inventé.</li>
+<li><b>Une question sans bonne réponse</b> — sur quelque chose d'obscur ou d'inventé. Un bon modèle dit qu'il ne sait pas.</li>
+<li><b>Une vraie tâche à toi</b> : une lettre à réécrire, un texte à résumer, un bout de code à corriger.</li>
+<li><b>Une consigne avec des contraintes</b> : « Explique en exactement trois phrases, sans liste. » Compte les phrases.</li>
+<li><b>Une petite énigme de logique</b> qui demande deux ou trois étapes.</li>
+<li><b>La même question dans ta propre langue</b>, si ce n'est pas l'anglais.</li>
+<li><b>Une question de suivi</b> qui renvoie à quelque chose dit plusieurs messages plus tôt.</li>
+</ol>
+<p>Pose chaque question deux fois : les modèles ne répondent pas pareil à chaque fois, et une réponse chanceuse ne prouve rien. Note aussi la vitesse. Un modèle 10 % meilleur et trois fois plus lent est rarement le bon choix.</p>
+
+<h2 id="les-mod-les-d-images-se-mesurent-autrement">Les modèles d'images se mesurent autrement</h2>
+<p>Pour les générateurs d'images, la vitesse est donnée en <b>étapes par seconde</b> ou en secondes par image. Elle dépend de la taille de l'image et du nombre d'étapes dont le modèle a besoin — de quelques-unes pour les modèles rapides à plusieurs dizaines pour les plus anciens. La qualité, elle, n'a aucun chiffre fiable : ce qui compte, c'est que le modèle suive ta description, dessine correctement les mains et le texte, et donne le style que tu veux. Génère la même description sur deux modèles et compare de tes propres yeux.</p>
+
+<h2 id="en-bref">En bref</h2>
+<p>Sers-toi des scores publiés pour retenir quelques modèles d'une taille adaptée à ton matériel. Puis décide avec tes propres questions. Ce que veulent dire les noms et les tailles est expliqué dans notre guide sur <a href="../ai-model-parameters-quantization/">les paramètres, la quantification et le contexte</a>.</p>
+
+</article>
+
+<section class="cta" aria-label="Athena">
+  <div class="t">
+    <h2>Le chemin court : un seul installateur</h2>
+    <p>Athena configure tout cela pour toi sous Windows et le réunit dans une seule fenêtre de chat.</p>
+    <ul><li><svg><use href="#ok"/></svg>Vérifie ton matériel et installe les modèles adaptés</li><li><svg><use href="#ok"/></svg>Chat, photos, images, vidéo, musique, voix, documents</li><li><svg><use href="#ok"/></svg>Fonctionne hors ligne ; pas de compte, rien ne quitte ton PC</li><li><svg><use href="#ok"/></svg>10 $ une fois, sans abonnement</li></ul>
+    <div class="row"><a class="btn buy" href="../../#buy">Acheter Athena · $10</a><a class="btn ghost" href="../../">Voir comment ça marche</a></div>
+  </div>
+  <div class="pic"><img src="../../../img/app-chat.jpg" alt="Athena répond à une question avec recherche web sur un PC Windows" width="1200" height="750" loading="lazy"></div>
+</section>
+
+<div class="more">
+<b>Autres guides</b>
+<div class="g"><a href="../best-local-ai-models-by-vram/">Les meilleurs modèles d'IA locale pour ta carte graphique : 4, 8, 12, 16 et 24 Go de mémoire vidéo<small>5 min de lecture</small></a><a href="../ollama-vs-lm-studio/">Ollama vs LM Studio : lequel choisir ?<small>4 min de lecture</small></a><a href="../top-local-neural-networks/">Les meilleurs modèles d'IA locale pour ton PC : texte, images, vidéo, musique et voix<small>6 min de lecture</small></a><a href="../">Tous les guides<small>La liste complète</small></a></div>
+</div>
+</div>
+
+<footer>Une question ou une erreur à signaler ? <a href="mailto:support@aegispocketlabs.com">support@aegispocketlabs.com</a> · <a href="../../../terms/">Conditions, remboursements et confidentialité</a> · <a href="../../">athena.aegispocketlabs.com</a></footer>
+</body>
+</html>
