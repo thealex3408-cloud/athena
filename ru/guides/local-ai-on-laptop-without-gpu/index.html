@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Локальный ИИ на ноутбуке без видеокарты: что реально работает | Athena</title>
+<title>Нейросеть на ноутбуке без видеокарты: что реально работает | Athena</title>
 <meta name="description" content="Что может обычный ноутбук или офисный компьютер без дискретной видеокарты в работе с локальным ИИ, насколько это быстро и как выжать из него максимум.">
 <link rel="canonical" href="https://athena.aegispocketlabs.com/ru/guides/local-ai-on-laptop-without-gpu/">
 <link rel="alternate" hreflang="en" href="https://athena.aegispocketlabs.com/guides/local-ai-on-laptop-without-gpu/">
@@ -13,14 +13,14 @@
 <meta name="theme-color" content="#0d0d0f">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Athena">
-<meta property="og:title" content="Локальный ИИ на ноутбуке без видеокарты: что реально работает | Athena">
+<meta property="og:title" content="Нейросеть на ноутбуке без видеокарты: что реально работает | Athena">
 <meta property="og:description" content="Что может обычный ноутбук или офисный компьютер без дискретной видеокарты в работе с локальным ИИ, насколько это быстро и как выжать из него максимум.">
 <meta property="og:url" content="https://athena.aegispocketlabs.com/ru/guides/local-ai-on-laptop-without-gpu/">
 <meta property="og:image" content="https://athena.aegispocketlabs.com/og.png">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700&display=swap" rel="stylesheet">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Локальный ИИ на ноутбуке без видеокарты: что реально работает","description":"Что может обычный ноутбук или офисный компьютер без дискретной видеокарты в работе с локальным ИИ, насколько это быстро и как выжать из него максимум.","dateModified":"2026-12-22","mainEntityOfPage":"https://athena.aegispocketlabs.com/ru/guides/local-ai-on-laptop-without-gpu/","inLanguage":"ru","author":{"@type":"Organization","name":"Aegis Pocket Labs","url":"https://athena.aegispocketlabs.com/"},"publisher":{"@type":"Organization","name":"Aegis Pocket Labs"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Локальная нейросеть на ноутбуке без видеокарты: что реально работает","description":"Что может обычный ноутбук или офисный компьютер без дискретной видеокарты в работе с локальным ИИ, насколько это быстро и как выжать из него максимум.","dateModified":"2026-12-22","mainEntityOfPage":"https://athena.aegispocketlabs.com/ru/guides/local-ai-on-laptop-without-gpu/","inLanguage":"ru","author":{"@type":"Organization","name":"Aegis Pocket Labs","url":"https://athena.aegispocketlabs.com/"},"publisher":{"@type":"Organization","name":"Aegis Pocket Labs"}}</script>
 <style>
 :root{color-scheme:dark;--bg:#0d0d0f;--bg2:#121214;--card:#161618;--line:#27272c;--ink:#f3f1ee;--mute:#a9a6a1;--dim:#908d88;--ember:#f29a5c;--gold:#ffd9a8;--deep:#d9653a;--ok:#8fd49a}
 *{box-sizing:border-box;min-width:0}
@@ -143,7 +143,7 @@ footer a{color:var(--mute)}
   <div class="in">
     <div class="crumbs"><a href="../../">Athena</a><span>/</span><a href="../">Руководства</a></div>
     <span class="tag">Железо</span>
-    <h1>Локальный ИИ на ноутбуке без видеокарты: что реально работает</h1>
+    <h1>Локальная нейросеть на ноутбуке без видеокарты: что реально работает</h1>
     <div class="byline"><span><svg><use href="#mark"/></svg>Aegis Pocket Labs, разработчик Athena</span><span>Обновлено 2026-12-22</span><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>3 мин чтения</span></div>
   </div>
 </header>
@@ -160,7 +160,7 @@ footer a{color:var(--mute)}
 <p>Языковая модель — это большая таблица чисел и очень много арифметики. Видеокарта выполняет эту арифметику очень быстро; процессор делает ту же работу медленнее. Больше ничего не меняется: модель, ответы и приватность те же самые.</p>
 <p>Что возможно, решают две вещи в твоём ноутбуке:</p>
 <ul>
-<li><b>Оперативная память (RAM).</b> Модель должна поместиться в неё — рядом с Windows и остальными твоими программами. С 8 GB можно запускать небольшие модели; с 16 GB найдётся место и для средней.</li>
+<li><b>Оперативная память (RAM).</b> Модель должна поместиться в неё — рядом с Windows и остальными твоими программами. С 8 ГБ можно запускать небольшие модели; с 16 ГБ найдётся место и для средней.</li>
 <li><b>Процессор.</b> Больше ядер и более новое поколение — больше слов в секунду. Четырёхъядерный процессор справляется; шесть или восемь ядер заметно лучше.</li>
 </ul>
 <p>Встроенная графика (та, что является частью процессора) немного помогает в некоторых программах, но она делит с ноутбуком его обычную оперативную память, так что общую картину меняет мало.</p>
@@ -212,7 +212,7 @@ footer a{color:var(--mute)}
 
 <div class="more">
 <b>Другие руководства</b>
-<div class="g"><a href="../lm-studio-ollama-alternatives/">Сравнение программ для локального ИИ на Windows: LM Studio, Ollama, Jan, Open WebUI, ComfyUI и Athena<small>4 мин чтения</small></a><a href="../ai-without-subscription/">ИИ без подписки: сколько стоит свой ассистент и от чего придётся отказаться<small>3 мин чтения</small></a><a href="../ai-image-generator-on-your-pc/">Как запустить ИИ-генератор картинок на своём компьютере<small>4 мин чтения</small></a><a href="../">Все руководства<small>Полный список</small></a></div>
+<div class="g"><a href="../lm-studio-ollama-alternatives/">Сравнение программ для локальных нейросетей на Windows: LM Studio, Ollama, Jan, Open WebUI, ComfyUI и Athena<small>4 мин чтения</small></a><a href="../ai-without-subscription/">Нейросеть без подписки: сколько стоит свой ассистент и от чего придётся отказаться<small>3 мин чтения</small></a><a href="../ai-image-generator-on-your-pc/">Как запустить нейросеть для генерации картинок на своём компьютере<small>4 мин чтения</small></a><a href="../">Все руководства<small>Полный список</small></a></div>
 </div>
 </div>
 
