@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Параметры, квантование и контекст ИИ-моделей: что это значит | Athena</title>
+<title>Параметры нейросети, квантование и контекст: что это значит | Athena</title>
 <meta name="description" content="Что значат 9B, Q4_K_M, GGUF и контекст 32K, как они влияют на качество, скорость и память модели и как выбрать подходящую версию для своего компьютера.">
 <link rel="canonical" href="https://athena.aegispocketlabs.com/ru/guides/ai-model-parameters-quantization/">
 <link rel="alternate" hreflang="en" href="https://athena.aegispocketlabs.com/guides/ai-model-parameters-quantization/">
@@ -13,14 +13,14 @@
 <meta name="theme-color" content="#0d0d0f">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Athena">
-<meta property="og:title" content="Параметры, квантование и контекст ИИ-моделей: что это значит | Athena">
+<meta property="og:title" content="Параметры нейросети, квантование и контекст: что это значит | Athena">
 <meta property="og:description" content="Что значат 9B, Q4_K_M, GGUF и контекст 32K, как они влияют на качество, скорость и память модели и как выбрать подходящую версию для своего компьютера.">
 <meta property="og:url" content="https://athena.aegispocketlabs.com/ru/guides/ai-model-parameters-quantization/">
 <meta property="og:image" content="https://athena.aegispocketlabs.com/og.png">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700&display=swap" rel="stylesheet">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Как читать название ИИ-модели: параметры, квантование и контекст простыми словами","description":"Что значат 9B, Q4_K_M, GGUF и контекст 32K, как они влияют на качество, скорость и память модели и как выбрать подходящую версию для своего компьютера.","dateModified":"2026-12-22","mainEntityOfPage":"https://athena.aegispocketlabs.com/ru/guides/ai-model-parameters-quantization/","inLanguage":"ru","author":{"@type":"Organization","name":"Aegis Pocket Labs","url":"https://athena.aegispocketlabs.com/"},"publisher":{"@type":"Organization","name":"Aegis Pocket Labs"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Как читать название нейросети: параметры, квантование и контекст простыми словами","description":"Что значат 9B, Q4_K_M, GGUF и контекст 32K, как они влияют на качество, скорость и память модели и как выбрать подходящую версию для своего компьютера.","dateModified":"2026-12-22","mainEntityOfPage":"https://athena.aegispocketlabs.com/ru/guides/ai-model-parameters-quantization/","inLanguage":"ru","author":{"@type":"Organization","name":"Aegis Pocket Labs","url":"https://athena.aegispocketlabs.com/"},"publisher":{"@type":"Organization","name":"Aegis Pocket Labs"}}</script>
 <style>
 :root{color-scheme:dark;--bg:#0d0d0f;--bg2:#121214;--card:#161618;--line:#27272c;--ink:#f3f1ee;--mute:#a9a6a1;--dim:#908d88;--ember:#f29a5c;--gold:#ffd9a8;--deep:#d9653a;--ok:#8fd49a}
 *{box-sizing:border-box;min-width:0}
@@ -143,7 +143,7 @@ footer a{color:var(--mute)}
   <div class="in">
     <div class="crumbs"><a href="../../">Athena</a><span>/</span><a href="../">Руководства</a></div>
     <span class="tag">Разбор</span>
-    <h1>Как читать название ИИ-модели: параметры, квантование и контекст простыми словами</h1>
+    <h1>Как читать название нейросети: параметры, квантование и контекст простыми словами</h1>
     <div class="byline"><span><svg><use href="#mark"/></svg>Aegis Pocket Labs, разработчик Athena</span><span>Обновлено 2026-12-22</span><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>6 мин чтения</span></div>
   </div>
 </header>
@@ -193,7 +193,7 @@ footer a{color:var(--mute)}
 
 <h2 id="s3">Сколько памяти нужно модели</h2>
 <p>Это можно прикинуть самому:</p>
-<div class="card"><p><b>Размер файла ≈ параметры (в миллиардах) × бит на параметр ÷ 8, в гигабайтах.</b></p><p>Модель 9B в Q4 (на практике около 4,8 бита): 9 × 4,8 ÷ 8 ≈ 5,4 GB. Прибавь 1–2 GB на сам разговор — и она помещается в видеокарту с 8 GB.</p></div>
+<div class="card"><p><b>Размер файла ≈ параметры (в миллиардах) × бит на параметр ÷ 8, в гигабайтах.</b></p><p>Модель 9B в Q4 (на практике около 4,8 бита): 9 × 4,8 ÷ 8 ≈ 5,4 ГБ. Прибавь 1–2 ГБ на сам разговор — и она помещается в видеокарту с 8 ГБ.</p></div>
 <p>Если получилось больше, чем у тебя видеопамяти, остаток уходит в оперативную память, и модель замедляется в несколько раз. Поэтому правильный вопрос — не «какая модель лучшая», а «какая лучшая из тех, что помещаются».</p>
 
 <h2 id="s4">Контекстное окно: сколько она держит в голове</h2>
@@ -224,12 +224,12 @@ footer a{color:var(--mute)}
 <li><b>Q4_K_M</b> — сжата примерно до 4,8 бита на параметр, обычный сбалансированный выбор.</li>
 <li><b>.gguf</b> — один файл, который могут загрузить локальные программы.</li>
 </ul>
-<p>Примерный размер: 9 × 4,8 ÷ 8 ≈ 5,4 GB. На видеокарте с 8 GB она будет работать быстро.</p>
+<p>Примерный размер: 9 × 4,8 ÷ 8 ≈ 5,4 ГБ. На видеокарте с 8 ГБ она будет работать быстро.</p>
 
 <h2 id="s7">Как выбрать: три шага</h2>
 <ol>
 <li><b>Узнай, сколько у тебя видеопамяти</b> (Диспетчер задач → Производительность → Графический процессор → выделенная память).</li>
-<li><b>Возьми самое новое семейство моделей</b>, какое найдёшь, в таком размере, чтобы файл Q4 был на 1–2 GB меньше этой памяти.</li>
+<li><b>Возьми самое новое семейство моделей</b>, какое найдёшь, в таком размере, чтобы файл Q4 был на 1–2 ГБ меньше этой памяти.</li>
 <li><b>Попробуй её на своих задачах.</b> Если она работает быстро и достаточно хорошо, на этом можно остановиться. Если медленно — возьми на размер меньше; если остался запас — на размер больше.</li>
 </ol>
 <p>Подробнее о железе — в нашем руководстве о <a href="../graphics-card-for-local-ai/">видеокартах для локального ИИ</a>, а о том, как оценивать качество, — в статье <a href="../how-ai-models-are-measured/">как оценивают ИИ-модели</a>.</p>
@@ -248,7 +248,7 @@ footer a{color:var(--mute)}
 
 <div class="more">
 <b>Другие руководства</b>
-<div class="g"><a href="../how-ai-models-are-measured/">Как оценивают ИИ-модели: скорость, бенчмарки и то, о чём цифры молчат<small>5 мин чтения</small></a><a href="../run-ai-locally-on-windows/">Как запустить ИИ на своём компьютере с Windows<small>5 мин чтения</small></a><a href="../graphics-card-for-local-ai/">Какая видеокарта нужна для локального ИИ?<small>4 мин чтения</small></a><a href="../">Все руководства<small>Полный список</small></a></div>
+<div class="g"><a href="../how-ai-models-are-measured/">Как оценивают нейросети: скорость, бенчмарки и то, о чём цифры молчат<small>5 мин чтения</small></a><a href="../best-local-ai-models-by-vram/">Лучшие локальные нейросети для твоей видеокарты: 4, 8, 12, 16 и 24 ГБ видеопамяти<small>5 мин чтения</small></a><a href="../ollama-vs-lm-studio/">Ollama или LM Studio: что выбрать для локальной нейросети?<small>4 мин чтения</small></a><a href="../">Все руководства<small>Полный список</small></a></div>
 </div>
 </div>
 
