@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Локальный ИИ не работает: тормозит, нет памяти, не качается | Athena</title>
+<title>Локальная нейросеть не работает: тормозит, нет памяти, не качается | Athena</title>
 <meta name="description" content="Почему локальная ИИ-модель тормозит, ей не хватает памяти, она не запускается или не скачивается и что делать на Windows с Ollama, ComfyUI и похожими программами.">
 <link rel="canonical" href="https://athena.aegispocketlabs.com/ru/guides/local-ai-troubleshooting/">
 <link rel="alternate" hreflang="en" href="https://athena.aegispocketlabs.com/guides/local-ai-troubleshooting/">
@@ -13,14 +13,14 @@
 <meta name="theme-color" content="#0d0d0f">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Athena">
-<meta property="og:title" content="Локальный ИИ не работает: тормозит, нет памяти, не качается | Athena">
+<meta property="og:title" content="Локальная нейросеть не работает: тормозит, нет памяти, не качается | Athena">
 <meta property="og:description" content="Почему локальная ИИ-модель тормозит, ей не хватает памяти, она не запускается или не скачивается и что делать на Windows с Ollama, ComfyUI и похожими программами.">
 <meta property="og:url" content="https://athena.aegispocketlabs.com/ru/guides/local-ai-troubleshooting/">
 <meta property="og:image" content="https://athena.aegispocketlabs.com/og.png">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700&display=swap" rel="stylesheet">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Локальный ИИ не работает? Частые проблемы и как их исправить","description":"Почему локальная ИИ-модель тормозит, ей не хватает памяти, она не запускается или не скачивается и что делать на Windows с Ollama, ComfyUI и похожими программами.","dateModified":"2026-12-22","mainEntityOfPage":"https://athena.aegispocketlabs.com/ru/guides/local-ai-troubleshooting/","inLanguage":"ru","author":{"@type":"Organization","name":"Aegis Pocket Labs","url":"https://athena.aegispocketlabs.com/"},"publisher":{"@type":"Organization","name":"Aegis Pocket Labs"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Локальная нейросеть не работает? Частые проблемы и как их исправить","description":"Почему локальная ИИ-модель тормозит, ей не хватает памяти, она не запускается или не скачивается и что делать на Windows с Ollama, ComfyUI и похожими программами.","dateModified":"2026-12-22","mainEntityOfPage":"https://athena.aegispocketlabs.com/ru/guides/local-ai-troubleshooting/","inLanguage":"ru","author":{"@type":"Organization","name":"Aegis Pocket Labs","url":"https://athena.aegispocketlabs.com/"},"publisher":{"@type":"Organization","name":"Aegis Pocket Labs"}}</script>
 <style>
 :root{color-scheme:dark;--bg:#0d0d0f;--bg2:#121214;--card:#161618;--line:#27272c;--ink:#f3f1ee;--mute:#a9a6a1;--dim:#908d88;--ember:#f29a5c;--gold:#ffd9a8;--deep:#d9653a;--ok:#8fd49a}
 *{box-sizing:border-box;min-width:0}
@@ -143,7 +143,7 @@ footer a{color:var(--mute)}
   <div class="in">
     <div class="crumbs"><a href="../../">Athena</a><span>/</span><a href="../">Руководства</a></div>
     <span class="tag">Решение проблем</span>
-    <h1>Локальный ИИ не работает? Частые проблемы и как их исправить</h1>
+    <h1>Локальная нейросеть не работает? Частые проблемы и как их исправить</h1>
     <div class="byline"><span><svg><use href="#mark"/></svg>Aegis Pocket Labs, разработчик Athena</span><span>Обновлено 2026-12-22</span><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>5 мин чтения</span></div>
   </div>
 </header>
@@ -176,7 +176,7 @@ footer a{color:var(--mute)}
 <p><b>Что происходит.</b> Файлы моделей весят по несколько гигабайт каждый, а домашнее соединение во время долгой загрузки часто на мгновение обрывается.</p>
 <ul>
 <li><b>Запусти ту же загрузку ещё раз.</b> Ollama и большинство других программ продолжают с того места, где остановились; не удаляй недокачанный файл.</li>
-<li><b>Проверь свободное место на том диске, куда попадают модели</b>, — а не только на системном. Загрузка, которой нужно 20 GB, тихо срывается ближе к концу, если свободно 15 GB.</li>
+<li><b>Проверь свободное место на том диске, куда попадают модели</b>, — а не только на системном. Загрузка, которой нужно 20 ГБ, тихо срывается ближе к концу, если свободно 15 ГБ.</li>
 <li><b>Приостанови проверку папки с моделями антивирусом</b>, если загрузки застревают в самом конце: проверка файла на много гигабайт может занять минуты и выглядеть как зависание.</li>
 <li><b>Попробуй другую сеть</b>, если вообще ничего не приходит. Некоторые корпоративные и общественные сети блокируют сайты, с которых скачиваются модели.</li>
 </ul>
@@ -233,7 +233,7 @@ footer a{color:var(--mute)}
 
 <div class="more">
 <b>Другие руководства</b>
-<div class="g"><a href="../ai-model-parameters-quantization/">Как читать название ИИ-модели: параметры, квантование и контекст простыми словами<small>6 мин чтения</small></a><a href="../how-ai-models-are-measured/">Как оценивают ИИ-модели: скорость, бенчмарки и то, о чём цифры молчат<small>5 мин чтения</small></a><a href="../run-ai-locally-on-windows/">Как запустить ИИ на своём компьютере с Windows<small>5 мин чтения</small></a><a href="../">Все руководства<small>Полный список</small></a></div>
+<div class="g"><a href="../ai-model-parameters-quantization/">Как читать название нейросети: параметры, квантование и контекст простыми словами<small>6 мин чтения</small></a><a href="../how-ai-models-are-measured/">Как оценивают нейросети: скорость, бенчмарки и то, о чём цифры молчат<small>5 мин чтения</small></a><a href="../best-local-ai-models-by-vram/">Лучшие локальные нейросети для твоей видеокарты: 4, 8, 12, 16 и 24 ГБ видеопамяти<small>5 мин чтения</small></a><a href="../">Все руководства<small>Полный список</small></a></div>
 </div>
 </div>
 
