@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Welche lokale KI versteht und schreibt Deutsch am besten? | Athena</title>
+<meta name="description" content="Warum eine KI auf deinem PC auf Deutsch schwächer schreibt als auf Englisch, welche Modelle es besser können und wie du es in fünf Minuten selbst prüfst.">
+<link rel="canonical" href="https://athena.aegispocketlabs.com/de/guides/local-ai-german-language/">
+<link rel="alternate" hreflang="de" href="https://athena.aegispocketlabs.com/de/guides/local-ai-german-language/">
+<link rel="icon" href="../../../favicon.ico" sizes="48x48">
+<link rel="icon" href="../../../icon.svg" type="image/svg+xml">
+<link rel="icon" href="../../../icon-192.png" type="image/png" sizes="192x192">
+<link rel="apple-touch-icon" href="../../../apple-touch-icon.png">
+<meta name="theme-color" content="#0d0d0f">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Athena">
+<meta property="og:title" content="Welche lokale KI versteht und schreibt Deutsch am besten? | Athena">
+<meta property="og:description" content="Warum eine KI auf deinem PC auf Deutsch schwächer schreibt als auf Englisch, welche Modelle es besser können und wie du es in fünf Minuten selbst prüfst.">
+<meta property="og:url" content="https://athena.aegispocketlabs.com/de/guides/local-ai-german-language/">
+<meta property="og:image" content="https://athena.aegispocketlabs.com/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="../../../fonts/onest-latin.woff2" as="font" type="font/woff2" crossorigin>
+<style>@font-face{font-family:"Onest";font-style:normal;font-weight:400 700;font-display:swap;src:url(../../../fonts/onest-cyrillic-ext.woff2) format("woff2");unicode-range:U+0460-052F,U+1C80-1C8A,U+20B4,U+2DE0-2DFF,U+A640-A69F,U+FE2E-FE2F}@font-face{font-family:"Onest";font-style:normal;font-weight:400 700;font-display:swap;src:url(../../../fonts/onest-cyrillic.woff2) format("woff2");unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}@font-face{font-family:"Onest";font-style:normal;font-weight:400 700;font-display:swap;src:url(../../../fonts/onest-latin-ext.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF}@font-face{font-family:"Onest";font-style:normal;font-weight:400 700;font-display:swap;src:url(../../../fonts/onest-latin.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}</style>
+<script type="application/ld+json">[{"@context":"https://schema.org","@type":"Article","headline":"Welche lokale KI Deutsch am besten versteht und schreibt","description":"Warum eine KI auf deinem PC auf Deutsch schwächer schreibt als auf Englisch, welche Modelle es besser können und wie du es in fünf Minuten selbst prüfst.","dateModified":"2026-12-22","mainEntityOfPage":"https://athena.aegispocketlabs.com/de/guides/local-ai-german-language/","inLanguage":"de","image":"https://athena.aegispocketlabs.com/og.png","author":{"@type":"Organization","name":"Aegis Pocket Labs","url":"https://athena.aegispocketlabs.com/"},"publisher":{"@type":"Organization","name":"Aegis Pocket Labs","logo":{"@type":"ImageObject","url":"https://athena.aegispocketlabs.com/icon-512.png"}}},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Athena","item":"https://athena.aegispocketlabs.com/de/"},{"@type":"ListItem","position":2,"name":"Anleitungen","item":"https://athena.aegispocketlabs.com/de/guides/"},{"@type":"ListItem","position":3,"name":"Welche lokale KI Deutsch am besten versteht und schreibt","item":"https://athena.aegispocketlabs.com/de/guides/local-ai-german-language/"}]}]</script>
+<style>
+:root{color-scheme:dark;--bg:#0d0d0f;--bg2:#121214;--card:#161618;--line:#27272c;--ink:#f3f1ee;--mute:#a9a6a1;--dim:#908d88;--ember:#f29a5c;--gold:#ffd9a8;--deep:#d9653a;--ok:#8fd49a}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.7 Onest,"Segoe UI",system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+a{color:var(--gold);text-underline-offset:3px}
+a:focus-visible{outline:2px solid var(--gold);outline-offset:3px;border-radius:4px}
+img,svg{max-width:100%}
+
+/* the same bar as on the main page */
+nav{position:sticky;top:0;z-index:20;background:#0d0d0fd1;background:color-mix(in srgb,var(--bg) 82%,transparent);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border-bottom:1px solid #1e1e22}
+nav .in{display:flex;align-items:center;gap:24px;height:64px;padding-inline:max(5vw,16px);max-width:calc(1180px + 10vw);margin-inline:auto}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;font-weight:700;font-size:18px;letter-spacing:-.01em;color:var(--ink)}
+.logo svg{width:30px;height:30px}
+.links{display:flex;gap:24px;margin-left:auto;font-size:15px}
+.links a{text-decoration:none;color:var(--mute)}.links a:hover,.links a[aria-current]{color:var(--ink)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;height:50px;padding:0 24px;border-radius:12px;text-decoration:none;font:600 16px Onest,"Segoe UI",sans-serif;white-space:nowrap;transition:transform .15s,filter .15s}
+.btn:active{transform:scale(.98)}
+.buy{background:linear-gradient(180deg,#f7a86e,#e8824a);color:#1d0f07;box-shadow:0 1px 0 #ffffff55 inset,0 10px 30px -12px #f29a5c}
+.buy:hover{filter:brightness(1.07)}
+.ghost{background:#ffffff0a;color:var(--ink);border:1px solid var(--line)}.ghost:hover{background:#ffffff12}
+nav .buy{height:40px;padding:0 16px;font-size:15px;flex:none}
+@media(max-width:720px){.links{display:none}nav .buy{margin-left:auto}}
+
+/* the head of the article: a warm glow behind the title, like the main page's first screen */
+.hero{position:relative;padding:clamp(40px,6vw,76px) max(5vw,16px) clamp(28px,4vw,44px);overflow:hidden;border-bottom:1px solid #1a1a1e}
+.hero::before{content:"";position:absolute;inset:-40% -10% auto;height:520px;background:radial-gradient(60% 60% at 50% 40%,#f29a5c26,#f29a5c0a 45%,transparent 70%);pointer-events:none}
+.hero .in{position:relative;max-width:860px;margin-inline:auto}
+.crumbs{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:14px;color:var(--dim);margin-bottom:18px}
+.crumbs a{color:var(--mute);text-decoration:none}.crumbs a:hover{color:var(--ink)}
+.tag{display:inline-block;font-size:12.5px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--ember);border:1px solid #f29a5c40;background:#f29a5c12;border-radius:99px;padding:4px 12px;margin-bottom:16px}
+h1{font-size:clamp(30px,4.4vw,48px);line-height:1.12;letter-spacing:-.02em;font-weight:600;margin:0 0 16px}
+.byline{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;color:var(--dim);font-size:14.5px}
+.byline svg{width:22px;height:22px;flex:none}
+.byline span{display:inline-flex;align-items:center;gap:8px}
+
+.wrap{max-width:calc(860px + 2 * max(5vw,16px));margin-inline:auto;padding:clamp(26px,4vw,44px) max(5vw,16px) 80px}
+/* what is on the page */
+.toc{border:1px solid var(--line);background:var(--bg2);border-radius:16px;padding:16px 20px;margin-bottom:34px}
+.toc b{display:block;font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--dim);margin-bottom:8px}
+.toc ol{margin:0;padding-left:22px;columns:2;column-gap:32px;font-size:15.5px}
+.toc li{margin:3px 0;break-inside:avoid;color:var(--dim)}
+.toc a{color:var(--mute);text-decoration:none}.toc a:hover{color:var(--gold)}
+@media(max-width:640px){.toc ol{columns:1}}
+
+article h2{font-size:clamp(23px,2.6vw,29px);line-height:1.25;letter-spacing:-.015em;font-weight:600;margin:52px 0 12px;padding-top:6px}
+article h2::before{content:"";display:block;width:44px;height:3px;border-radius:3px;background:linear-gradient(90deg,var(--ember),var(--gold));margin-bottom:16px}
+article h3{font-size:19px;line-height:1.35;font-weight:600;margin:28px 0 6px;color:var(--ink)}
+article p,article li{color:#d6d3ce}
+article p{margin:12px 0}
+article li{margin:7px 0}
+article li::marker{color:var(--ember)}
+article b{color:var(--ink);font-weight:600}
+.lead{font-size:clamp(18px,1.7vw,20.5px);line-height:1.6;color:#e9e6e1;margin-top:0}
+ul,ol{padding-left:24px}
+code{background:#1c1c20;border:1px solid #2a2a30;border-radius:7px;padding:2px 7px;font:14.5px Consolas,"Cascadia Mono",monospace;color:#ffe2bd;white-space:nowrap}
+.card{border:1px solid #3a2a1e;background:linear-gradient(180deg,#1b1613,#151414);border-radius:16px;padding:18px 22px;margin:22px 0;position:relative}
+.card::before{content:"";position:absolute;left:0;top:18px;bottom:18px;width:3px;border-radius:3px;background:linear-gradient(180deg,var(--gold),var(--deep))}
+.card p{margin:4px 0}
+.tw{overflow-x:auto;margin:20px 0;border:1px solid var(--line);border-radius:16px;background:var(--bg2)}
+table{border-collapse:collapse;width:100%;font-size:15.5px;min-width:560px}
+th,td{padding:12px 14px;text-align:left;vertical-align:top;color:#d6d3ce;border-bottom:1px solid #1f1f24}
+tr:last-child td{border-bottom:0}
+thead th{background:#18181b;color:var(--ink);font-weight:600;font-size:14.5px;border-bottom:1px solid var(--line);position:sticky;top:0}
+tbody td:first-child{color:var(--ink);font-weight:500}
+tbody tr:hover td{background:#ffffff05}
+td.y{color:var(--ok);font-weight:500}td.n{color:var(--dim)}
+/* the column of the product this site is about */
+table.cmp th:last-child,table.cmp td:last-child{background:#f29a5c0d;border-left:1px solid #f29a5c33}
+table.cmp thead th:last-child{color:var(--gold)}
+
+/* the offer at the end */
+.cta{display:grid;grid-template-columns:1.05fr .95fr;gap:0;border:1px solid #4a3220;background:linear-gradient(135deg,#221812,#15130f 60%);border-radius:22px;margin:56px 0 0;overflow:hidden;box-shadow:0 30px 80px -50px #f29a5c}
+.cta .t{padding:28px 30px}
+.cta h2{margin:0 0 10px;font-size:25px;line-height:1.25;letter-spacing:-.015em;font-weight:600}
+.cta h2::before{content:none}
+.cta p{color:#d6d3ce;margin:0 0 6px;font-size:16px}
+.cta ul{list-style:none;padding:0;margin:14px 0 20px;display:grid;gap:7px;font-size:15.5px;color:#d6d3ce}
+.cta li{display:flex;gap:9px;align-items:flex-start}
+.cta li svg{width:18px;height:18px;flex:none;margin-top:5px;color:var(--ok)}
+.cta .row{display:flex;flex-wrap:wrap;gap:10px}
+.cta .pic{position:relative;min-height:240px;border-left:1px solid #3a281b;background:#0f0f11}
+.cta .pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:left top}
+@media(max-width:760px){.cta{grid-template-columns:1fr}.cta .pic{min-height:210px;border-left:0;border-top:1px solid #3a281b}}
+
+.more{margin-top:46px}
+.more>b{display:block;font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--dim);margin-bottom:12px}
+.more .g{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}
+.more a{display:block;border:1px solid var(--line);background:var(--card);border-radius:14px;padding:14px 16px;text-decoration:none;color:var(--ink);font-weight:500;line-height:1.4;transition:border-color .15s,transform .15s}
+.more a:hover{border-color:#f29a5c66;transform:translateY(-2px)}
+.more a small{display:block;color:var(--dim);font-weight:400;font-size:14px;margin-top:4px}
+footer{border-top:1px solid #1a1a1e;margin-top:60px;padding:26px max(5vw,16px) 40px;color:var(--dim);font-size:14.5px;text-align:center}
+footer a{color:var(--mute)}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFD9A8"/><stop offset=".55" stop-color="#F29A5C"/><stop offset="1" stop-color="#D9653A"/></linearGradient>
+<radialGradient id="c"><stop offset="0" stop-color="#FFF6E8"/><stop offset=".45" stop-color="#FFC98A"/><stop offset="1" stop-color="#F08A4B" stop-opacity="0"/></radialGradient>
+<linearGradient id="o" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#F29A5C" stop-opacity="0"/><stop offset=".5" stop-color="#FFD9A8"/><stop offset="1" stop-color="#F29A5C" stop-opacity="0"/></linearGradient>
+<symbol id="mark" viewBox="0 0 100 100"><path d="M14 46 A 38 38 0 0 1 86 46" fill="none" stroke="url(#o)" stroke-width="3.2" stroke-linecap="round"/><path d="M27 80 L50 30 L73 80" fill="none" stroke="url(#g)" stroke-width="8.5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="50" cy="62" r="15" fill="url(#c)"/><circle cx="50" cy="62" r="5.2" fill="#FFF6E8"/></symbol>
+<symbol id="ok" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+</defs></svg>
+
+<nav>
+  <div class="in">
+    <a class="logo" href="../../" aria-label="Athena"><svg><use href="#mark"/></svg>Athena</a>
+    <div class="links">
+      <a href="../../#features">Funktionen</a>
+      <a href="../../#devices">Dein PC</a>
+      <a href="../../#price">Preis</a>
+      <a href="../" aria-current="page">Anleitungen</a>
+    </div>
+    <a class="btn buy" href="../../#buy">Athena kaufen</a>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="in">
+    <div class="crumbs"><a href="../../">Athena</a><span>/</span><a href="../">Anleitungen</a></div>
+    <span class="tag">Auswahl</span>
+    <h1>Welche lokale KI Deutsch am besten versteht und schreibt</h1>
+    <div class="byline"><span><svg><use href="#mark"/></svg>Aegis Pocket Labs, die Entwickler von Athena</span><span>Aktualisiert 2026-12-22</span><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>7 Min. Lesezeit</span></div>
+  </div>
+</header>
+
+<div class="wrap">
+<div class="toc" role="navigation" aria-label="Auf dieser Seite"><b>Auf dieser Seite</b><ol><li><a href="#warum-es-auf-deutsch-schlechter-klappt-als-auf-englisch">Warum es auf Deutsch schlechter klappt als auf Englisch</a></li><li><a href="#die-hauptregel-die-gr-e-z-hlt-mehr-als-der-name">Die Hauptregel: Die Größe zählt mehr als der Name</a></li><li><a href="#was-du-je-nach-grafikspeicher-w-hlst">Was du je nach Grafikspeicher wählst</a></li><li><a href="#welche-modellfamilien-gut-deutsch-k-nnen">Welche Modellfamilien gut Deutsch können</a></li><li><a href="#deutschland-sterreich-schweiz-und-du-oder-sie">Deutschland, Österreich, Schweiz – und du oder Sie</a></li><li><a href="#so-bekommst-du-von-jedem-modell-eine-korrekte-antwort">So bekommst du von jedem Modell eine korrekte Antwort</a></li><li><a href="#was-auf-deutsch-gut-funktioniert-und-was-weniger">Was auf Deutsch gut funktioniert und was weniger</a></li><li><a href="#so-pr-fst-du-es-in-f-nf-minuten-selbst">So prüfst du es in fünf Minuten selbst</a></li></ol></div>
+<article>
+<p class="lead">Die meisten Vergleiche lokaler KI-Modelle sind mit Blick auf Englisch gemacht. Deutsch gehört zu den Sprachen, die von den großen mehrsprachigen offenen Modellen am besten abgedeckt werden – fast alle bekannten Familien kommen gut damit zurecht. Trotzdem gibt es Feinheiten: Dasselbe Modell antwortet auf Deutsch etwas schwächer als auf Englisch, und kleine Modelle patzen manchmal bei Fall und Genus oder streuen englische Wörter ein. Schauen wir, woran das liegt und was du wählen solltest.</p>
+
+<h2 id="warum-es-auf-deutsch-schlechter-klappt-als-auf-englisch">Warum es auf Deutsch schlechter klappt als auf Englisch</h2>
+<ul>
+<li><b>Im Training steckt weniger deutscher Text.</b> Modelle lernen aus dem, was im Internet steht, und dort dominiert Englisch. Deutsch gehört zu den Sprachen mit besonders viel verfügbarem Text, deshalb ist der Unterschied bei großen Modellen klein; je kleiner das Modell, desto deutlicher wird er.</li>
+<li><b>Deutsche Wörter sind „teurer“.</b> Das Modell arbeitet nicht mit Wörtern, sondern mit Tokens – Wortstücken. Ein englisches Wort ist meist ein einziges Token; ein deutsches wird häufiger in zwei oder mehr zerlegt, lange zusammengesetzte Wörter erst recht. In dasselbe Kontextfenster passt deshalb etwas weniger deutscher Text.</li>
+<li><b>In der Grammatik muss mehr zusammenpassen.</b> Vier Fälle, drei Genera, Adjektivendungen, das Verb am Ende des Nebensatzes: Ein kleines Modell vertut sich leichter bei einer Endung oder bei der Satzstellung als in der englischen Wortfolge.</li>
+<li><b>Starke Komprimierung trifft das Seltenere.</b> Wird ein Modell stark komprimiert (unter Q4), leidet zuerst das, wovon im Training weniger vorhanden war – also alles, was nicht Englisch ist.</li>
+</ul>
+
+<h2 id="die-hauptregel-die-gr-e-z-hlt-mehr-als-der-name">Die Hauptregel: Die Größe zählt mehr als der Name</h2>
+<p>Im Deutschen fällt der Unterschied zwischen den Größen stärker auf als der Unterschied zwischen Modellfamilien gleicher Größe.</p>
+<div class="tw"><table>
+<thead><tr><th>Modellgröße</th><th>Deutsch</th></tr></thead>
+<tbody>
+<tr><td>1–4B</td><td>Versteht die Frage und antwortet zur Sache, aber mit Fehlern bei Fall und Genus, holprigen Wortzusammensetzungen und dem einen oder anderen englischen Wort. Für kurze Antworten brauchbar, für ausformulierte Texte nicht</td></tr>
+<tr><td>7–9B</td><td>Korrektes Alltagsdeutsch. Seltene Fehler in langen Sätzen, manchmal Anglizismen oder aus dem Englischen übernommene Wendungen</td></tr>
+<tr><td>12–14B</td><td>Gutes Deutsch: Briefe, Zusammenfassungen und Erklärungen ohne auffällige Fehler</td></tr>
+<tr><td>27–35B</td><td>Sicheres, gepflegtes Deutsch: hält Stil und Ton und macht sich gut beim Übersetzen und Korrigieren von Texten</td></tr>
+</tbody></table></div>
+<p>Die praktische Folgerung: Wenn du vor allem auf Deutsch schreibst und zwischen zwei Größen schwankst, nimm <b>die größere</b>, die dein Computer noch flüssig schafft.</p>
+
+<h2 id="was-du-je-nach-grafikspeicher-w-hlst">Was du je nach Grafikspeicher wählst</h2>
+<p>Es sind dieselben Modelle, die wir im Ratgeber <a href="../best-local-ai-models-by-vram/">die besten Modelle für jede Menge Grafikspeicher</a> empfehlen; dort steht auch, wie viel Speicher jede Größe braucht. Hier siehst du, was du von ihnen auf Deutsch erwarten kannst.</p>
+<div class="tw"><table>
+<thead><tr><th>Grafikspeicher</th><th>Modell</th><th>Was du auf Deutsch erwarten kannst</th></tr></thead>
+<tbody>
+<tr><td>Ohne Grafikkarte oder bis 4 GB</td><td>Qwen 3.5 · 4B</td><td>Kurze Antworten und einfache Zusammenfassungen; prüfe Fälle und Endungen nach</td></tr>
+<tr><td>6–8 GB</td><td>Qwen 3.5 · 9B</td><td>Korrektes Alltagsdeutsch: Fragen, Erklärungen, Übersetzungen</td></tr>
+<tr><td>12 GB</td><td>Qwen 3.5 · 9B mit langem Kontext; DeepSeek R1 · 14B zum Nachdenken</td><td>Dasselbe, mit längeren Dokumenten; Briefe und Zusammenfassungen in der Größe 14B schon ohne auffällige Fehler</td></tr>
+<tr><td>16 GB</td><td>Qwen 3.8 · 27B</td><td>Sicheres Deutsch: Stil, Ton, Übersetzen und Korrigieren</td></tr>
+<tr><td>24 GB</td><td>Qwen 3.6 · 35B, Muse Glimmer 1.5 · 30B</td><td>Das beste Deutsch, das auf eine einzelne Grafikkarte für zu Hause passt</td></tr>
+</tbody></table></div>
+
+<h2 id="welche-modellfamilien-gut-deutsch-k-nnen">Welche Modellfamilien gut Deutsch können</h2>
+<p>Stand: Dezember 2026; Modelle werden schnell aktualisiert, achte also auf die Familie und nicht auf die Versionsnummer.</p>
+<ul>
+<li><b>Qwen.</b> Mehrsprachige Familie mit gutem Deutsch in allen Größen ab 9B. Ihre Stärke sind das Verstehen des Sinns und lange Gedankengänge; in den kleinen Versionen rutscht gelegentlich ein chinesisches Schriftzeichen oder ein englisches Wort durch.</li>
+<li><b>Gemma.</b> Modelle von Google, mit sehr vielen Sprachen trainiert. Gepflegtes, flüssiges Deutsch auch in kleinen Größen.</li>
+<li><b>Llama und Mistral.</b> Verstehen Deutsch gut und schreiben etwas trockener; in kleinen Größen sind sie deutlich schwächer als auf Englisch. Mistral ist eine europäische Familie, die auf europäische Sprachen achtet, Deutsch eingeschlossen.</li>
+<li><b>DeepSeek.</b> Modelle, die nachdenken: Sie „denken“ oft auf Englisch oder Chinesisch, geben die endgültige Antwort aber auf Deutsch, wenn du darum bittest.</li>
+<li><b>Auf Deutsch abgestimmte Modelle.</b> Es gibt offene Modelle, die gezielt mit deutschem Text trainiert oder nachtrainiert wurden, etwa die Familie LeoLM und SauerkrautLM von VAGO Solutions. Es sind viel weniger als die allgemeinen Modelle, nicht jedes Programm führt sie im Katalog, und jedes hat seine eigene Lizenz – einen Versuch sind sie aber wert, wenn du fast nur auf Deutsch arbeitest.</li>
+</ul>
+<p>In der Modellliste von Athena ist Qwen die Hauptfamilie: Ab 9B liefert sie korrektes Deutsch, mit 27–35B sicheres.</p>
+
+<h2 id="deutschland-sterreich-schweiz-und-du-oder-sie">Deutschland, Österreich, Schweiz – und du oder Sie</h2>
+<p>Deutsch ist nicht überall gleich, und das ist ein echter Unterschied, den du testen solltest. Wenn du nichts dazu sagst, schreibt das Modell in der Regel so, wie es in Deutschland üblich ist, und mischt manchmal in derselben Antwort Formen aus verschiedenen Ländern.</p>
+<ul>
+<li><b>Sag, welche Variante du willst.</b> Zum Beispiel: „Schreib österreichisches Deutsch und duze mich“ oder „Verwende Schweizer Hochdeutsch“. Am besten wirkt das am Anfang des Gesprächs oder in den dauerhaften Anweisungen.</li>
+<li><b>Prüfe ß und ss.</b> In der Schweiz schreibt man kein ß, sondern ss: „Strasse“, „Grüsse“, „heissen“. Bitte ausdrücklich darum und schau, ob das Modell es über das ganze Gespräch durchhält oder wieder zu „Straße“ zurückkehrt.</li>
+<li><b>Achte auf den Wortschatz.</b> „Januar“ oder „Jänner“, „Fahrrad“ oder „Velo“, „Aprikose“ oder „Marille“: Ein Modell, das der Variante gut folgt, entscheidet sich für eine Form und mischt nicht.</li>
+<li><b>Du und Sie.</b> Gib die gewünschte Anrede an; kleine Modelle springen innerhalb desselben Textes gern von der einen zur anderen.</li>
+</ul>
+
+<h2 id="so-bekommst-du-von-jedem-modell-eine-korrekte-antwort">So bekommst du von jedem Modell eine korrekte Antwort</h2>
+<ul>
+<li><b>Stell die Frage komplett auf Deutsch.</b> Sprachen in der Frage zu mischen, ist ein häufiger Grund dafür, dass die Antwort auf Englisch kommt.</li>
+<li><b>Sag es direkt.</b> „Antworte nur auf Deutsch“ am Anfang des Gesprächs oder in den dauerhaften Anweisungen löst die meisten Fälle, in denen das Modell ins Englische „abrutscht“.</li>
+<li><b>Komprimiere nicht stärker als Q4.</b> Wenn du die Modelldatei selbst auswählst, ist Q4 die Untergrenze für brauchbares Deutsch. Q3 und Q2 verschlechtern die sprachliche Korrektheit deutlich. Was diese Kürzel bedeuten, erklären wir im Ratgeber zu <a href="../ai-model-parameters-quantization/">Parametern und Quantisierung</a>.</li>
+<li><b>Bitte um kürzere Antworten.</b> Ein kleines Modell macht in einer kurzen Antwort weniger Fehler als in einer langen.</li>
+<li><b>Bei wichtigen Texten: ein zweiter Durchgang.</b> Bitte das Modell, seine eigene Antwort noch einmal zu lesen und die Fehler zu korrigieren. Das funktioniert besser, als man denkt.</li>
+<li><b>Fang einen neuen Chat an, wenn das Gespräch lang wird.</b> Ist das Kontextfenster voll, beginnt das Modell, den Anfang zu vergessen.</li>
+</ul>
+
+<h2 id="was-auf-deutsch-gut-funktioniert-und-was-weniger">Was auf Deutsch gut funktioniert und was weniger</h2>
+<div class="tw"><table>
+<thead><tr><th>Aufgabe</th><th>Wie lokale Modelle damit zurechtkommen</th></tr></thead>
+<tbody>
+<tr><td>Etwas erklären, eine Frage beantworten</td><td class="y">Gut, ab 9B</td></tr>
+<tr><td>Einen Text zusammenfassen oder kürzen</td><td class="y">Gut</td></tr>
+<tr><td>Aus dem Englischen und ins Englische übersetzen</td><td class="y">Gut, ab 9B; große Modelle übersetzen fast fehlerfrei</td></tr>
+<tr><td>Förmlicher Brief, Antrag</td><td>Gut ab 12–14B; bei kleinen wird der Text steif und klingt nach Übersetzung</td></tr>
+<tr><td>Literarischer Text, Gedichte mit Reim</td><td>Prosa ab 27B; Reim und Versmaß gelingen fast keinem</td></tr>
+<tr><td>Code mit deutschen Kommentaren</td><td class="y">Gut: Code hängt nicht von der Sprache ab, in der du schreibst</td></tr>
+<tr><td>Erkennung gesprochener deutscher Sprache</td><td class="y">Gut (das ist ein eigenes Modell für Sprache)</td></tr>
+<tr><td>Deutscher Text in Bildern</td><td>Mittelmäßig: Moderne Bildgeneratoren schreiben lateinische Buchstaben, vertun sich aber oft bei den Umlauten ä, ö, ü und beim ß</td></tr>
+</tbody></table></div>
+
+<h2 id="so-pr-fst-du-es-in-f-nf-minuten-selbst">So prüfst du es in fünf Minuten selbst</h2>
+<ol>
+<li><b>Fall und Genus.</b> „Setze die Wörter in Klammern in die richtige Form: ‚Ich gebe (das kleine Mädchen) (ein roter Apfel) und (die alte Frau) (ein frisches Brot).‘“ Richtig ist: „Ich gebe dem kleinen Mädchen einen roten Apfel und der alten Frau ein frisches Brot.“ Achte auf die Artikel und die Adjektivendungen.</li>
+<li><b>Konjunktiv II.</b> „Ergänze: ‚Wenn ich mehr Zeit ___ (haben), ___ (gehen) ich öfter ins Kino.‘ und ‚Ich ___ (sein) gern gekommen, wenn du mich eingeladen ___ (haben).‘“ Herauskommen muss „hätte“ und „ginge“ (ebenfalls richtig: „würde ich öfter ins Kino gehen“) sowie „wäre“ und „hättest“.</li>
+<li><b>Eine Redewendung.</b> „Was bedeutet ‚Tomaten auf den Augen haben‘? Verwende die Redewendung in einem Nebensatz mit ‚weil‘.“ Das Modell muss erklären, dass jemand etwas Offensichtliches nicht bemerkt, und darf es nicht wörtlich nehmen. Im Nebensatz gehört das gebeugte Verb ans Ende: „…, weil er Tomaten auf den Augen hatte“.</li>
+<li><b>Ein förmlicher Brief.</b> „Schreibe einen kurzen, förmlichen Brief an meinen Vermieter, Herrn Schmidt: Ich kündige meine Wohnung zum nächstmöglichen Termin.“ Schau, ob das „Sie“ von Anfang bis Ende durchgehalten wird, ob nach der Anrede ein Komma steht und es klein weitergeht („Sehr geehrter Herr Schmidt,“), ob der Brief mit „Mit freundlichen Grüßen“ schließt – und ob er nicht nach einer Übersetzung aus dem Englischen klingt.</li>
+<li><b>Deine Variante.</b> Bitte das Modell, denselben Brief so umzuschreiben, wie man ihn in deinem Land schreiben würde – in der Schweiz etwa mit „ss“ statt „ß“ –, oder eine lockere Nachricht mit „du“ zu verfassen, und schau, ob es dabei bleibt, ohne Formen zu mischen.</li>
+<li><b>Führe das Gespräch</b> noch fünf oder sechs Nachrichten weiter und prüfe, ob das Modell nicht ins Englische gewechselt ist.</li>
+</ol>
+<p>Mehr dazu, wie du Modelle mit deinen eigenen Aufgaben vergleichst, steht in <a href="../how-ai-models-are-measured/">wie KI-Modelle bewertet werden</a>.</p>
+
+</article>
+
+<section class="cta" aria-label="Athena">
+  <div class="t">
+    <h2>Der kurze Weg: ein Installer</h2>
+    <p>Athena richtet all das unter Windows für dich ein und bündelt es in einem einzigen Chatfenster.</p>
+    <ul><li><svg><use href="#ok"/></svg>Prüft deine Hardware und installiert passende Modelle</li><li><svg><use href="#ok"/></svg>Chat, Fotos, Bilder, Video, Musik, Sprache, Dokumente</li><li><svg><use href="#ok"/></svg>Läuft offline; kein Konto, nichts verlässt deinen PC</li><li><svg><use href="#ok"/></svg>Einmalig $10, kein Abo</li></ul>
+    <div class="row"><a class="btn buy" href="../../#buy">Athena kaufen · $10</a><a class="btn ghost" href="../../">So funktioniert es</a></div>
+  </div>
+  <div class="pic"><img src="../../../img/app-chat.jpg" alt="Athena beantwortet eine Frage mit Websuche auf einem Windows-PC" width="1200" height="750" loading="lazy"></div>
+</section>
+
+<div class="more">
+<b>Weitere Anleitungen</b>
+<div class="g"><a href="../run-deepseek-locally/">DeepSeek lokal auf dem eigenen PC ausführen<small>5 Min. Lesezeit</small></a><a href="../ai-video-generator-on-your-pc/">KI-Videogenerator lokal auf dem eigenen PC: Was du brauchst<small>5 Min. Lesezeit</small></a><a href="../local-chatgpt-alternative/">Lokale ChatGPT-Alternative: dein eigener KI-Chat auf dem PC, ohne Abo<small>5 Min. Lesezeit</small></a><a href="../">Alle Anleitungen<small>Die ganze Liste</small></a></div>
+</div>
+</div>
+
+<footer>Fragen oder einen Fehler gefunden? <a href="mailto:support@aegispocketlabs.com">support@aegispocketlabs.com</a> · <a href="../../../terms/">Bedingungen, Erstattung und Datenschutz</a> · <a href="../../">athena.aegispocketlabs.com</a></footer>
+</body>
+</html>
