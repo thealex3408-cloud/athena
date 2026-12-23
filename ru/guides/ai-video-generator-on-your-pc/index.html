@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Нейросеть для генерации видео на своём ПК: что нужно | Athena</title>
+<meta name="description" content="Что на самом деле умеет локальная генерация видео: короткие ролики по тексту или картинке, сколько нужно видеопамяти, открытые модели, честные ограничения.">
+<link rel="canonical" href="https://athena.aegispocketlabs.com/ru/guides/ai-video-generator-on-your-pc/">
+<link rel="alternate" hreflang="en" href="https://athena.aegispocketlabs.com/guides/ai-video-generator-on-your-pc/">
+<link rel="alternate" hreflang="ru" href="https://athena.aegispocketlabs.com/ru/guides/ai-video-generator-on-your-pc/">
+<link rel="alternate" hreflang="es" href="https://athena.aegispocketlabs.com/es/guides/ai-video-generator-on-your-pc/">
+<link rel="alternate" hreflang="de" href="https://athena.aegispocketlabs.com/de/guides/ai-video-generator-on-your-pc/">
+<link rel="alternate" hreflang="fr" href="https://athena.aegispocketlabs.com/fr/guides/ai-video-generator-on-your-pc/">
+<link rel="alternate" hreflang="x-default" href="https://athena.aegispocketlabs.com/guides/ai-video-generator-on-your-pc/">
+<link rel="icon" href="../../../favicon.ico" sizes="48x48">
+<link rel="icon" href="../../../icon.svg" type="image/svg+xml">
+<link rel="icon" href="../../../icon-192.png" type="image/png" sizes="192x192">
+<link rel="apple-touch-icon" href="../../../apple-touch-icon.png">
+<meta name="theme-color" content="#0d0d0f">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Athena">
+<meta property="og:title" content="Нейросеть для генерации видео на своём ПК: что нужно | Athena">
+<meta property="og:description" content="Что на самом деле умеет локальная генерация видео: короткие ролики по тексту или картинке, сколько нужно видеопамяти, открытые модели, честные ограничения.">
+<meta property="og:url" content="https://athena.aegispocketlabs.com/ru/guides/ai-video-generator-on-your-pc/">
+<meta property="og:image" content="https://athena.aegispocketlabs.com/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="../../../fonts/onest-latin.woff2" as="font" type="font/woff2" crossorigin>
+<style>@font-face{font-family:"Onest";font-style:normal;font-weight:400 700;font-display:swap;src:url(../../../fonts/onest-cyrillic-ext.woff2) format("woff2");unicode-range:U+0460-052F,U+1C80-1C8A,U+20B4,U+2DE0-2DFF,U+A640-A69F,U+FE2E-FE2F}@font-face{font-family:"Onest";font-style:normal;font-weight:400 700;font-display:swap;src:url(../../../fonts/onest-cyrillic.woff2) format("woff2");unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}@font-face{font-family:"Onest";font-style:normal;font-weight:400 700;font-display:swap;src:url(../../../fonts/onest-latin-ext.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF}@font-face{font-family:"Onest";font-style:normal;font-weight:400 700;font-display:swap;src:url(../../../fonts/onest-latin.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}</style>
+<script type="application/ld+json">[{"@context":"https://schema.org","@type":"Article","headline":"Нейросеть для генерации видео на своём ПК: что нужно","description":"Что на самом деле умеет локальная генерация видео: короткие ролики по тексту или картинке, сколько нужно видеопамяти, открытые модели, честные ограничения.","dateModified":"2026-12-22","mainEntityOfPage":"https://athena.aegispocketlabs.com/ru/guides/ai-video-generator-on-your-pc/","inLanguage":"ru","image":"https://athena.aegispocketlabs.com/og.png","author":{"@type":"Organization","name":"Aegis Pocket Labs","url":"https://athena.aegispocketlabs.com/"},"publisher":{"@type":"Organization","name":"Aegis Pocket Labs","logo":{"@type":"ImageObject","url":"https://athena.aegispocketlabs.com/icon-512.png"}}},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Athena","item":"https://athena.aegispocketlabs.com/ru/"},{"@type":"ListItem","position":2,"name":"Руководства","item":"https://athena.aegispocketlabs.com/ru/guides/"},{"@type":"ListItem","position":3,"name":"Нейросеть для генерации видео на своём ПК: что нужно","item":"https://athena.aegispocketlabs.com/ru/guides/ai-video-generator-on-your-pc/"}]}]</script>
+<style>
+:root{color-scheme:dark;--bg:#0d0d0f;--bg2:#121214;--card:#161618;--line:#27272c;--ink:#f3f1ee;--mute:#a9a6a1;--dim:#908d88;--ember:#f29a5c;--gold:#ffd9a8;--deep:#d9653a;--ok:#8fd49a}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.7 Onest,"Segoe UI",system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+a{color:var(--gold);text-underline-offset:3px}
+a:focus-visible{outline:2px solid var(--gold);outline-offset:3px;border-radius:4px}
+img,svg{max-width:100%}
+
+/* the same bar as on the main page */
+nav{position:sticky;top:0;z-index:20;background:#0d0d0fd1;background:color-mix(in srgb,var(--bg) 82%,transparent);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border-bottom:1px solid #1e1e22}
+nav .in{display:flex;align-items:center;gap:24px;height:64px;padding-inline:max(5vw,16px);max-width:calc(1180px + 10vw);margin-inline:auto}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;font-weight:700;font-size:18px;letter-spacing:-.01em;color:var(--ink)}
+.logo svg{width:30px;height:30px}
+.links{display:flex;gap:24px;margin-left:auto;font-size:15px}
+.links a{text-decoration:none;color:var(--mute)}.links a:hover,.links a[aria-current]{color:var(--ink)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;height:50px;padding:0 24px;border-radius:12px;text-decoration:none;font:600 16px Onest,"Segoe UI",sans-serif;white-space:nowrap;transition:transform .15s,filter .15s}
+.btn:active{transform:scale(.98)}
+.buy{background:linear-gradient(180deg,#f7a86e,#e8824a);color:#1d0f07;box-shadow:0 1px 0 #ffffff55 inset,0 10px 30px -12px #f29a5c}
+.buy:hover{filter:brightness(1.07)}
+.ghost{background:#ffffff0a;color:var(--ink);border:1px solid var(--line)}.ghost:hover{background:#ffffff12}
+nav .buy{height:40px;padding:0 16px;font-size:15px;flex:none}
+@media(max-width:720px){.links{display:none}nav .buy{margin-left:auto}}
+
+/* the head of the article: a warm glow behind the title, like the main page's first screen */
+.hero{position:relative;padding:clamp(40px,6vw,76px) max(5vw,16px) clamp(28px,4vw,44px);overflow:hidden;border-bottom:1px solid #1a1a1e}
+.hero::before{content:"";position:absolute;inset:-40% -10% auto;height:520px;background:radial-gradient(60% 60% at 50% 40%,#f29a5c26,#f29a5c0a 45%,transparent 70%);pointer-events:none}
+.hero .in{position:relative;max-width:860px;margin-inline:auto}
+.crumbs{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:14px;color:var(--dim);margin-bottom:18px}
+.crumbs a{color:var(--mute);text-decoration:none}.crumbs a:hover{color:var(--ink)}
+.tag{display:inline-block;font-size:12.5px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--ember);border:1px solid #f29a5c40;background:#f29a5c12;border-radius:99px;padding:4px 12px;margin-bottom:16px}
+h1{font-size:clamp(30px,4.4vw,48px);line-height:1.12;letter-spacing:-.02em;font-weight:600;margin:0 0 16px}
+.byline{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;color:var(--dim);font-size:14.5px}
+.byline svg{width:22px;height:22px;flex:none}
+.byline span{display:inline-flex;align-items:center;gap:8px}
+
+.wrap{max-width:calc(860px + 2 * max(5vw,16px));margin-inline:auto;padding:clamp(26px,4vw,44px) max(5vw,16px) 80px}
+/* what is on the page */
+.toc{border:1px solid var(--line);background:var(--bg2);border-radius:16px;padding:16px 20px;margin-bottom:34px}
+.toc b{display:block;font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--dim);margin-bottom:8px}
+.toc ol{margin:0;padding-left:22px;columns:2;column-gap:32px;font-size:15.5px}
+.toc li{margin:3px 0;break-inside:avoid;color:var(--dim)}
+.toc a{color:var(--mute);text-decoration:none}.toc a:hover{color:var(--gold)}
+@media(max-width:640px){.toc ol{columns:1}}
+
+article h2{font-size:clamp(23px,2.6vw,29px);line-height:1.25;letter-spacing:-.015em;font-weight:600;margin:52px 0 12px;padding-top:6px}
+article h2::before{content:"";display:block;width:44px;height:3px;border-radius:3px;background:linear-gradient(90deg,var(--ember),var(--gold));margin-bottom:16px}
+article h3{font-size:19px;line-height:1.35;font-weight:600;margin:28px 0 6px;color:var(--ink)}
+article p,article li{color:#d6d3ce}
+article p{margin:12px 0}
+article li{margin:7px 0}
+article li::marker{color:var(--ember)}
+article b{color:var(--ink);font-weight:600}
+.lead{font-size:clamp(18px,1.7vw,20.5px);line-height:1.6;color:#e9e6e1;margin-top:0}
+ul,ol{padding-left:24px}
+code{background:#1c1c20;border:1px solid #2a2a30;border-radius:7px;padding:2px 7px;font:14.5px Consolas,"Cascadia Mono",monospace;color:#ffe2bd;white-space:nowrap}
+.card{border:1px solid #3a2a1e;background:linear-gradient(180deg,#1b1613,#151414);border-radius:16px;padding:18px 22px;margin:22px 0;position:relative}
+.card::before{content:"";position:absolute;left:0;top:18px;bottom:18px;width:3px;border-radius:3px;background:linear-gradient(180deg,var(--gold),var(--deep))}
+.card p{margin:4px 0}
+.tw{overflow-x:auto;margin:20px 0;border:1px solid var(--line);border-radius:16px;background:var(--bg2)}
+table{border-collapse:collapse;width:100%;font-size:15.5px;min-width:560px}
+th,td{padding:12px 14px;text-align:left;vertical-align:top;color:#d6d3ce;border-bottom:1px solid #1f1f24}
+tr:last-child td{border-bottom:0}
+thead th{background:#18181b;color:var(--ink);font-weight:600;font-size:14.5px;border-bottom:1px solid var(--line);position:sticky;top:0}
+tbody td:first-child{color:var(--ink);font-weight:500}
+tbody tr:hover td{background:#ffffff05}
+td.y{color:var(--ok);font-weight:500}td.n{color:var(--dim)}
+/* the column of the product this site is about */
+table.cmp th:last-child,table.cmp td:last-child{background:#f29a5c0d;border-left:1px solid #f29a5c33}
+table.cmp thead th:last-child{color:var(--gold)}
+
+/* the offer at the end */
+.cta{display:grid;grid-template-columns:1.05fr .95fr;gap:0;border:1px solid #4a3220;background:linear-gradient(135deg,#221812,#15130f 60%);border-radius:22px;margin:56px 0 0;overflow:hidden;box-shadow:0 30px 80px -50px #f29a5c}
+.cta .t{padding:28px 30px}
+.cta h2{margin:0 0 10px;font-size:25px;line-height:1.25;letter-spacing:-.015em;font-weight:600}
+.cta h2::before{content:none}
+.cta p{color:#d6d3ce;margin:0 0 6px;font-size:16px}
+.cta ul{list-style:none;padding:0;margin:14px 0 20px;display:grid;gap:7px;font-size:15.5px;color:#d6d3ce}
+.cta li{display:flex;gap:9px;align-items:flex-start}
+.cta li svg{width:18px;height:18px;flex:none;margin-top:5px;color:var(--ok)}
+.cta .row{display:flex;flex-wrap:wrap;gap:10px}
+.cta .pic{position:relative;min-height:240px;border-left:1px solid #3a281b;background:#0f0f11}
+.cta .pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:left top}
+@media(max-width:760px){.cta{grid-template-columns:1fr}.cta .pic{min-height:210px;border-left:0;border-top:1px solid #3a281b}}
+
+.more{margin-top:46px}
+.more>b{display:block;font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--dim);margin-bottom:12px}
+.more .g{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}
+.more a{display:block;border:1px solid var(--line);background:var(--card);border-radius:14px;padding:14px 16px;text-decoration:none;color:var(--ink);font-weight:500;line-height:1.4;transition:border-color .15s,transform .15s}
+.more a:hover{border-color:#f29a5c66;transform:translateY(-2px)}
+.more a small{display:block;color:var(--dim);font-weight:400;font-size:14px;margin-top:4px}
+footer{border-top:1px solid #1a1a1e;margin-top:60px;padding:26px max(5vw,16px) 40px;color:var(--dim);font-size:14.5px;text-align:center}
+footer a{color:var(--mute)}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFD9A8"/><stop offset=".55" stop-color="#F29A5C"/><stop offset="1" stop-color="#D9653A"/></linearGradient>
+<radialGradient id="c"><stop offset="0" stop-color="#FFF6E8"/><stop offset=".45" stop-color="#FFC98A"/><stop offset="1" stop-color="#F08A4B" stop-opacity="0"/></radialGradient>
+<linearGradient id="o" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#F29A5C" stop-opacity="0"/><stop offset=".5" stop-color="#FFD9A8"/><stop offset="1" stop-color="#F29A5C" stop-opacity="0"/></linearGradient>
+<symbol id="mark" viewBox="0 0 100 100"><path d="M14 46 A 38 38 0 0 1 86 46" fill="none" stroke="url(#o)" stroke-width="3.2" stroke-linecap="round"/><path d="M27 80 L50 30 L73 80" fill="none" stroke="url(#g)" stroke-width="8.5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="50" cy="62" r="15" fill="url(#c)"/><circle cx="50" cy="62" r="5.2" fill="#FFF6E8"/></symbol>
+<symbol id="ok" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+</defs></svg>
+
+<nav>
+  <div class="in">
+    <a class="logo" href="../../" aria-label="Athena"><svg><use href="#mark"/></svg>Athena</a>
+    <div class="links">
+      <a href="../../#features">Возможности</a>
+      <a href="../../#devices">Твой ПК</a>
+      <a href="../../#price">Цена</a>
+      <a href="../" aria-current="page">Руководства</a>
+    </div>
+    <a class="btn buy" href="../../#buy">Купить Athena</a>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="in">
+    <div class="crumbs"><a href="../../">Athena</a><span>/</span><a href="../">Руководства</a></div>
+    <span class="tag">Инструкция</span>
+    <h1>Нейросеть для генерации видео на своём ПК: что нужно</h1>
+    <div class="byline"><span><svg><use href="#mark"/></svg>Aegis Pocket Labs, разработчик Athena</span><span>Обновлено 2026-12-22</span><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>5 мин чтения</span></div>
+  </div>
+</header>
+
+<div class="wrap">
+<div class="toc" role="navigation" aria-label="На этой странице"><b>На этой странице</b><ol><li><a href="#s1">Что локальная генерация видео умеет сегодня</a></li><li><a href="#s2">Почему видео настолько тяжелее картинок</a></li><li><a href="#s3">Железо по объёму видеопамяти</a></li><li><a href="#comfyui">Инструменты: ComfyUI и открытые модели для видео</a></li><li><a href="#s5">Честные ограничения</a></li><li><a href="#s6">Советы по описанию</a></li><li><a href="#s7">За ролики, которые ты делаешь, отвечаешь ты сам</a></li><li><a href="#athena">Короткий путь: Athena</a></li></ol></div>
+<article>
+<p class="lead">Открытые нейросети для видео можно запустить на домашнем компьютере. Они делают короткие ролики, требуют сильную видеокарту, и на каждый ролик уходят минуты. Здесь разобрано, что реально сегодня, какое нужно железо и где проходят границы. Названия моделей — снимок на декабрь 2026 года.</p>
+
+<h2 id="s1">Что локальная генерация видео умеет сегодня</h2>
+<ul>
+<li><b>Короткие ролики.</b> По несколько секунд — обычно около пяти. Не сцены и не серии.</li>
+<li><b>Видео по тексту.</b> Ты описываешь кадр словами, модель его делает.</li>
+<li><b>Видео по картинке.</b> Ты даёшь изображение, модель его оживляет. Так больше контроля над тем, как выглядит ролик: первый кадр — твой.</li>
+<li><b>Скромное разрешение.</b> На большинстве домашних карт практичный размер — около 480p; 720p возможно, если видеопамяти больше и ждать дольше.</li>
+<li><b>Минуты на ролик.</b> От пары минут на сильной карте с быстрой моделью до получаса на скромной.</li>
+</ul>
+<p>Получается строительный блок: движущийся кадр для поста, зацикленный фон, ожившая иллюстрация, проба для раскадровки. Видео подлиннее собирают из нескольких роликов в видеоредакторе.</p>
+
+<h2 id="s2">Почему видео настолько тяжелее картинок</h2>
+<p>Модель для картинок дорабатывает одно изображение. Модель для видео дорабатывает десятки кадров сразу и должна удержать их согласованными: то же лицо, та же комната, осмысленное движение. Пять секунд при 16 кадрах в секунду — это 81 кадр. Поэтому видео нужно больше видеопамяти, больше оперативной памяти и гораздо больше времени, чем <a href="../ai-image-generator-on-your-pc/">генерации одной картинки</a>.</p>
+
+<h2 id="s3">Железо по объёму видеопамяти</h2>
+<div class="tw"><table>
+<thead><tr><th>Видеопамять</th><th>Что реально</th></tr></thead>
+<tbody>
+<tr><td>Меньше 8 ГБ или без видеокарты</td><td>Непрактично. Картинки и музыка работают, видео — нет.</td></tr>
+<tr><td>8–11 ГБ</td><td>Облегчённые модели (класс 5B). Ролик на пять секунд может занять 10–30 минут. 16 ГБ оперативной памяти.</td></tr>
+<tr><td>12 ГБ</td><td>Большие модели 14B в сжатом виде, при 32 ГБ оперативной памяти. Несколько минут на ролик с ускорением в несколько шагов.</td></tr>
+<tr><td>16 ГБ</td><td>Те же модели с запасом; комфортный уровень для домашнего видео.</td></tr>
+<tr><td>24 ГБ</td><td>Разрешение выше, сжатие слабее, ждать меньше.</td></tr>
+</tbody></table></div>
+<p>Важны ещё три вещи:</p>
+<ul>
+<li><b>Оперативная память.</b> Модели для видео больше видеокарты, так что часть работы уходит в оперативную память. Для больших моделей разумный объём — 32 ГБ; с 16 ГБ комфортно только с лёгкими.</li>
+<li><b>Место на диске.</b> Модель для видео вместе с текстовым кодировщиком и декодером занимает примерно 18–40 ГБ.</li>
+<li><b>Производитель карты.</b> Шире всего поддерживается NVIDIA. Свежие AMD Radeon работают с подходящей сборкой программ, но не с каждым файлом модели.</li>
+</ul>
+<p>Как выбрать карту под эти задачи — в нашем руководстве о <a href="../graphics-card-for-local-ai/">видеокартах для локального ИИ</a>.</p>
+
+<h2 id="comfyui">Инструменты: ComfyUI и открытые модели для видео</h2>
+<p>Стандартная программа — ComfyUI, та же, что для картинок. Она работает со схемами из соединённых блоков; каждой модели для видео нужны свои файлы и подходящая схема. Основные открытые семейства:</p>
+<ul>
+<li><b>Wan.</b> Самое распространённое открытое семейство. Есть большая модель 14B для качества и облегчённая 5B для карт поменьше, в версиях «видео по тексту» и «видео по картинке».</li>
+<li><b>LTX-Video.</b> Сделана ради скорости: выдаёт ролики намного быстрее остальных, немного теряя в детализации.</li>
+<li><b>HunyuanVideo.</b> Высокое качество движения, но требовательна: нужна мощная карта.</li>
+</ul>
+<p>Вручную путь такой: поставить сборку ComfyUI под свою карту, скачать файлы модели в нужные папки (сама модель, текстовый кодировщик, декодер, часто ещё ускоряющая надстройка), загрузить схему, которую публикуют авторы, и запустить. Рассчитывай на вечер настройки и десятки гигабайт загрузок.</p>
+
+<h2 id="s5">Честные ограничения</h2>
+<ul>
+<li><b>Длина.</b> Ролик длится секунды. Если просить больше, картинка обычно «уплывает» или движение зацикливается.</li>
+<li><b>Руки, лица, текст.</b> Пальцы в движении могут слипаться, лица — меняться от кадра к кадру, а надписи на вывесках обычно искажены.</li>
+<li><b>Постоянство.</b> Один и тот же персонаж в двух отдельных роликах не будет выглядеть одинаково. Помогает видео по картинке от одного исходного изображения.</li>
+<li><b>Физика.</b> Предметы иногда проходят друг сквозь друга, появляются или исчезают. Сложные действия с несколькими людьми не удаются чаще, чем одно простое движение.</li>
+<li><b>Звук.</b> Большинство открытых моделей делают немые ролики. Некоторые новые создают звук вместе с изображением.</li>
+<li><b>Нагрев и время.</b> Видеокарта работает на полную весь ролик. Вентиляторы шумят, и пользоваться компьютером для чего-то ещё в это время трудно. Вечер экспериментов расходует заметно больше электричества, чем чат.</li>
+<li><b>Промахи.</b> Не каждая попытка годится. Закладывай несколько попыток на кадр — и умножай минуты соответственно.</li>
+</ul>
+<p>Облачные сервисы для видео впереди по длине, разрешению и постоянству. Локальный путь даёт другое: нет платы за ролик, нет очереди, и ролики остаются на твоём компьютере.</p>
+
+<h2 id="s6">Советы по описанию</h2>
+<ul>
+<li><b>Один кадр — одно действие.</b> «Лиса идёт по снегу к камере» сработает. История из трёх событий в пять секунд не помещается.</li>
+<li><b>Опиши движение.</b> Скажи, что движется и как: «медленно поворачивает голову», «волны накатывают на берег», «падают листья».</li>
+<li><b>Скажи, что делает камера.</b> «Статичный кадр», «медленный наезд», «камера уходит влево», «вид с воздуха». Иначе модель выберет за тебя.</li>
+<li><b>Задай вид.</b> Свет, время суток, стиль: «золотой час, малая глубина резкости, кинематографично».</li>
+<li><b>Не усложняй.</b> Один-два объекта, понятный фон. Ошибки заметнее всего в толпе и в мелких деталях.</li>
+<li><b>Проверяй на коротком.</b> Сначала попробуй идею роликом на 2–3 секунды; полную длину делай, когда описание заработало.</li>
+<li><b>Пиши по-английски,</b> если результат не слушается описания. Большинство моделей для видео лучше всего понимают английский.</li>
+</ul>
+
+<h2 id="s7">За ролики, которые ты делаешь, отвечаешь ты сам</h2>
+<p>То, что ты генерируешь дома, никто не просматривает, поэтому ответственность на тебе. Законы об изображениях реальных людей действуют для ИИ-видео так же, как для любого другого, а у каждой открытой модели есть лицензия, где сказано, для чего можно использовать результат. Перед коммерческой работой прочитай её.</p>
+
+<h2 id="athena">Короткий путь: Athena</h2>
+<p>Athena — приложение для Windows, которое ставит ComfyUI и ту модель для видео, которая подходит твоему железу, а потом делает ролики прямо из окна чата: пишешь, что нужно, и ролик появляется в разговоре. На декабрь 2026 года она ставит Wan 2.2 5B на карты с 8–11 ГБ (немые ролики до 5 секунд; ролик может занять 10–30 минут), Wan 2.2 14B на карты от 12 ГБ при 32 ГБ оперативной памяти (ролик на 5 секунд — примерно 6–10 минут) и MiniMax-H3 на карты NVIDIA с 16 ГБ при 32 ГБ оперативной памяти (ролики со звуком, примерно 1,5–3 минуты на 5 секунд). Ролики она делает по текстовому описанию, а модель для чата на время работы модели для видео выгружает, чтобы они не боролись за память. Все ограничения выше относятся и к ней.</p>
+
+</article>
+
+<section class="cta" aria-label="Athena">
+  <div class="t">
+    <h2>Короткий путь: один установщик</h2>
+    <p>Athena сама настроит всё это на Windows и соберёт в одном окне чата.</p>
+    <ul><li><svg><use href="#ok"/></svg>Проверяет железо и ставит модели, которые на нём пойдут</li><li><svg><use href="#ok"/></svg>Чат, фото, картинки, видео, музыка, голос, документы</li><li><svg><use href="#ok"/></svg>Работает без интернета; без аккаунта, ничего не уходит с ПК</li><li><svg><use href="#ok"/></svg>$10 один раз, без подписки</li></ul>
+    <div class="row"><a class="btn buy" href="../../#buy">Купить Athena · $10</a><a class="btn ghost" href="../../">Как это работает</a></div>
+  </div>
+  <div class="pic"><img src="../../../img/app-chat.jpg" alt="Athena отвечает на вопрос с поиском в интернете на компьютере с Windows" width="1200" height="750" loading="lazy"></div>
+</section>
+
+<div class="more">
+<b>Другие руководства</b>
+<div class="g"><a href="../local-chatgpt-alternative/">Локальный аналог ChatGPT: свой ИИ-чат на компьютере без подписки<small>6 мин чтения</small></a><a href="../run-ai-locally-on-windows/">Как установить и запустить нейросеть на своём компьютере с Windows<small>5 мин чтения</small></a><a href="../graphics-card-for-local-ai/">Какая видеокарта нужна для локальной нейросети?<small>4 мин чтения</small></a><a href="../">Все руководства<small>Полный список</small></a></div>
+</div>
+</div>
+
+<footer>Вопрос или нашёл ошибку? <a href="mailto:support@aegispocketlabs.com">support@aegispocketlabs.com</a> · <a href="../../../terms/">Условия, возврат и конфиденциальность</a> · <a href="../../">athena.aegispocketlabs.com</a></footer>
+</body>
+</html>
