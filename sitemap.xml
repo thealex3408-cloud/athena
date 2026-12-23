@@ -36,6 +36,10 @@
 <url><loc>https://athena.aegispocketlabs.com/guides/run-qwen-locally/</loc></url>
 <url><loc>https://athena.aegispocketlabs.com/guides/run-gemma-locally/</loc></url>
 <url><loc>https://athena.aegispocketlabs.com/guides/offline-speech-to-text-and-voice-ai/</loc></url>
+<url><loc>https://athena.aegispocketlabs.com/guides/run-mistral-locally/</loc></url>
+<url><loc>https://athena.aegispocketlabs.com/guides/run-phi-locally/</loc></url>
+<url><loc>https://athena.aegispocketlabs.com/guides/run-stable-diffusion-flux-locally/</loc></url>
+<url><loc>https://athena.aegispocketlabs.com/guides/local-ai-on-rtx-3060-4060-4070/</loc></url>
 <url><loc>https://athena.aegispocketlabs.com/ru/guides/</loc></url>
 <url><loc>https://athena.aegispocketlabs.com/ru/guides/run-ai-locally-on-windows/</loc></url>
 <url><loc>https://athena.aegispocketlabs.com/ru/guides/graphics-card-for-local-ai/</loc></url>
@@ -64,6 +68,10 @@
 <url><loc>https://athena.aegispocketlabs.com/ru/guides/run-qwen-locally/</loc></url>
 <url><loc>https://athena.aegispocketlabs.com/ru/guides/run-gemma-locally/</loc></url>
 <url><loc>https://athena.aegispocketlabs.com/ru/guides/offline-speech-to-text-and-voice-ai/</loc></url>
+<url><loc>https://athena.aegispocketlabs.com/ru/guides/run-mistral-locally/</loc></url>
+<url><loc>https://athena.aegispocketlabs.com/ru/guides/run-phi-locally/</loc></url>
+<url><loc>https://athena.aegispocketlabs.com/ru/guides/run-stable-diffusion-flux-locally/</loc></url>
+<url><loc>https://athena.aegispocketlabs.com/ru/guides/local-ai-on-rtx-3060-4060-4070/</loc></url>
 <url><loc>https://athena.aegispocketlabs.com/es/guides/</loc></url>
 <url><loc>https://athena.aegispocketlabs.com/es/guides/run-ai-locally-on-windows/</loc></url>
 <url><loc>https://athena.aegispocketlabs.com/es/guides/graphics-card-for-local-ai/</loc></url>
@@ -92,6 +100,10 @@
 <url><loc>https://athena.aegispocketlabs.com/es/guides/run-qwen-locally/</loc></url>
 <url><loc>https://athena.aegispocketlabs.com/es/guides/run-gemma-locally/</loc></url>
 <url><loc>https://athena.aegispocketlabs.com/es/guides/offline-speech-to-text-and-voice-ai/</loc></url>
+<url><loc>https://athena.aegispocketlabs.com/es/guides/run-mistral-locally/</loc></url>
+<url><loc>https://athena.aegispocketlabs.com/es/guides/run-phi-locally/</loc></url>
+<url><loc>https://athena.aegispocketlabs.com/es/guides/run-stable-diffusion-flux-locally/</loc></url>
+<url><loc>https://athena.aegispocketlabs.com/es/guides/local-ai-on-rtx-3060-4060-4070/</loc></url>
 <url><loc>https://athena.aegispocketlabs.com/de/guides/</loc></url>
 <url><loc>https://athena.aegispocketlabs.com/de/guides/run-ai-locally-on-windows/</loc></url>
 <url><loc>https://athena.aegispocketlabs.com/de/guides/graphics-card-for-local-ai/</loc></url>
@@ -120,6 +132,10 @@
 <url><loc>https://athena.aegispocketlabs.com/de/guides/run-qwen-locally/</loc></url>
 <url><loc>https://athena.aegispocketlabs.com/de/guides/run-gemma-locally/</loc></url>
 <url><loc>https://athena.aegispocketlabs.com/de/guides/offline-speech-to-text-and-voice-ai/</loc></url>
+<url><loc>https://athena.aegispocketlabs.com/de/guides/run-mistral-locally/</loc></url>
+<url><loc>https://athena.aegispocketlabs.com/de/guides/run-phi-locally/</loc></url>
+<url><loc>https://athena.aegispocketlabs.com/de/guides/run-stable-diffusion-flux-locally/</loc></url>
+<url><loc>https://athena.aegispocketlabs.com/de/guides/local-ai-on-rtx-3060-4060-4070/</loc></url>
 <url><loc>https://athena.aegispocketlabs.com/fr/guides/</loc></url>
 <url><loc>https://athena.aegispocketlabs.com/fr/guides/run-ai-locally-on-windows/</loc></url>
 <url><loc>https://athena.aegispocketlabs.com/fr/guides/graphics-card-for-local-ai/</loc></url>
@@ -148,4 +164,8 @@
 <url><loc>https://athena.aegispocketlabs.com/fr/guides/run-qwen-locally/</loc></url>
 <url><loc>https://athena.aegispocketlabs.com/fr/guides/run-gemma-locally/</loc></url>
 <url><loc>https://athena.aegispocketlabs.com/fr/guides/offline-speech-to-text-and-voice-ai/</loc></url>
+<url><loc>https://athena.aegispocketlabs.com/fr/guides/run-mistral-locally/</loc></url>
+<url><loc>https://athena.aegispocketlabs.com/fr/guides/run-phi-locally/</loc></url>
+<url><loc>https://athena.aegispocketlabs.com/fr/guides/run-stable-diffusion-flux-locally/</loc></url>
+<url><loc>https://athena.aegispocketlabs.com/fr/guides/local-ai-on-rtx-3060-4060-4070/</loc></url>
 </urlset>
