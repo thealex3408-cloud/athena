@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>What AI can you run on an RTX 3060, 4060, 4070 or 4090? | Athena</title>
+<meta name="description" content="What local AI runs on an RTX 3060 12GB, RTX 4060 8GB, 4060 Ti 16GB, 4070, 4070 Ti Super, 3090, 4090 and RTX 50 series: chat models, pictures, video, music.">
+<link rel="canonical" href="https://athena.aegispocketlabs.com/guides/local-ai-on-rtx-3060-4060-4070/">
+<link rel="alternate" hreflang="en" href="https://athena.aegispocketlabs.com/guides/local-ai-on-rtx-3060-4060-4070/">
+<link rel="alternate" hreflang="ru" href="https://athena.aegispocketlabs.com/ru/guides/local-ai-on-rtx-3060-4060-4070/">
+<link rel="alternate" hreflang="es" href="https://athena.aegispocketlabs.com/es/guides/local-ai-on-rtx-3060-4060-4070/">
+<link rel="alternate" hreflang="de" href="https://athena.aegispocketlabs.com/de/guides/local-ai-on-rtx-3060-4060-4070/">
+<link rel="alternate" hreflang="fr" href="https://athena.aegispocketlabs.com/fr/guides/local-ai-on-rtx-3060-4060-4070/">
+<link rel="alternate" hreflang="x-default" href="https://athena.aegispocketlabs.com/guides/local-ai-on-rtx-3060-4060-4070/">
+<link rel="icon" href="../../favicon.ico" sizes="48x48">
+<link rel="icon" href="../../icon.svg" type="image/svg+xml">
+<link rel="icon" href="../../icon-192.png" type="image/png" sizes="192x192">
+<link rel="apple-touch-icon" href="../../apple-touch-icon.png">
+<meta name="theme-color" content="#0d0d0f">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Athena">
+<meta property="og:title" content="What AI can you run on an RTX 3060, 4060, 4070 or 4090? | Athena">
+<meta property="og:description" content="What local AI runs on an RTX 3060 12GB, RTX 4060 8GB, 4060 Ti 16GB, 4070, 4070 Ti Super, 3090, 4090 and RTX 50 series: chat models, pictures, video, music.">
+<meta property="og:url" content="https://athena.aegispocketlabs.com/guides/local-ai-on-rtx-3060-4060-4070/">
+<meta property="og:image" content="https://athena.aegispocketlabs.com/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="../../fonts/onest-latin.woff2" as="font" type="font/woff2" crossorigin>
+<style>@font-face{font-family:"Onest";font-style:normal;font-weight:400 700;font-display:swap;src:url(../../fonts/onest-cyrillic-ext.woff2) format("woff2");unicode-range:U+0460-052F,U+1C80-1C8A,U+20B4,U+2DE0-2DFF,U+A640-A69F,U+FE2E-FE2F}@font-face{font-family:"Onest";font-style:normal;font-weight:400 700;font-display:swap;src:url(../../fonts/onest-cyrillic.woff2) format("woff2");unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}@font-face{font-family:"Onest";font-style:normal;font-weight:400 700;font-display:swap;src:url(../../fonts/onest-latin-ext.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF}@font-face{font-family:"Onest";font-style:normal;font-weight:400 700;font-display:swap;src:url(../../fonts/onest-latin.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}</style>
+<script type="application/ld+json">[{"@context":"https://schema.org","@type":"Article","headline":"What AI can you run on an RTX 3060, 4060, 4070, 4090 and other cards","description":"What local AI runs on an RTX 3060 12GB, RTX 4060 8GB, 4060 Ti 16GB, 4070, 4070 Ti Super, 3090, 4090 and RTX 50 series: chat models, pictures, video, music.","dateModified":"2026-12-23","mainEntityOfPage":"https://athena.aegispocketlabs.com/guides/local-ai-on-rtx-3060-4060-4070/","inLanguage":"en","image":"https://athena.aegispocketlabs.com/og.png","author":{"@type":"Organization","name":"Aegis Pocket Labs","url":"https://athena.aegispocketlabs.com/"},"publisher":{"@type":"Organization","name":"Aegis Pocket Labs","logo":{"@type":"ImageObject","url":"https://athena.aegispocketlabs.com/icon-512.png"}}},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Athena","item":"https://athena.aegispocketlabs.com/"},{"@type":"ListItem","position":2,"name":"Guides","item":"https://athena.aegispocketlabs.com/guides/"},{"@type":"ListItem","position":3,"name":"What AI can you run on an RTX 3060, 4060, 4070, 4090 and other cards","item":"https://athena.aegispocketlabs.com/guides/local-ai-on-rtx-3060-4060-4070/"}]}]</script>
+<style>
+:root{color-scheme:dark;--bg:#0d0d0f;--bg2:#121214;--card:#161618;--line:#27272c;--ink:#f3f1ee;--mute:#a9a6a1;--dim:#908d88;--ember:#f29a5c;--gold:#ffd9a8;--deep:#d9653a;--ok:#8fd49a}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.7 Onest,"Segoe UI",system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+a{color:var(--gold);text-underline-offset:3px}
+a:focus-visible{outline:2px solid var(--gold);outline-offset:3px;border-radius:4px}
+img,svg{max-width:100%}
+
+/* the same bar as on the main page */
+nav{position:sticky;top:0;z-index:20;background:#0d0d0fd1;background:color-mix(in srgb,var(--bg) 82%,transparent);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border-bottom:1px solid #1e1e22}
+nav .in{display:flex;align-items:center;gap:24px;height:64px;padding-inline:max(5vw,16px);max-width:calc(1180px + 10vw);margin-inline:auto}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;font-weight:700;font-size:18px;letter-spacing:-.01em;color:var(--ink)}
+.logo svg{width:30px;height:30px}
+.links{display:flex;gap:24px;margin-left:auto;font-size:15px}
+.links a{text-decoration:none;color:var(--mute)}.links a:hover,.links a[aria-current]{color:var(--ink)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;height:50px;padding:0 24px;border-radius:12px;text-decoration:none;font:600 16px Onest,"Segoe UI",sans-serif;white-space:nowrap;transition:transform .15s,filter .15s}
+.btn:active{transform:scale(.98)}
+.buy{background:linear-gradient(180deg,#f7a86e,#e8824a);color:#1d0f07;box-shadow:0 1px 0 #ffffff55 inset,0 10px 30px -12px #f29a5c}
+.buy:hover{filter:brightness(1.07)}
+.ghost{background:#ffffff0a;color:var(--ink);border:1px solid var(--line)}.ghost:hover{background:#ffffff12}
+nav .buy{height:40px;padding:0 16px;font-size:15px;flex:none}
+@media(max-width:720px){.links{display:none}nav .buy{margin-left:auto}}
+
+/* the head of the article: a warm glow behind the title, like the main page's first screen */
+.hero{position:relative;padding:clamp(40px,6vw,76px) max(5vw,16px) clamp(28px,4vw,44px);overflow:hidden;border-bottom:1px solid #1a1a1e}
+.hero::before{content:"";position:absolute;inset:-40% -10% auto;height:520px;background:radial-gradient(60% 60% at 50% 40%,#f29a5c26,#f29a5c0a 45%,transparent 70%);pointer-events:none}
+.hero .in{position:relative;max-width:860px;margin-inline:auto}
+.crumbs{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:14px;color:var(--dim);margin-bottom:18px}
+.crumbs a{color:var(--mute);text-decoration:none}.crumbs a:hover{color:var(--ink)}
+.tag{display:inline-block;font-size:12.5px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--ember);border:1px solid #f29a5c40;background:#f29a5c12;border-radius:99px;padding:4px 12px;margin-bottom:16px}
+h1{font-size:clamp(30px,4.4vw,48px);line-height:1.12;letter-spacing:-.02em;font-weight:600;margin:0 0 16px}
+.byline{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;color:var(--dim);font-size:14.5px}
+.byline svg{width:22px;height:22px;flex:none}
+.byline span{display:inline-flex;align-items:center;gap:8px}
+
+.wrap{max-width:calc(860px + 2 * max(5vw,16px));margin-inline:auto;padding:clamp(26px,4vw,44px) max(5vw,16px) 80px}
+/* what is on the page */
+.toc{border:1px solid var(--line);background:var(--bg2);border-radius:16px;padding:16px 20px;margin-bottom:34px}
+.toc b{display:block;font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--dim);margin-bottom:8px}
+.toc ol{margin:0;padding-left:22px;columns:2;column-gap:32px;font-size:15.5px}
+.toc li{margin:3px 0;break-inside:avoid;color:var(--dim)}
+.toc a{color:var(--mute);text-decoration:none}.toc a:hover{color:var(--gold)}
+@media(max-width:640px){.toc ol{columns:1}}
+
+article h2{font-size:clamp(23px,2.6vw,29px);line-height:1.25;letter-spacing:-.015em;font-weight:600;margin:52px 0 12px;padding-top:6px}
+article h2::before{content:"";display:block;width:44px;height:3px;border-radius:3px;background:linear-gradient(90deg,var(--ember),var(--gold));margin-bottom:16px}
+article h3{font-size:19px;line-height:1.35;font-weight:600;margin:28px 0 6px;color:var(--ink)}
+article p,article li{color:#d6d3ce}
+article p{margin:12px 0}
+article li{margin:7px 0}
+article li::marker{color:var(--ember)}
+article b{color:var(--ink);font-weight:600}
+.lead{font-size:clamp(18px,1.7vw,20.5px);line-height:1.6;color:#e9e6e1;margin-top:0}
+ul,ol{padding-left:24px}
+code{background:#1c1c20;border:1px solid #2a2a30;border-radius:7px;padding:2px 7px;font:14.5px Consolas,"Cascadia Mono",monospace;color:#ffe2bd;white-space:nowrap}
+.card{border:1px solid #3a2a1e;background:linear-gradient(180deg,#1b1613,#151414);border-radius:16px;padding:18px 22px;margin:22px 0;position:relative}
+.card::before{content:"";position:absolute;left:0;top:18px;bottom:18px;width:3px;border-radius:3px;background:linear-gradient(180deg,var(--gold),var(--deep))}
+.card p{margin:4px 0}
+.tw{overflow-x:auto;margin:20px 0;border:1px solid var(--line);border-radius:16px;background:var(--bg2)}
+table{border-collapse:collapse;width:100%;font-size:15.5px;min-width:560px}
+th,td{padding:12px 14px;text-align:left;vertical-align:top;color:#d6d3ce;border-bottom:1px solid #1f1f24}
+tr:last-child td{border-bottom:0}
+thead th{background:#18181b;color:var(--ink);font-weight:600;font-size:14.5px;border-bottom:1px solid var(--line);position:sticky;top:0}
+tbody td:first-child{color:var(--ink);font-weight:500}
+tbody tr:hover td{background:#ffffff05}
+td.y{color:var(--ok);font-weight:500}td.n{color:var(--dim)}
+/* the column of the product this site is about */
+table.cmp th:last-child,table.cmp td:last-child{background:#f29a5c0d;border-left:1px solid #f29a5c33}
+table.cmp thead th:last-child{color:var(--gold)}
+
+/* the offer at the end */
+.cta{display:grid;grid-template-columns:1.05fr .95fr;gap:0;border:1px solid #4a3220;background:linear-gradient(135deg,#221812,#15130f 60%);border-radius:22px;margin:56px 0 0;overflow:hidden;box-shadow:0 30px 80px -50px #f29a5c}
+.cta .t{padding:28px 30px}
+.cta h2{margin:0 0 10px;font-size:25px;line-height:1.25;letter-spacing:-.015em;font-weight:600}
+.cta h2::before{content:none}
+.cta p{color:#d6d3ce;margin:0 0 6px;font-size:16px}
+.cta ul{list-style:none;padding:0;margin:14px 0 20px;display:grid;gap:7px;font-size:15.5px;color:#d6d3ce}
+.cta li{display:flex;gap:9px;align-items:flex-start}
+.cta li svg{width:18px;height:18px;flex:none;margin-top:5px;color:var(--ok)}
+.cta .row{display:flex;flex-wrap:wrap;gap:10px}
+.cta .pic{position:relative;min-height:240px;border-left:1px solid #3a281b;background:#0f0f11}
+.cta .pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:left top}
+@media(max-width:760px){.cta{grid-template-columns:1fr}.cta .pic{min-height:210px;border-left:0;border-top:1px solid #3a281b}}
+
+.more{margin-top:46px}
+.more>b{display:block;font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--dim);margin-bottom:12px}
+.more .g{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}
+.more a{display:block;border:1px solid var(--line);background:var(--card);border-radius:14px;padding:14px 16px;text-decoration:none;color:var(--ink);font-weight:500;line-height:1.4;transition:border-color .15s,transform .15s}
+.more a:hover{border-color:#f29a5c66;transform:translateY(-2px)}
+.more a small{display:block;color:var(--dim);font-weight:400;font-size:14px;margin-top:4px}
+footer{border-top:1px solid #1a1a1e;margin-top:60px;padding:26px max(5vw,16px) 40px;color:var(--dim);font-size:14.5px;text-align:center}
+footer a{color:var(--mute)}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFD9A8"/><stop offset=".55" stop-color="#F29A5C"/><stop offset="1" stop-color="#D9653A"/></linearGradient>
+<radialGradient id="c"><stop offset="0" stop-color="#FFF6E8"/><stop offset=".45" stop-color="#FFC98A"/><stop offset="1" stop-color="#F08A4B" stop-opacity="0"/></radialGradient>
+<linearGradient id="o" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#F29A5C" stop-opacity="0"/><stop offset=".5" stop-color="#FFD9A8"/><stop offset="1" stop-color="#F29A5C" stop-opacity="0"/></linearGradient>
+<symbol id="mark" viewBox="0 0 100 100"><path d="M14 46 A 38 38 0 0 1 86 46" fill="none" stroke="url(#o)" stroke-width="3.2" stroke-linecap="round"/><path d="M27 80 L50 30 L73 80" fill="none" stroke="url(#g)" stroke-width="8.5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="50" cy="62" r="15" fill="url(#c)"/><circle cx="50" cy="62" r="5.2" fill="#FFF6E8"/></symbol>
+<symbol id="ok" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+</defs></svg>
+
+<nav>
+  <div class="in">
+    <a class="logo" href="../../" aria-label="Athena"><svg><use href="#mark"/></svg>Athena</a>
+    <div class="links">
+      <a href="../../#features">Features</a>
+      <a href="../../#devices">Your PC</a>
+      <a href="../../#price">Price</a>
+      <a href="../" aria-current="page">Guides</a>
+    </div>
+    <a class="btn buy" href="../../#buy">Get Athena</a>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="in">
+    <div class="crumbs"><a href="../../">Athena</a><span>/</span><a href="../">Guides</a></div>
+    <span class="tag">Hardware</span>
+    <h1>What AI can you run on an RTX 3060, 4060, 4070, 4090 and other cards</h1>
+    <div class="byline"><span><svg><use href="#mark"/></svg>Aegis Pocket Labs, the maker of Athena</span><span>Updated 2026-12-23</span><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>6 min read</span></div>
+  </div>
+</header>
+
+<div class="wrap">
+<div class="toc" role="navigation" aria-label="On this page"><b>On this page</b><ol><li><a href="#find-your-card-how-much-video-memory-it-has">Find your card: how much video memory it has</a></li><li><a href="#what-each-amount-of-video-memory-runs">What each amount of video memory runs</a></li><li><a href="#rtx-4060-rtx-3060-ti-rtx-3070-rtx-5060-8-gb">RTX 4060, RTX 3060 Ti, RTX 3070, RTX 5060: 8 GB</a></li><li><a href="#rtx-3060-12-gb-rtx-4070-rtx-4070-super-rtx-5070-12-gb">RTX 3060 12 GB, RTX 4070, RTX 4070 Super, RTX 5070: 12 GB</a></li><li><a href="#rtx-4060-ti-16-gb-rtx-4070-ti-super-rtx-4080-rtx-5070-ti-rtx-5080-16-gb">RTX 4060 Ti 16 GB, RTX 4070 Ti Super, RTX 4080, RTX 5070 Ti, RTX 5080: 16 GB</a></li><li><a href="#rtx-3090-rtx-3090-ti-rtx-4090-24-gb">RTX 3090, RTX 3090 Ti, RTX 4090: 24 GB</a></li><li><a href="#rtx-50-series">RTX 50 series</a></li><li><a href="#laptops-the-same-name-less-memory">Laptops: the same name, less memory</a></li><li><a href="#amd-radeon-and-intel-arc">AMD Radeon and Intel Arc</a></li><li><a href="#how-to-check-your-video-memory-in-windows">How to check your video memory in Windows</a></li><li><a href="#the-short-way-athena">The short way: Athena</a></li></ol></div>
+<article>
+<p class="lead">You know the name of your graphics card and want to know what it can do with AI at home. The answer depends almost entirely on one figure — how much video memory the card has. Below, the popular NVIDIA cards are grouped by that figure, with what each group runs comfortably: language models, pictures, video and music.</p>
+
+<div class="card"><p><b>The short answer.</b> 8 GB (RTX 4060) — a good everyday assistant and pictures. 12 GB (RTX 3060, RTX 4070) — smarter models and the first serious video. 16 GB (RTX 4060 Ti 16 GB, RTX 4070 Ti Super, RTX 4080) — the strong 27B class and comfortable video. 24 GB (RTX 3090, RTX 4090) — the best open models that fit one consumer card. Model names here are a December 2026 snapshot.</p></div>
+
+<h2 id="find-your-card-how-much-video-memory-it-has">Find your card: how much video memory it has</h2>
+<p>These are desktop cards. Some names were sold with two amounts of memory, so check yours — the method is below.</p>
+<div class="tw"><table>
+<thead><tr><th>Video memory</th><th>NVIDIA GeForce cards</th></tr></thead>
+<tbody>
+<tr><td>8 GB</td><td>RTX 3060 Ti, RTX 3070, RTX 4060, RTX 4060 Ti (8 GB version), RTX 5060, RTX 5060 Ti (8 GB version)</td></tr>
+<tr><td>12 GB</td><td>RTX 3060 (12 GB version), RTX 4070, RTX 4070 Super, RTX 4070 Ti, RTX 5070</td></tr>
+<tr><td>16 GB</td><td>RTX 4060 Ti (16 GB version), RTX 4070 Ti Super, RTX 4080, RTX 4080 Super, RTX 5060 Ti (16 GB version), RTX 5070 Ti, RTX 5080</td></tr>
+<tr><td>24 GB</td><td>RTX 3090, RTX 3090 Ti, RTX 4090</td></tr>
+<tr><td>32 GB</td><td>RTX 5090</td></tr>
+</tbody></table></div>
+<p>Two things in this table surprise people. An RTX 3060 with 12 GB holds bigger models than a newer RTX 4060 with 8 GB. And an RTX 4060 Ti with 16 GB sits in the same row as an RTX 4080. For AI, memory decides <i>what</i> runs; the class of the card decides only <i>how fast</i>.</p>
+
+<h2 id="what-each-amount-of-video-memory-runs">What each amount of video memory runs</h2>
+<div class="tw"><table>
+<thead><tr><th>Video memory</th><th>Language models</th><th>Pictures</th><th>Video</th><th>Music</th></tr></thead>
+<tbody>
+<tr><td>8 GB</td><td>About 8–9B: Qwen 3.5 · 9B for chat, Qwen 2.5 Coder · 7B for code</td><td>SDXL comfortably; current models in reduced versions</td><td>Only the lighter 5B class, with 16 GB of RAM; a five-second clip can take 10–30 minutes</td><td>Comfortable: current song models in compressed form</td></tr>
+<tr><td>12 GB</td><td>About 12–14B: DeepSeek R1 · 14B, Qwen 3 · 14B; or a 9B model with a long context</td><td>Current models</td><td>The large 14B models in compressed form, with 32 GB of RAM; several minutes per clip</td><td>The larger versions of the song models</td></tr>
+<tr><td>16 GB</td><td>About 20–27B: Qwen 3.8 · 27B; with 32 GB of RAM also Qwen 4 · 35B</td><td>Current models with room to spare</td><td>The same 14B models with more headroom — the comfortable tier</td><td>The larger versions</td></tr>
+<tr><td>24 GB</td><td>30B and above: Qwen 3.6 · 35B, Qwen 3 Coder · 30B</td><td>Everything, including the heaviest models</td><td>Higher resolution, less compression, less waiting</td><td>The larger versions</td></tr>
+<tr><td>32 GB</td><td>The same 30–35B class with space for much longer conversations and documents</td><td>Everything</td><td>As at 24 GB, with more headroom</td><td>The larger versions</td></tr>
+</tbody></table></div>
+<p>The reasoning is in our other guides: <a href="../best-local-ai-models-by-vram/">the best local models by video memory</a> for chat, <a href="../graphics-card-for-local-ai/">what graphics card you need for local AI</a> for the general rules, and the pages on <a href="../ai-video-generator-on-your-pc/">video</a> and <a href="../ai-music-generator-on-your-pc/">music</a>.</p>
+
+<h2 id="rtx-4060-rtx-3060-ti-rtx-3070-rtx-5060-8-gb">RTX 4060, RTX 3060 Ti, RTX 3070, RTX 5060: 8 GB</h2>
+<p>The most common amount, and enough for real work. A 9B model such as Qwen 3.5 · 9B fits with space left for the conversation: it writes, translates, explains and reads photos. For pictures, SDXL is at home here, and the newer families run in reduced versions — details in <a href="../run-stable-diffusion-flux-locally/">how to run Stable Diffusion and Flux locally</a>. Music works well. Video is possible only with the lighter models and a lot of patience.</p>
+<h2 id="rtx-3060-12-gb-rtx-4070-rtx-4070-super-rtx-5070-12-gb">RTX 3060 12 GB, RTX 4070, RTX 4070 Super, RTX 5070: 12 GB</h2>
+<p>The comfortable start. The 12–14B models run without compromises, or you keep a 9B model and spend the spare memory on a longer context, which matters when you work with documents. The current picture models run properly, and with 32 GB of ordinary memory the large video models open up.</p>
+<p>An RTX 3060 with 12 GB and an RTX 4070 run the same models. The RTX 4070 is noticeably faster at each of them; the RTX 3060 simply takes longer.</p>
+
+<h2 id="rtx-4060-ti-16-gb-rtx-4070-ti-super-rtx-4080-rtx-5070-ti-rtx-5080-16-gb">RTX 4060 Ti 16 GB, RTX 4070 Ti Super, RTX 4080, RTX 5070 Ti, RTX 5080: 16 GB</h2>
+<p>The point where the stronger models open up. Qwen 3.8 · 27B in a compressed build of about 13 GB fits almost entirely and is clearly better at reasoning and code than the 9–14B class. If the PC also has 32 GB of ordinary memory, Qwen 4 · 35B is an option: most of it sits outside the card, yet it stays quick. Sizes and commands for both are in <a href="../run-qwen-locally/">how to run Qwen locally</a>. Pictures have room to spare, and this is the comfortable tier for home video.</p>
+<h2 id="rtx-3090-rtx-3090-ti-rtx-4090-24-gb">RTX 3090, RTX 3090 Ti, RTX 4090: 24 GB</h2>
+<p>The top of what one consumer card holds: the 30B class in full. Every picture model runs, and video gets higher resolution and less waiting. A used RTX 3090 is popular for exactly this reason: an older and slower card than the RTX 4090, but the same 24 GB.</p>
+
+<h2 id="rtx-50-series">RTX 50 series</h2>
+<p>The new generation changed speed more than memory, so the rows above apply as they are: RTX 5060 — 8 GB, RTX 5060 Ti — 8 or 16 GB, RTX 5070 — 12 GB, RTX 5070 Ti and RTX 5080 — 16 GB. The exception is the RTX 5090 with 32 GB. That does not open a new class of language model — the 70–80B models want 48 GB and more — but it gives the 30–35B class a lot of room for long context, and video more headroom.</p>
+
+<h2 id="laptops-the-same-name-less-memory">Laptops: the same name, less memory</h2>
+<p>A laptop chip with the same name as a desktop card usually has less video memory. Count by the memory, not by the name:</p>
+<ul>
+<li><b>Laptop RTX 3060</b> — 6 GB. Treat it as slightly below the 8 GB row: a 9B model fits tightly.</li>
+<li><b>Laptop RTX 4060 and RTX 4070</b> — 8 GB, where the desktop RTX 4070 has 12 GB.</li>
+<li><b>Laptop RTX 4080</b> — 12 GB, where the desktop card has 16 GB.</li>
+<li><b>Laptop RTX 4090</b> — 16 GB, where the desktop card has 24 GB.</li>
+</ul>
+<p>The RTX 50 laptop chips follow the same pattern. A laptop with no discrete card at all still runs the small chat models: see <a href="../local-ai-on-laptop-without-gpu/">local AI on a laptop without a graphics card</a>.</p>
+
+<h2 id="amd-radeon-and-intel-arc">AMD Radeon and Intel Arc</h2>
+<p>The memory rule is the same for every maker, so the table of what fits applies: a Radeon RX 7600 has 8 GB, an RX 7800 XT, RX 9070 and RX 9070 XT have 16 GB, an RX 7900 XTX has 24 GB; an Intel Arc B580 has 12 GB. The difference is in software support:</p>
+<ul>
+<li><b>AMD Radeon</b> works well for chat. For pictures, video and music, recent cards are supported with the right build of the software, but not every model file runs on them — some of the most compressed versions are made for NVIDIA.</li>
+<li><b>Intel Arc</b> can run chat models; support for picture generation is narrower.</li>
+</ul>
+<p>If you are buying a card specifically for AI, NVIDIA is the safe choice.</p>
+
+<h2 id="how-to-check-your-video-memory-in-windows">How to check your video memory in Windows</h2>
+<ol>
+<li>Press <b>Ctrl+Shift+Esc</b> to open Task Manager.</li>
+<li>Open the <b>Performance</b> tab and select <b>GPU</b>. If there are two, pick the one with the NVIDIA, AMD or Intel Arc name, not the built-in graphics.</li>
+<li>Read <b>Dedicated GPU memory</b>: the second number is the total, the first is how much is in use right now.</li>
+</ol>
+<p>"Shared GPU memory" on the same screen is ordinary memory the card may borrow. It does not count: a model that ends up there runs slowly.</p>
+
+<p>If a model that should fit still runs slowly, something else is holding the memory — a game, a browser, another model. See <a href="../local-ai-troubleshooting/">local AI troubleshooting</a>.</p>
+
+<h2 id="the-short-way-athena">The short way: Athena</h2>
+<p>Athena is a Windows app that installs Ollama and ComfyUI and puts chat, pictures, video and music behind one chat window. During setup it reads your video memory and ordinary memory, marks which language models will run well and which will be slow, and picks the picture, video and music models that fit the card. It costs US$10 once; setting up the same programs by hand is free and described in <a href="../run-ai-locally-on-windows/">how to run AI locally on Windows</a>.</p>
+
+</article>
+
+<section class="cta" aria-label="Athena">
+  <div class="t">
+    <h2>The short way: one installer</h2>
+    <p>Athena sets all of this up for you on Windows and puts it behind one chat window.</p>
+    <ul><li><svg><use href="#ok"/></svg>Checks your hardware and installs models that fit</li><li><svg><use href="#ok"/></svg>Chat, photos, pictures, video, music, voice, documents</li><li><svg><use href="#ok"/></svg>Works offline; no account, nothing leaves your PC</li><li><svg><use href="#ok"/></svg>US$10 once, no subscription</li></ul>
+    <div class="row"><a class="btn buy" href="../../#buy">Get Athena · $10</a><a class="btn ghost" href="../../">See how it works</a></div>
+  </div>
+  <div class="pic"><img src="../../img/app-chat.jpg" alt="Athena answering a question with web search on a Windows PC" width="1200" height="750" loading="lazy"></div>
+</section>
+
+<div class="more">
+<b>More guides</b>
+<div class="g"><a href="../run-ai-locally-on-windows/">How to run AI locally on a Windows PC<small>5 min read</small></a><a href="../graphics-card-for-local-ai/">What graphics card do you need for local AI?<small>4 min read</small></a><a href="../local-ai-on-laptop-without-gpu/">Local AI on a laptop without a graphics card: what really works<small>3 min read</small></a><a href="../">All guides<small>The full list</small></a></div>
+</div>
+</div>
+
+<footer>Questions or a correction? <a href="mailto:support@aegispocketlabs.com">support@aegispocketlabs.com</a> · <a href="../../terms/">Terms, refunds and privacy</a> · <a href="../../">athena.aegispocketlabs.com</a></footer>
+</body>
+</html>
