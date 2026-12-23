@@ -165,13 +165,13 @@ footer a{color:var(--mute)}
 <p>Ollama is a free, open-source program that runs language models on your own computer. It works in the background as a service. You can use it in three ways:</p>
 <ul>
 <li><b>From a command line.</b> You type a model's name; Ollama downloads it and starts a conversation.</li>
-<li><b>From its own simple chat app.</b> A window to write in, with a list of models.</li>
+<li><b>From its own desktop app (Windows and macOS).</b> A chat window where you download models and talk to them, drag in text and PDF files, and send images to models that accept them.</li>
 <li><b>Through its interface for programs (API).</b> Other software on your PC sends requests and receives answers. This is how most people end up using it: Ollama is the engine a large number of chat interfaces, coding tools and scripts are built on.</li>
 </ul>
-<p>It works on Windows, macOS and Linux, and it has its own library of models that you install by name. Its field is language models. It does not draw, make video or music, speak, or create documents; that is other tools' business.</p>
+<p>It works on Windows, macOS and Linux, and it has its own library of models that you install by name. Its main field is language models. Picture generation is experimental and on macOS only so far (Windows and Linux are announced), so it is not available on Windows yet. Ollama has begun adding speech models through its API; there is no voice conversation in its app that we know of. It does not make video or music, or create documents. Ollama also offers optional paid cloud models that run on its servers; running models on your own PC stays free and needs no account.</p>
 
 <h2 id="what-athena-is">What Athena is</h2>
-<p>Athena is a paid Windows application (US$10 once, closed source, no account). It installs Ollama for you — or uses the copy you already have — and adds what Ollama leaves to others:</p>
+<p>Athena is a paid Windows application (US$10 once, closed source, no account). It installs Ollama for you — or uses the copy you already have — and adds the following:</p>
 <ul>
 <li>a chat window in eight languages, where photos and documents can be attached;</li>
 <li>ComfyUI, a second open-source engine, with models for pictures, short video clips and music;</li>
@@ -186,18 +186,18 @@ footer a{color:var(--mute)}
 <div class="tw"><table class="cmp">
 <thead><tr><th></th><th>Ollama</th><th>Athena</th></tr></thead>
 <tbody>
-<tr><td>Price</td><td class="y">Free</td><td>US$10 once</td></tr>
+<tr><td>Price</td><td class="y">Free for local use</td><td>US$10 once</td></tr>
 <tr><td>Source code</td><td class="y">Open (MIT licence)</td><td class="n">Closed</td></tr>
 <tr><td>Systems</td><td class="y">Windows, macOS, Linux</td><td class="n">Windows only</td></tr>
 <tr><td>Runs language models</td><td class="y">Yes</td><td class="y">Yes, through Ollama</td></tr>
-<tr><td>Main way to use it</td><td>Command line, simple chat app, API</td><td>One chat window</td></tr>
+<tr><td>Main way to use it</td><td>Command line, desktop chat app, API</td><td>One chat window</td></tr>
 <tr><td>Choosing models</td><td>You choose, by name, from a large library</td><td>Picked for your hardware from a short list</td></tr>
 <tr><td>Interface for other programs</td><td class="y">Yes, widely supported</td><td>Not its aim; Ollama's stays available</td></tr>
 <tr><td>Runs on a server without a screen</td><td class="y">Yes</td><td class="n">No, it is a desktop application</td></tr>
-<tr><td>Pictures, video, music</td><td class="n">No</td><td class="y">Yes, through ComfyUI</td></tr>
-<tr><td>Voice in and out</td><td class="n">No</td><td class="y">Yes</td></tr>
-<tr><td>Reads and creates PDF, Word, Excel</td><td class="n">No</td><td class="y">Yes</td></tr>
-<tr><td>Web search, files, running code</td><td>Through other programs</td><td class="y">Built in</td></tr>
+<tr><td>Pictures, video, music</td><td>Pictures: experimental, macOS only so far. No video or music</td><td class="y">Yes, through ComfyUI</td></tr>
+<tr><td>Voice in and out</td><td>Speech models through the API, since autumn 2026</td><td class="y">Yes</td></tr>
+<tr><td>Reads and creates PDF, Word, Excel</td><td>Its app reads text and PDF files; does not create documents</td><td class="y">Yes</td></tr>
+<tr><td>Web search, files, running code</td><td>Web search through its API, needs an Ollama account; the rest through other programs</td><td class="y">Built in</td></tr>
 </tbody></table></div>
 <p>Ollama changes quickly; check its own site for what is new. The table reflects what we are sure of in December 2026.</p>
 
@@ -247,7 +247,7 @@ footer a{color:var(--mute)}
 
 <div class="more">
 <b>More guides</b>
-<div class="g"><a href="../ai-music-generator-on-your-pc/">AI music generator on your own PC: what it takes<small>5 min read</small></a><a href="../local-ai-coding-assistant/">A local AI coding assistant: private code help on your own PC<small>6 min read</small></a><a href="../run-ai-locally-on-windows/">How to run AI locally on a Windows PC<small>5 min read</small></a><a href="../">All guides<small>The full list</small></a></div>
+<div class="g"><a href="../ai-music-generator-on-your-pc/">AI music generator on your own PC: what it takes<small>5 min read</small></a><a href="../local-ai-coding-assistant/">A local AI coding assistant: private code help on your own PC<small>6 min read</small></a><a href="../run-llama-locally/">How to run Llama on your own PC<small>7 min read</small></a><a href="../">All guides<small>The full list</small></a></div>
 </div>
 </div>
 
