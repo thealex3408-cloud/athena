@@ -165,13 +165,13 @@ footer a{color:var(--mute)}
 <p>Ollama es un programa gratuito y de código abierto que ejecuta modelos de lenguaje en tu propio ordenador. Funciona en segundo plano como un servicio. Puedes usarlo de tres formas:</p>
 <ul>
 <li><b>Desde la línea de comandos.</b> Escribes el nombre de un modelo; Ollama lo descarga y empieza una conversación.</li>
-<li><b>Desde su propia aplicación de chat, que es sencilla.</b> Una ventana para escribir, con una lista de modelos.</li>
+<li><b>Desde su propia aplicación de escritorio (Windows y macOS).</b> Una ventana de chat donde descargas modelos y hablas con ellos, arrastras archivos de texto y PDF, y envías imágenes a los modelos que las admiten.</li>
 <li><b>A través de su interfaz para programas (API).</b> Otro software de tu PC envía peticiones y recibe respuestas. Así es como lo acaba usando la mayoría: Ollama es el motor sobre el que están construidas muchísimas interfaces de chat, herramientas de programación y scripts.</li>
 </ul>
-<p>Funciona en Windows, macOS y Linux, y tiene su propia biblioteca de modelos, que instalas por nombre. Su terreno son los modelos de lenguaje. No dibuja, no hace vídeo ni música, no habla ni crea documentos; eso es cosa de otras herramientas.</p>
+<p>Funciona en Windows, macOS y Linux, y tiene su propia biblioteca de modelos, que instalas por nombre. Su terreno principal son los modelos de lenguaje. La generación de imágenes es experimental y, por ahora, solo para macOS (Windows y Linux están anunciados), así que en Windows todavía no está disponible. Ollama ha empezado a añadir modelos de voz a través de su API; que sepamos, su aplicación no tiene conversación por voz. No hace vídeo ni música, ni crea documentos. Ollama ofrece además modelos en la nube de pago, opcionales, que funcionan en sus servidores; ejecutar modelos en tu propio PC sigue siendo gratis y no requiere cuenta.</p>
 
 <h2 id="qu-es-athena">Qué es Athena</h2>
-<p>Athena es una aplicación de pago para Windows ($10 una sola vez, código cerrado, sin cuenta). Instala Ollama por ti, o usa la copia que ya tienes, y añade lo que Ollama deja a otros:</p>
+<p>Athena es una aplicación de pago para Windows ($10 una sola vez, código cerrado, sin cuenta). Instala Ollama por ti, o usa la copia que ya tienes, y añade lo siguiente:</p>
 <ul>
 <li>una ventana de chat en ocho idiomas, donde se pueden adjuntar fotos y documentos;</li>
 <li>ComfyUI, un segundo motor de código abierto, con modelos para imágenes, clips de vídeo cortos y música;</li>
@@ -186,18 +186,18 @@ footer a{color:var(--mute)}
 <div class="tw"><table class="cmp">
 <thead><tr><th></th><th>Ollama</th><th>Athena</th></tr></thead>
 <tbody>
-<tr><td>Precio</td><td class="y">Gratis</td><td>$10 una sola vez</td></tr>
+<tr><td>Precio</td><td class="y">Gratis para uso local</td><td>$10 una sola vez</td></tr>
 <tr><td>Código fuente</td><td class="y">Abierto (licencia MIT)</td><td class="n">Cerrado</td></tr>
 <tr><td>Sistemas</td><td class="y">Windows, macOS, Linux</td><td class="n">Solo Windows</td></tr>
 <tr><td>Ejecuta modelos de lenguaje</td><td class="y">Sí</td><td class="y">Sí, a través de Ollama</td></tr>
-<tr><td>Forma principal de usarlo</td><td>Línea de comandos, aplicación de chat sencilla, API</td><td>Una sola ventana de chat</td></tr>
+<tr><td>Forma principal de usarlo</td><td>Línea de comandos, aplicación de chat de escritorio, API</td><td>Una sola ventana de chat</td></tr>
 <tr><td>Elegir modelos</td><td>Eliges tú, por nombre, en una biblioteca grande</td><td>Elegidos para tu equipo de una lista corta</td></tr>
 <tr><td>Interfaz para otros programas</td><td class="y">Sí, con un soporte muy amplio</td><td>No es su objetivo; la de Ollama sigue disponible</td></tr>
 <tr><td>Funciona en un servidor sin pantalla</td><td class="y">Sí</td><td class="n">No, es una aplicación de escritorio</td></tr>
-<tr><td>Imágenes, vídeo, música</td><td class="n">No</td><td class="y">Sí, a través de ComfyUI</td></tr>
-<tr><td>Voz de entrada y de salida</td><td class="n">No</td><td class="y">Sí</td></tr>
-<tr><td>Lee y crea PDF, Word y Excel</td><td class="n">No</td><td class="y">Sí</td></tr>
-<tr><td>Búsqueda en la web, archivos, ejecución de código</td><td>A través de otros programas</td><td class="y">Integrado</td></tr>
+<tr><td>Imágenes, vídeo, música</td><td>Imágenes: experimental, por ahora solo en macOS. Ni vídeo ni música</td><td class="y">Sí, a través de ComfyUI</td></tr>
+<tr><td>Voz de entrada y de salida</td><td>Modelos de voz a través de la API, desde el otoño de 2026</td><td class="y">Sí</td></tr>
+<tr><td>Lee y crea PDF, Word y Excel</td><td>Su aplicación lee archivos de texto y PDF; no crea documentos</td><td class="y">Sí</td></tr>
+<tr><td>Búsqueda en la web, archivos, ejecución de código</td><td>Búsqueda en la web a través de su API, con una cuenta de Ollama; lo demás, a través de otros programas</td><td class="y">Integrado</td></tr>
 </tbody></table></div>
 <p>Ollama cambia deprisa; consulta las novedades en su sitio. La tabla refleja aquello de lo que estamos seguros en diciembre de 2026.</p>
 
@@ -247,7 +247,7 @@ footer a{color:var(--mute)}
 
 <div class="more">
 <b>Más guías</b>
-<div class="g"><a href="../ai-music-generator-on-your-pc/">Generador de música con IA en tu propio PC: qué hace falta<small>6 min de lectura</small></a><a href="../local-ai-coding-assistant/">Asistente de programación con IA local: ayuda privada con el código en tu propio PC<small>6 min de lectura</small></a><a href="../run-ai-locally-on-windows/">Cómo usar IA local en tu PC con Windows<small>5 min de lectura</small></a><a href="../">Todas las guías<small>La lista completa</small></a></div>
+<div class="g"><a href="../ai-music-generator-on-your-pc/">Generador de música con IA en tu propio PC: qué hace falta<small>6 min de lectura</small></a><a href="../local-ai-coding-assistant/">Asistente de programación con IA local: ayuda privada con el código en tu propio PC<small>6 min de lectura</small></a><a href="../run-llama-locally/">Cómo usar Llama en tu propio PC<small>7 min de lectura</small></a><a href="../">Todas las guías<small>La lista completa</small></a></div>
 </div>
 </div>
 
