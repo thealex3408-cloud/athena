@@ -150,7 +150,7 @@ footer a{color:var(--mute)}
     <div class="crumbs"><a href="../../">Athena</a><span>/</span><a href="../">Guides</a></div>
     <span class="tag">Comparatif</span>
     <h1>Athena ou Ollama : te faut-il plus que le moteur ?</h1>
-    <div class="byline"><span><svg><use href="#mark"/></svg>Aegis Pocket Labs, créateur d’Athena</span><span>Mis à jour 2026-12-23</span><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>5 min de lecture</span></div>
+    <div class="byline"><span><svg><use href="#mark"/></svg>Aegis Pocket Labs, créateur d’Athena</span><span>Mis à jour 2026-12-23</span><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>6 min de lecture</span></div>
   </div>
 </header>
 
@@ -165,13 +165,13 @@ footer a{color:var(--mute)}
 <p>Ollama est un programme gratuit et open source qui fait tourner des modèles de langage sur ton propre ordinateur. Il travaille en arrière-plan, comme un service. Tu peux l'utiliser de trois façons :</p>
 <ul>
 <li><b>Depuis une ligne de commande.</b> Tu tapes le nom d'un modèle ; Ollama le télécharge et lance une conversation.</li>
-<li><b>Depuis sa propre application de chat, toute simple.</b> Une fenêtre où écrire, avec une liste de modèles.</li>
+<li><b>Depuis sa propre application de bureau (Windows et macOS).</b> Une fenêtre de chat où tu télécharges des modèles et discutes avec eux, où tu glisses des fichiers texte et PDF, et où tu envoies des images aux modèles qui les acceptent.</li>
 <li><b>Via son interface pour les programmes (API).</b> D'autres logiciels sur ton PC envoient des demandes et reçoivent des réponses. C'est ainsi que la plupart des gens finissent par s'en servir : Ollama est le moteur sur lequel reposent un grand nombre d'interfaces de chat, d'outils de programmation et de scripts.</li>
 </ul>
-<p>Il fonctionne sur Windows, macOS et Linux, et il a sa propre bibliothèque de modèles, que tu installes par leur nom. Son domaine, ce sont les modèles de langage. Il ne dessine pas, ne fait ni vidéo ni musique, ne parle pas et ne crée pas de documents ; c'est l'affaire d'autres outils.</p>
+<p>Il fonctionne sur Windows, macOS et Linux, et il a sa propre bibliothèque de modèles, que tu installes par leur nom. Son domaine principal, ce sont les modèles de langage. La génération d'images est expérimentale et réservée à macOS pour l'instant (Windows et Linux sont annoncés) : elle n'est donc pas encore disponible sur Windows. Ollama a commencé à ajouter des modèles de parole via son API ; à notre connaissance, son application ne propose pas de conversation vocale. Il ne fait ni vidéo ni musique, et ne crée pas de documents. Ollama propose aussi, en option, des modèles cloud payants qui tournent sur ses serveurs ; faire tourner des modèles sur ton propre PC reste gratuit et ne demande aucun compte.</p>
 
 <h2 id="ce-qu-est-athena">Ce qu'est Athena</h2>
-<p>Athena est une application Windows payante ($10 une seule fois, code source fermé, sans compte). Elle installe Ollama pour toi — ou utilise la copie que tu as déjà — et ajoute ce qu'Ollama laisse aux autres :</p>
+<p>Athena est une application Windows payante ($10 une seule fois, code source fermé, sans compte). Elle installe Ollama pour toi — ou utilise la copie que tu as déjà — et ajoute ceci :</p>
 <ul>
 <li>une fenêtre de chat en huit langues, où l'on peut joindre des photos et des documents ;</li>
 <li>ComfyUI, un deuxième moteur open source, avec des modèles pour les images, les courts clips vidéo et la musique ;</li>
@@ -186,18 +186,18 @@ footer a{color:var(--mute)}
 <div class="tw"><table class="cmp">
 <thead><tr><th></th><th>Ollama</th><th>Athena</th></tr></thead>
 <tbody>
-<tr><td>Prix</td><td class="y">Gratuit</td><td>$10 une seule fois</td></tr>
+<tr><td>Prix</td><td class="y">Gratuit en usage local</td><td>$10 une seule fois</td></tr>
 <tr><td>Code source</td><td class="y">Ouvert (licence MIT)</td><td class="n">Fermé</td></tr>
 <tr><td>Systèmes</td><td class="y">Windows, macOS, Linux</td><td class="n">Windows uniquement</td></tr>
 <tr><td>Fait tourner des modèles de langage</td><td class="y">Oui</td><td class="y">Oui, via Ollama</td></tr>
-<tr><td>Façon principale de l'utiliser</td><td>Ligne de commande, application de chat simple, API</td><td>Une seule fenêtre de chat</td></tr>
+<tr><td>Façon principale de l'utiliser</td><td>Ligne de commande, application de chat de bureau, API</td><td>Une seule fenêtre de chat</td></tr>
 <tr><td>Choisir des modèles</td><td>C'est toi qui choisis, par nom, dans une grande bibliothèque</td><td>Choisis pour ton matériel dans une courte liste</td></tr>
 <tr><td>Interface pour d'autres programmes</td><td class="y">Oui, très largement prise en charge</td><td>Ce n'est pas son but ; celle d'Ollama reste disponible</td></tr>
 <tr><td>Tourne sur un serveur sans écran</td><td class="y">Oui</td><td class="n">Non, c'est une application de bureau</td></tr>
-<tr><td>Images, vidéo, musique</td><td class="n">Non</td><td class="y">Oui, via ComfyUI</td></tr>
-<tr><td>Voix, à l'entrée et à la sortie</td><td class="n">Non</td><td class="y">Oui</td></tr>
-<tr><td>Lit et crée des PDF, Word, Excel</td><td class="n">Non</td><td class="y">Oui</td></tr>
-<tr><td>Recherche sur le web, fichiers, exécution de code</td><td>Via d'autres programmes</td><td class="y">Intégré</td></tr>
+<tr><td>Images, vidéo, musique</td><td>Images : expérimental, macOS uniquement pour l'instant. Ni vidéo ni musique</td><td class="y">Oui, via ComfyUI</td></tr>
+<tr><td>Voix, à l'entrée et à la sortie</td><td>Modèles de parole via l'API, depuis l'automne 2026</td><td class="y">Oui</td></tr>
+<tr><td>Lit et crée des PDF, Word, Excel</td><td>Son application lit les fichiers texte et PDF ; ne crée pas de documents</td><td class="y">Oui</td></tr>
+<tr><td>Recherche sur le web, fichiers, exécution de code</td><td>Recherche web via son API, avec un compte Ollama ; le reste via d'autres programmes</td><td class="y">Intégré</td></tr>
 </tbody></table></div>
 <p>Ollama évolue vite ; consulte son site pour voir les nouveautés. Le tableau reflète ce dont nous sommes sûrs en décembre 2026.</p>
 
@@ -247,7 +247,7 @@ footer a{color:var(--mute)}
 
 <div class="more">
 <b>Autres guides</b>
-<div class="g"><a href="../ai-music-generator-on-your-pc/">Générateur de musique IA sur ton propre PC : ce qu'il faut<small>6 min de lecture</small></a><a href="../local-ai-coding-assistant/">Un assistant de code IA en local : de l'aide privée pour ton code, sur ton propre PC<small>7 min de lecture</small></a><a href="../run-ai-locally-on-windows/">Comment faire tourner une IA en local sur un PC Windows<small>5 min de lecture</small></a><a href="../">Tous les guides<small>La liste complète</small></a></div>
+<div class="g"><a href="../ai-music-generator-on-your-pc/">Générateur de musique IA sur ton propre PC : ce qu'il faut<small>6 min de lecture</small></a><a href="../local-ai-coding-assistant/">Un assistant de code IA en local : de l'aide privée pour ton code, sur ton propre PC<small>7 min de lecture</small></a><a href="../run-llama-locally/">Comment faire tourner Llama sur ton propre PC<small>8 min de lecture</small></a><a href="../">Tous les guides<small>La liste complète</small></a></div>
 </div>
 </div>
 
