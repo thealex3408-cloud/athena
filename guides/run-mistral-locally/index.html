@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How to run Mistral locally on a Windows PC: models and steps | Athena</title>
+<meta name="description" content="Run Mistral AI models locally on a Windows PC: Mistral 7B, Nemo, Small, Codestral and Devstral, which one fits your video memory, Ollama steps, licences.">
+<link rel="canonical" href="https://athena.aegispocketlabs.com/guides/run-mistral-locally/">
+<link rel="alternate" hreflang="en" href="https://athena.aegispocketlabs.com/guides/run-mistral-locally/">
+<link rel="alternate" hreflang="ru" href="https://athena.aegispocketlabs.com/ru/guides/run-mistral-locally/">
+<link rel="alternate" hreflang="es" href="https://athena.aegispocketlabs.com/es/guides/run-mistral-locally/">
+<link rel="alternate" hreflang="de" href="https://athena.aegispocketlabs.com/de/guides/run-mistral-locally/">
+<link rel="alternate" hreflang="fr" href="https://athena.aegispocketlabs.com/fr/guides/run-mistral-locally/">
+<link rel="alternate" hreflang="x-default" href="https://athena.aegispocketlabs.com/guides/run-mistral-locally/">
+<link rel="icon" href="../../favicon.ico" sizes="48x48">
+<link rel="icon" href="../../icon.svg" type="image/svg+xml">
+<link rel="icon" href="../../icon-192.png" type="image/png" sizes="192x192">
+<link rel="apple-touch-icon" href="../../apple-touch-icon.png">
+<meta name="theme-color" content="#0d0d0f">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Athena">
+<meta property="og:title" content="How to run Mistral locally on a Windows PC: models and steps | Athena">
+<meta property="og:description" content="Run Mistral AI models locally on a Windows PC: Mistral 7B, Nemo, Small, Codestral and Devstral, which one fits your video memory, Ollama steps, licences.">
+<meta property="og:url" content="https://athena.aegispocketlabs.com/guides/run-mistral-locally/">
+<meta property="og:image" content="https://athena.aegispocketlabs.com/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="../../fonts/onest-latin.woff2" as="font" type="font/woff2" crossorigin>
+<style>@font-face{font-family:"Onest";font-style:normal;font-weight:400 700;font-display:swap;src:url(../../fonts/onest-cyrillic-ext.woff2) format("woff2");unicode-range:U+0460-052F,U+1C80-1C8A,U+20B4,U+2DE0-2DFF,U+A640-A69F,U+FE2E-FE2F}@font-face{font-family:"Onest";font-style:normal;font-weight:400 700;font-display:swap;src:url(../../fonts/onest-cyrillic.woff2) format("woff2");unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}@font-face{font-family:"Onest";font-style:normal;font-weight:400 700;font-display:swap;src:url(../../fonts/onest-latin-ext.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF}@font-face{font-family:"Onest";font-style:normal;font-weight:400 700;font-display:swap;src:url(../../fonts/onest-latin.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}</style>
+<script type="application/ld+json">[{"@context":"https://schema.org","@type":"Article","headline":"How to run Mistral on your own PC","description":"Run Mistral AI models locally on a Windows PC: Mistral 7B, Nemo, Small, Codestral and Devstral, which one fits your video memory, Ollama steps, licences.","dateModified":"2026-12-23","mainEntityOfPage":"https://athena.aegispocketlabs.com/guides/run-mistral-locally/","inLanguage":"en","image":"https://athena.aegispocketlabs.com/og.png","author":{"@type":"Organization","name":"Aegis Pocket Labs","url":"https://athena.aegispocketlabs.com/"},"publisher":{"@type":"Organization","name":"Aegis Pocket Labs","logo":{"@type":"ImageObject","url":"https://athena.aegispocketlabs.com/icon-512.png"}}},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Athena","item":"https://athena.aegispocketlabs.com/"},{"@type":"ListItem","position":2,"name":"Guides","item":"https://athena.aegispocketlabs.com/guides/"},{"@type":"ListItem","position":3,"name":"How to run Mistral on your own PC","item":"https://athena.aegispocketlabs.com/guides/run-mistral-locally/"}]}]</script>
+<style>
+:root{color-scheme:dark;--bg:#0d0d0f;--bg2:#121214;--card:#161618;--line:#27272c;--ink:#f3f1ee;--mute:#a9a6a1;--dim:#908d88;--ember:#f29a5c;--gold:#ffd9a8;--deep:#d9653a;--ok:#8fd49a}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.7 Onest,"Segoe UI",system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+a{color:var(--gold);text-underline-offset:3px}
+a:focus-visible{outline:2px solid var(--gold);outline-offset:3px;border-radius:4px}
+img,svg{max-width:100%}
+
+/* the same bar as on the main page */
+nav{position:sticky;top:0;z-index:20;background:#0d0d0fd1;background:color-mix(in srgb,var(--bg) 82%,transparent);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border-bottom:1px solid #1e1e22}
+nav .in{display:flex;align-items:center;gap:24px;height:64px;padding-inline:max(5vw,16px);max-width:calc(1180px + 10vw);margin-inline:auto}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;font-weight:700;font-size:18px;letter-spacing:-.01em;color:var(--ink)}
+.logo svg{width:30px;height:30px}
+.links{display:flex;gap:24px;margin-left:auto;font-size:15px}
+.links a{text-decoration:none;color:var(--mute)}.links a:hover,.links a[aria-current]{color:var(--ink)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;height:50px;padding:0 24px;border-radius:12px;text-decoration:none;font:600 16px Onest,"Segoe UI",sans-serif;white-space:nowrap;transition:transform .15s,filter .15s}
+.btn:active{transform:scale(.98)}
+.buy{background:linear-gradient(180deg,#f7a86e,#e8824a);color:#1d0f07;box-shadow:0 1px 0 #ffffff55 inset,0 10px 30px -12px #f29a5c}
+.buy:hover{filter:brightness(1.07)}
+.ghost{background:#ffffff0a;color:var(--ink);border:1px solid var(--line)}.ghost:hover{background:#ffffff12}
+nav .buy{height:40px;padding:0 16px;font-size:15px;flex:none}
+@media(max-width:720px){.links{display:none}nav .buy{margin-left:auto}}
+
+/* the head of the article: a warm glow behind the title, like the main page's first screen */
+.hero{position:relative;padding:clamp(40px,6vw,76px) max(5vw,16px) clamp(28px,4vw,44px);overflow:hidden;border-bottom:1px solid #1a1a1e}
+.hero::before{content:"";position:absolute;inset:-40% -10% auto;height:520px;background:radial-gradient(60% 60% at 50% 40%,#f29a5c26,#f29a5c0a 45%,transparent 70%);pointer-events:none}
+.hero .in{position:relative;max-width:860px;margin-inline:auto}
+.crumbs{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:14px;color:var(--dim);margin-bottom:18px}
+.crumbs a{color:var(--mute);text-decoration:none}.crumbs a:hover{color:var(--ink)}
+.tag{display:inline-block;font-size:12.5px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--ember);border:1px solid #f29a5c40;background:#f29a5c12;border-radius:99px;padding:4px 12px;margin-bottom:16px}
+h1{font-size:clamp(30px,4.4vw,48px);line-height:1.12;letter-spacing:-.02em;font-weight:600;margin:0 0 16px}
+.byline{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;color:var(--dim);font-size:14.5px}
+.byline svg{width:22px;height:22px;flex:none}
+.byline span{display:inline-flex;align-items:center;gap:8px}
+
+.wrap{max-width:calc(860px + 2 * max(5vw,16px));margin-inline:auto;padding:clamp(26px,4vw,44px) max(5vw,16px) 80px}
+/* what is on the page */
+.toc{border:1px solid var(--line);background:var(--bg2);border-radius:16px;padding:16px 20px;margin-bottom:34px}
+.toc b{display:block;font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--dim);margin-bottom:8px}
+.toc ol{margin:0;padding-left:22px;columns:2;column-gap:32px;font-size:15.5px}
+.toc li{margin:3px 0;break-inside:avoid;color:var(--dim)}
+.toc a{color:var(--mute);text-decoration:none}.toc a:hover{color:var(--gold)}
+@media(max-width:640px){.toc ol{columns:1}}
+
+article h2{font-size:clamp(23px,2.6vw,29px);line-height:1.25;letter-spacing:-.015em;font-weight:600;margin:52px 0 12px;padding-top:6px}
+article h2::before{content:"";display:block;width:44px;height:3px;border-radius:3px;background:linear-gradient(90deg,var(--ember),var(--gold));margin-bottom:16px}
+article h3{font-size:19px;line-height:1.35;font-weight:600;margin:28px 0 6px;color:var(--ink)}
+article p,article li{color:#d6d3ce}
+article p{margin:12px 0}
+article li{margin:7px 0}
+article li::marker{color:var(--ember)}
+article b{color:var(--ink);font-weight:600}
+.lead{font-size:clamp(18px,1.7vw,20.5px);line-height:1.6;color:#e9e6e1;margin-top:0}
+ul,ol{padding-left:24px}
+code{background:#1c1c20;border:1px solid #2a2a30;border-radius:7px;padding:2px 7px;font:14.5px Consolas,"Cascadia Mono",monospace;color:#ffe2bd;white-space:nowrap}
+.card{border:1px solid #3a2a1e;background:linear-gradient(180deg,#1b1613,#151414);border-radius:16px;padding:18px 22px;margin:22px 0;position:relative}
+.card::before{content:"";position:absolute;left:0;top:18px;bottom:18px;width:3px;border-radius:3px;background:linear-gradient(180deg,var(--gold),var(--deep))}
+.card p{margin:4px 0}
+.tw{overflow-x:auto;margin:20px 0;border:1px solid var(--line);border-radius:16px;background:var(--bg2)}
+table{border-collapse:collapse;width:100%;font-size:15.5px;min-width:560px}
+th,td{padding:12px 14px;text-align:left;vertical-align:top;color:#d6d3ce;border-bottom:1px solid #1f1f24}
+tr:last-child td{border-bottom:0}
+thead th{background:#18181b;color:var(--ink);font-weight:600;font-size:14.5px;border-bottom:1px solid var(--line);position:sticky;top:0}
+tbody td:first-child{color:var(--ink);font-weight:500}
+tbody tr:hover td{background:#ffffff05}
+td.y{color:var(--ok);font-weight:500}td.n{color:var(--dim)}
+/* the column of the product this site is about */
+table.cmp th:last-child,table.cmp td:last-child{background:#f29a5c0d;border-left:1px solid #f29a5c33}
+table.cmp thead th:last-child{color:var(--gold)}
+
+/* the offer at the end */
+.cta{display:grid;grid-template-columns:1.05fr .95fr;gap:0;border:1px solid #4a3220;background:linear-gradient(135deg,#221812,#15130f 60%);border-radius:22px;margin:56px 0 0;overflow:hidden;box-shadow:0 30px 80px -50px #f29a5c}
+.cta .t{padding:28px 30px}
+.cta h2{margin:0 0 10px;font-size:25px;line-height:1.25;letter-spacing:-.015em;font-weight:600}
+.cta h2::before{content:none}
+.cta p{color:#d6d3ce;margin:0 0 6px;font-size:16px}
+.cta ul{list-style:none;padding:0;margin:14px 0 20px;display:grid;gap:7px;font-size:15.5px;color:#d6d3ce}
+.cta li{display:flex;gap:9px;align-items:flex-start}
+.cta li svg{width:18px;height:18px;flex:none;margin-top:5px;color:var(--ok)}
+.cta .row{display:flex;flex-wrap:wrap;gap:10px}
+.cta .pic{position:relative;min-height:240px;border-left:1px solid #3a281b;background:#0f0f11}
+.cta .pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:left top}
+@media(max-width:760px){.cta{grid-template-columns:1fr}.cta .pic{min-height:210px;border-left:0;border-top:1px solid #3a281b}}
+
+.more{margin-top:46px}
+.more>b{display:block;font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--dim);margin-bottom:12px}
+.more .g{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}
+.more a{display:block;border:1px solid var(--line);background:var(--card);border-radius:14px;padding:14px 16px;text-decoration:none;color:var(--ink);font-weight:500;line-height:1.4;transition:border-color .15s,transform .15s}
+.more a:hover{border-color:#f29a5c66;transform:translateY(-2px)}
+.more a small{display:block;color:var(--dim);font-weight:400;font-size:14px;margin-top:4px}
+footer{border-top:1px solid #1a1a1e;margin-top:60px;padding:26px max(5vw,16px) 40px;color:var(--dim);font-size:14.5px;text-align:center}
+footer a{color:var(--mute)}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFD9A8"/><stop offset=".55" stop-color="#F29A5C"/><stop offset="1" stop-color="#D9653A"/></linearGradient>
+<radialGradient id="c"><stop offset="0" stop-color="#FFF6E8"/><stop offset=".45" stop-color="#FFC98A"/><stop offset="1" stop-color="#F08A4B" stop-opacity="0"/></radialGradient>
+<linearGradient id="o" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#F29A5C" stop-opacity="0"/><stop offset=".5" stop-color="#FFD9A8"/><stop offset="1" stop-color="#F29A5C" stop-opacity="0"/></linearGradient>
+<symbol id="mark" viewBox="0 0 100 100"><path d="M14 46 A 38 38 0 0 1 86 46" fill="none" stroke="url(#o)" stroke-width="3.2" stroke-linecap="round"/><path d="M27 80 L50 30 L73 80" fill="none" stroke="url(#g)" stroke-width="8.5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="50" cy="62" r="15" fill="url(#c)"/><circle cx="50" cy="62" r="5.2" fill="#FFF6E8"/></symbol>
+<symbol id="ok" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+</defs></svg>
+
+<nav>
+  <div class="in">
+    <a class="logo" href="../../" aria-label="Athena"><svg><use href="#mark"/></svg>Athena</a>
+    <div class="links">
+      <a href="../../#features">Features</a>
+      <a href="../../#devices">Your PC</a>
+      <a href="../../#price">Price</a>
+      <a href="../" aria-current="page">Guides</a>
+    </div>
+    <a class="btn buy" href="../../#buy">Get Athena</a>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="in">
+    <div class="crumbs"><a href="../../">Athena</a><span>/</span><a href="../">Guides</a></div>
+    <span class="tag">How-to</span>
+    <h1>How to run Mistral on your own PC</h1>
+    <div class="byline"><span><svg><use href="#mark"/></svg>Aegis Pocket Labs, the maker of Athena</span><span>Updated 2026-12-23</span><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>7 min read</span></div>
+  </div>
+</header>
+
+<div class="wrap">
+<div class="toc" role="navigation" aria-label="On this page"><b>On this page</b><ol><li><a href="#what-the-mistral-family-looks-like">What the Mistral family looks like</a></li><li><a href="#which-mistral-for-which-graphics-card">Which Mistral for which graphics card</a></li><li><a href="#how-to-run-mistral-with-ollama">How to run Mistral with Ollama</a></li><li><a href="#how-to-run-mistral-with-lm-studio">How to run Mistral with LM Studio</a></li><li><a href="#codestral-and-devstral-the-models-for-programming">Codestral and Devstral: the models for programming</a></li><li><a href="#can-mistral-read-pictures">Can Mistral read pictures?</a></li><li><a href="#what-mistral-is-good-at">What Mistral is good at</a></li><li><a href="#can-i-run-mistral-without-a-gpu">Can I run Mistral without a GPU?</a></li><li><a href="#is-mistral-free-the-licences">Is Mistral free? The licences</a></li><li><a href="#common-problems">Common problems</a></li><li><a href="#the-short-way-athena">The short way: Athena</a></li></ol></div>
+<article>
+<p class="lead">Mistral AI is a French company that publishes many of its language models openly, so they run on your own computer instead of someone's servers. The models are known for good writing in European languages and for dependable work with tools. The catch is the catalogue: a dozen names that sound alike, and not all under the same licence. Here is which one fits your PC and how to start it.</p>
+
+<div class="card"><p><b>The short answer.</b> Pick by video memory: Ministral 3 · 3B for 4–6 GB, Ministral 3 · 8B for 8 GB, Mistral Nemo or Ministral 3 · 14B for 12 GB, Mistral Small 3.2 for 16–24 GB. For code take Devstral. Install Ollama, run one command, and chat. Sizes and names here are a December 2026 snapshot.</p></div>
+
+<h2 id="what-the-mistral-family-looks-like">What the Mistral family looks like</h2>
+<p>Mistral is not one model but several lines. In the Ollama library the ones that matter for a home PC are these:</p>
+<ul>
+<li><b>Mistral 7B</b> (<code>mistral</code>). The original small model, now at version 0.3. Text only. Old, but light and very widely supported.</li>
+<li><b>Mistral Nemo</b> (<code>mistral-nemo</code>). A 12B text model built together with NVIDIA, with a context of up to 128 thousand tokens.</li>
+<li><b>Ministral 3</b> (<code>ministral-3</code>). A newer small line in 3B, 8B and 14B, made for modest hardware. All three read pictures and can call tools.</li>
+<li><b>Mistral Small</b> (<code>mistral-small</code>, <code>mistral-small3.1</code>, <code>mistral-small3.2</code>). The 24B class. Mistral Small 3 is text-only; 3.1 and 3.2 also read pictures.</li>
+<li><b>Magistral</b> (<code>magistral</code>). A 24B model that reasons step by step before it answers.</li>
+<li><b>Code models.</b> Codestral (22B) for writing and completing code, Devstral and Devstral Small 2 (24B) for coding agents that work across several files.</li>
+</ul>
+<p>The library also lists much larger models — Mistral Large, Mixtral 8x22B, Devstral 2 (123B), Mistral Medium 3.5 (128B) and the newest Mistral 5 line, whose smallest download is over 50 GB. Those are for workstations and servers, not for one consumer graphics card.</p>
+
+<h2 id="which-mistral-for-which-graphics-card">Which Mistral for which graphics card</h2>
+<p>A model answers fast only when it fits entirely into video memory, with 1–2 GB to spare for the conversation. The sizes below are the default downloads in the Ollama library.</p>
+<div class="tw"><table>
+<thead><tr><th>Model</th><th>Ollama name</th><th>File size</th><th>Video memory</th><th>What to expect</th></tr></thead>
+<tbody>
+<tr><td>Ministral 3 · 3B</td><td><code>ministral-3:3b</code></td><td>3.0 GB</td><td>None to 6 GB</td><td>Short answers and summaries on a weak PC; reads photos</td></tr>
+<tr><td>Mistral 7B</td><td><code>mistral:7b</code></td><td>4.4 GB</td><td>6 GB</td><td>Text only; a light classic, weaker than newer models of its size</td></tr>
+<tr><td>Ministral 3 · 8B</td><td><code>ministral-3:8b</code></td><td>6.0 GB</td><td>8 GB</td><td>An everyday assistant with pictures and tools</td></tr>
+<tr><td>Mistral Nemo · 12B</td><td><code>mistral-nemo:12b</code></td><td>7.1 GB</td><td>12 GB (8 GB is tight)</td><td>Text only; solid writing and long documents</td></tr>
+<tr><td>Ministral 3 · 14B</td><td><code>ministral-3:14b</code></td><td>9.1 GB</td><td>12 GB</td><td>The strongest Mistral that fits a 12 GB card whole</td></tr>
+<tr><td>Mistral Small 3 · 24B</td><td><code>mistral-small:24b</code></td><td>14 GB</td><td>16 GB</td><td>Text only; a clear step up in reasoning</td></tr>
+<tr><td>Mistral Small 3.2 · 24B</td><td><code>mistral-small3.2:24b</code></td><td>15 GB</td><td>24 GB (16 GB is tight)</td><td>The best general Mistral for one card; reads pictures</td></tr>
+<tr><td>Magistral · 24B</td><td><code>magistral:24b</code></td><td>14 GB</td><td>16 GB</td><td>Thinks before answering; for maths, logic, planning</td></tr>
+</tbody></table></div>
+<p>Each model's page has a full tag list with more strongly compressed builds, if the default is slightly too large for your card. What compression costs in quality is explained in <a href="../ai-model-parameters-quantization/">parameters and quantization</a>, and how other families compare at each amount is in <a href="../best-local-ai-models-by-vram/">the best local models by video memory</a>.</p>
+
+<h2 id="how-to-run-mistral-with-ollama">How to run Mistral with Ollama</h2>
+<ol>
+<li><b>Install Ollama.</b> Download it for Windows from the official site and run the installer. It works in the background and adds an <code>ollama</code> command.</li>
+<li><b>Download the model.</b> Open a terminal and type <code>ollama pull mistral-nemo</code>. Replace the name with the one from the table that fits your card. The download is the file size from the table, so it takes a while.</li>
+<li><b>Run it.</b> Type <code>ollama run mistral-nemo</code> and ask a question. With a model that reads pictures, put the full path to an image file in your message.</li>
+</ol>
+<p>The newer lines need a recent Ollama: the library pages ask for version 0.13.1 or later for Ministral 3 and 0.13.3 or later for Devstral Small 2. If a model refuses to start, update Ollama first.</p>
+<p>That is all for a chat in the terminal. A window with chat history, documents and voice is a separate job; the full route is in <a href="../run-ai-locally-on-windows/">how to run AI locally on Windows</a>.</p>
+
+<h2 id="how-to-run-mistral-with-lm-studio">How to run Mistral with LM Studio</h2>
+<ol>
+<li><b>Install LM Studio</b> from its official site. It is a free program with an ordinary window, no terminal needed.</li>
+<li><b>Find the model.</b> Open the model search and type <code>mistral</code>, <code>ministral</code> or <code>devstral</code>. LM Studio marks which builds fit your hardware. Choose a Q4 build unless you know you want another.</li>
+<li><b>Load and chat.</b> After the download, pick the model at the top of the chat window and write your question.</li>
+</ol>
+<p>Which of the two programs suits you is covered in <a href="../ollama-vs-lm-studio/">Ollama or LM Studio</a>.</p>
+
+<h2 id="codestral-and-devstral-the-models-for-programming">Codestral and Devstral: the models for programming</h2>
+<div class="tw"><table>
+<thead><tr><th>Model</th><th>Ollama name</th><th>File size</th><th>Video memory</th></tr></thead>
+<tbody>
+<tr><td>Codestral · 22B</td><td><code>codestral:22b</code></td><td>13 GB</td><td>16 GB</td></tr>
+<tr><td>Devstral · 24B</td><td><code>devstral:24b</code></td><td>14 GB</td><td>16 GB</td></tr>
+<tr><td>Devstral Small 2 · 24B</td><td><code>devstral-small-2:24b</code></td><td>15 GB</td><td>24 GB (16 GB is tight)</td></tr>
+</tbody></table></div>
+<p>Codestral is Mistral's first code model: according to its page it is trained on more than 80 programming languages and can fill in the middle of a piece of code, which is what editor autocomplete needs. Devstral is a different tool: it is built for agents that explore a project with tools and edit several files. Devstral Small 2 is the newer of the two and also accepts images. There is no small Mistral code model for 8 GB cards; there a general model such as Ministral 3 · 8B, or a coder from <a href="../run-qwen-locally/">the Qwen family</a>, is the practical choice. How to connect a model to your editor is in <a href="../local-ai-coding-assistant/">a local AI coding assistant</a>.</p>
+
+<h2 id="can-mistral-read-pictures">Can Mistral read pictures?</h2>
+<p>Some can. In the Ollama library the models marked as accepting images are Ministral 3 (all three sizes), Mistral Small 3.1 and 3.2, and Devstral Small 2. Mistral 7B, Mistral Nemo, Mistral Small 3, Magistral, Codestral and the first Devstral are text-only.</p>
+
+<h2 id="what-mistral-is-good-at">What Mistral is good at</h2>
+<ul>
+<li><b>European languages.</b> The Mistral Small page lists English, French, German, Spanish, Italian, Portuguese, Dutch and Polish alongside Chinese, Japanese and Korean, and says dozens are supported. In practice Mistral models write natural French, German, Spanish and Italian at sizes where many open models still sound translated. For any other language, test on your own texts before settling.</li>
+<li><b>Tools and structured answers.</b> Nearly every current Mistral model is marked in the library as able to call tools, and the pages describe native function calling and JSON output. That matters if the model has to search, read files or fill in a form for you.</li>
+</ul>
+<p>The honest limits: Mistral 7B shows its age next to newer small models, and there is nothing between 24B and the 100B+ class, so a 24 GB card gains room for context rather than a bigger model.</p>
+
+<h2 id="can-i-run-mistral-without-a-gpu">Can I run Mistral without a GPU?</h2>
+<p>Yes. Ministral 3 · 3B runs on a processor alone at a few words per second with 8 GB of ordinary memory free. Mistral 7B and Ministral 3 · 8B start with 16 GB of memory, but slowly. The 24B models are not worth trying this way. Details are in <a href="../local-ai-on-laptop-without-gpu/">local AI on a laptop without a graphics card</a>; if a small model is what you need, see also <a href="../run-phi-locally/">Microsoft's Phi</a>.</p>
+
+<h2 id="is-mistral-free-the-licences">Is Mistral free? The licences</h2>
+<p>Downloading and using these models costs nothing, but the licence differs from model to model:</p>
+<ul>
+<li><b>Apache 2.0</b> — a permissive open licence that allows commercial use. The Ollama library shows it for Mistral Nemo, Ministral 3, Mistral Small 3, 3.1 and 3.2, Magistral, Devstral and Devstral Small 2. Mistral 7B is described on its page as distributed under the Apache licence.</li>
+<li><b>Codestral</b> ships with the Mistral AI Non-Production License. In short, it is meant for research and testing, not for use in a product; read the text before you rely on it at work.</li>
+<li><b>The largest models</b> have their own terms. Mistral 5 Nano, for example, comes under a modified MIT licence with conditions for very large companies and hosting providers.</li>
+</ul>
+<p>For private use this rarely matters. If you plan to build a product, read the licence on the page of the exact model and tag — an older tag of the same model can carry different terms.</p>
+
+<h2 id="common-problems">Common problems</h2>
+<ul>
+<li><b>"Model not found."</b> The names are easy to confuse: <code>mistral</code>, <code>ministral-3</code>, <code>mistral-small3.2</code>, <code>devstral-small-2</code>. Check the model's page in the Ollama library.</li>
+<li><b>Magistral loses the thread in a long chat.</b> Its page recommends keeping the context to about 40 thousand tokens. Start a new chat for a new topic.</li>
+<li><b>The download stops.</b> Run the same <code>pull</code> command again; it continues from where it stopped.</li>
+</ul>
+<p>More cases are covered in <a href="../local-ai-troubleshooting/">local AI troubleshooting</a>.</p>
+
+<h2 id="the-short-way-athena">The short way: Athena</h2>
+<p>Athena is a Windows app ($10 once) that installs Ollama and the models for you and puts them behind one chat window. One honest note: Athena's own model list is built around other families of the same size classes — they also understand photos and call tools — so Mistral is not what it installs. During setup Athena reads your video memory and marks which models will run well or slowly on your PC. If you want Mistral specifically, use the Ollama or LM Studio steps above; they are free.</p>
+
+</article>
+
+<section class="cta" aria-label="Athena">
+  <div class="t">
+    <h2>The short way: one installer</h2>
+    <p>Athena sets all of this up for you on Windows and puts it behind one chat window.</p>
+    <ul><li><svg><use href="#ok"/></svg>Checks your hardware and installs models that fit</li><li><svg><use href="#ok"/></svg>Chat, photos, pictures, video, music, voice, documents</li><li><svg><use href="#ok"/></svg>Works offline; no account, nothing leaves your PC</li><li><svg><use href="#ok"/></svg>US$10 once, no subscription</li></ul>
+    <div class="row"><a class="btn buy" href="../../#buy">Get Athena · $10</a><a class="btn ghost" href="../../">See how it works</a></div>
+  </div>
+  <div class="pic"><img src="../../img/app-chat.jpg" alt="Athena answering a question with web search on a Windows PC" width="1200" height="750" loading="lazy"></div>
+</section>
+
+<div class="more">
+<b>More guides</b>
+<div class="g"><a href="../run-phi-locally/">How to run Microsoft's Phi on your own PC or laptop<small>7 min read</small></a><a href="../run-stable-diffusion-flux-locally/">How to run Stable Diffusion and Flux on your own PC<small>6 min read</small></a><a href="../local-ai-on-rtx-3060-4060-4070/">What AI can you run on an RTX 3060, 4060, 4070, 4090 and other cards<small>6 min read</small></a><a href="../">All guides<small>The full list</small></a></div>
+</div>
+</div>
+
+<footer>Questions or a correction? <a href="mailto:support@aegispocketlabs.com">support@aegispocketlabs.com</a> · <a href="../../terms/">Terms, refunds and privacy</a> · <a href="../../">athena.aegispocketlabs.com</a></footer>
+</body>
+</html>
