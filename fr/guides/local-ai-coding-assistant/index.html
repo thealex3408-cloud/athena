@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Assistant de code IA en local : de l'aide privée sur ton PC | Athena</title>
+<meta name="description" content="Comment obtenir l'aide d'une IA pour ton code sans l'envoyer nulle part : quels modèles ouverts selon ta mémoire vidéo, les outils, ce qui marche ou non.">
+<link rel="canonical" href="https://athena.aegispocketlabs.com/fr/guides/local-ai-coding-assistant/">
+<link rel="alternate" hreflang="en" href="https://athena.aegispocketlabs.com/guides/local-ai-coding-assistant/">
+<link rel="alternate" hreflang="ru" href="https://athena.aegispocketlabs.com/ru/guides/local-ai-coding-assistant/">
+<link rel="alternate" hreflang="es" href="https://athena.aegispocketlabs.com/es/guides/local-ai-coding-assistant/">
+<link rel="alternate" hreflang="de" href="https://athena.aegispocketlabs.com/de/guides/local-ai-coding-assistant/">
+<link rel="alternate" hreflang="fr" href="https://athena.aegispocketlabs.com/fr/guides/local-ai-coding-assistant/">
+<link rel="alternate" hreflang="x-default" href="https://athena.aegispocketlabs.com/guides/local-ai-coding-assistant/">
+<link rel="icon" href="../../../favicon.ico" sizes="48x48">
+<link rel="icon" href="../../../icon.svg" type="image/svg+xml">
+<link rel="icon" href="../../../icon-192.png" type="image/png" sizes="192x192">
+<link rel="apple-touch-icon" href="../../../apple-touch-icon.png">
+<meta name="theme-color" content="#0d0d0f">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Athena">
+<meta property="og:title" content="Assistant de code IA en local : de l'aide privée sur ton PC | Athena">
+<meta property="og:description" content="Comment obtenir l'aide d'une IA pour ton code sans l'envoyer nulle part : quels modèles ouverts selon ta mémoire vidéo, les outils, ce qui marche ou non.">
+<meta property="og:url" content="https://athena.aegispocketlabs.com/fr/guides/local-ai-coding-assistant/">
+<meta property="og:image" content="https://athena.aegispocketlabs.com/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="../../../fonts/onest-latin.woff2" as="font" type="font/woff2" crossorigin>
+<style>@font-face{font-family:"Onest";font-style:normal;font-weight:400 700;font-display:swap;src:url(../../../fonts/onest-cyrillic-ext.woff2) format("woff2");unicode-range:U+0460-052F,U+1C80-1C8A,U+20B4,U+2DE0-2DFF,U+A640-A69F,U+FE2E-FE2F}@font-face{font-family:"Onest";font-style:normal;font-weight:400 700;font-display:swap;src:url(../../../fonts/onest-cyrillic.woff2) format("woff2");unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}@font-face{font-family:"Onest";font-style:normal;font-weight:400 700;font-display:swap;src:url(../../../fonts/onest-latin-ext.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF}@font-face{font-family:"Onest";font-style:normal;font-weight:400 700;font-display:swap;src:url(../../../fonts/onest-latin.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}</style>
+<script type="application/ld+json">[{"@context":"https://schema.org","@type":"Article","headline":"Un assistant de code IA en local : de l'aide privée pour ton code, sur ton propre PC","description":"Comment obtenir l'aide d'une IA pour ton code sans l'envoyer nulle part : quels modèles ouverts selon ta mémoire vidéo, les outils, ce qui marche ou non.","dateModified":"2026-12-23","mainEntityOfPage":"https://athena.aegispocketlabs.com/fr/guides/local-ai-coding-assistant/","inLanguage":"fr","image":"https://athena.aegispocketlabs.com/og.png","author":{"@type":"Organization","name":"Aegis Pocket Labs","url":"https://athena.aegispocketlabs.com/"},"publisher":{"@type":"Organization","name":"Aegis Pocket Labs","logo":{"@type":"ImageObject","url":"https://athena.aegispocketlabs.com/icon-512.png"}}},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Athena","item":"https://athena.aegispocketlabs.com/fr/"},{"@type":"ListItem","position":2,"name":"Guides","item":"https://athena.aegispocketlabs.com/fr/guides/"},{"@type":"ListItem","position":3,"name":"Un assistant de code IA en local : de l'aide privée pour ton code, sur ton propre PC","item":"https://athena.aegispocketlabs.com/fr/guides/local-ai-coding-assistant/"}]}]</script>
+<style>
+:root{color-scheme:dark;--bg:#0d0d0f;--bg2:#121214;--card:#161618;--line:#27272c;--ink:#f3f1ee;--mute:#a9a6a1;--dim:#908d88;--ember:#f29a5c;--gold:#ffd9a8;--deep:#d9653a;--ok:#8fd49a}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.7 Onest,"Segoe UI",system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+a{color:var(--gold);text-underline-offset:3px}
+a:focus-visible{outline:2px solid var(--gold);outline-offset:3px;border-radius:4px}
+img,svg{max-width:100%}
+
+/* the same bar as on the main page */
+nav{position:sticky;top:0;z-index:20;background:#0d0d0fd1;background:color-mix(in srgb,var(--bg) 82%,transparent);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border-bottom:1px solid #1e1e22}
+nav .in{display:flex;align-items:center;gap:24px;height:64px;padding-inline:max(5vw,16px);max-width:calc(1180px + 10vw);margin-inline:auto}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;font-weight:700;font-size:18px;letter-spacing:-.01em;color:var(--ink)}
+.logo svg{width:30px;height:30px}
+.links{display:flex;gap:24px;margin-left:auto;font-size:15px}
+.links a{text-decoration:none;color:var(--mute)}.links a:hover,.links a[aria-current]{color:var(--ink)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;height:50px;padding:0 24px;border-radius:12px;text-decoration:none;font:600 16px Onest,"Segoe UI",sans-serif;white-space:nowrap;transition:transform .15s,filter .15s}
+.btn:active{transform:scale(.98)}
+.buy{background:linear-gradient(180deg,#f7a86e,#e8824a);color:#1d0f07;box-shadow:0 1px 0 #ffffff55 inset,0 10px 30px -12px #f29a5c}
+.buy:hover{filter:brightness(1.07)}
+.ghost{background:#ffffff0a;color:var(--ink);border:1px solid var(--line)}.ghost:hover{background:#ffffff12}
+nav .buy{height:40px;padding:0 16px;font-size:15px;flex:none}
+@media(max-width:720px){.links{display:none}nav .buy{margin-left:auto}}
+
+/* the head of the article: a warm glow behind the title, like the main page's first screen */
+.hero{position:relative;padding:clamp(40px,6vw,76px) max(5vw,16px) clamp(28px,4vw,44px);overflow:hidden;border-bottom:1px solid #1a1a1e}
+.hero::before{content:"";position:absolute;inset:-40% -10% auto;height:520px;background:radial-gradient(60% 60% at 50% 40%,#f29a5c26,#f29a5c0a 45%,transparent 70%);pointer-events:none}
+.hero .in{position:relative;max-width:860px;margin-inline:auto}
+.crumbs{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:14px;color:var(--dim);margin-bottom:18px}
+.crumbs a{color:var(--mute);text-decoration:none}.crumbs a:hover{color:var(--ink)}
+.tag{display:inline-block;font-size:12.5px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--ember);border:1px solid #f29a5c40;background:#f29a5c12;border-radius:99px;padding:4px 12px;margin-bottom:16px}
+h1{font-size:clamp(30px,4.4vw,48px);line-height:1.12;letter-spacing:-.02em;font-weight:600;margin:0 0 16px}
+.byline{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;color:var(--dim);font-size:14.5px}
+.byline svg{width:22px;height:22px;flex:none}
+.byline span{display:inline-flex;align-items:center;gap:8px}
+
+.wrap{max-width:calc(860px + 2 * max(5vw,16px));margin-inline:auto;padding:clamp(26px,4vw,44px) max(5vw,16px) 80px}
+/* what is on the page */
+.toc{border:1px solid var(--line);background:var(--bg2);border-radius:16px;padding:16px 20px;margin-bottom:34px}
+.toc b{display:block;font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--dim);margin-bottom:8px}
+.toc ol{margin:0;padding-left:22px;columns:2;column-gap:32px;font-size:15.5px}
+.toc li{margin:3px 0;break-inside:avoid;color:var(--dim)}
+.toc a{color:var(--mute);text-decoration:none}.toc a:hover{color:var(--gold)}
+@media(max-width:640px){.toc ol{columns:1}}
+
+article h2{font-size:clamp(23px,2.6vw,29px);line-height:1.25;letter-spacing:-.015em;font-weight:600;margin:52px 0 12px;padding-top:6px}
+article h2::before{content:"";display:block;width:44px;height:3px;border-radius:3px;background:linear-gradient(90deg,var(--ember),var(--gold));margin-bottom:16px}
+article h3{font-size:19px;line-height:1.35;font-weight:600;margin:28px 0 6px;color:var(--ink)}
+article p,article li{color:#d6d3ce}
+article p{margin:12px 0}
+article li{margin:7px 0}
+article li::marker{color:var(--ember)}
+article b{color:var(--ink);font-weight:600}
+.lead{font-size:clamp(18px,1.7vw,20.5px);line-height:1.6;color:#e9e6e1;margin-top:0}
+ul,ol{padding-left:24px}
+code{background:#1c1c20;border:1px solid #2a2a30;border-radius:7px;padding:2px 7px;font:14.5px Consolas,"Cascadia Mono",monospace;color:#ffe2bd;white-space:nowrap}
+.card{border:1px solid #3a2a1e;background:linear-gradient(180deg,#1b1613,#151414);border-radius:16px;padding:18px 22px;margin:22px 0;position:relative}
+.card::before{content:"";position:absolute;left:0;top:18px;bottom:18px;width:3px;border-radius:3px;background:linear-gradient(180deg,var(--gold),var(--deep))}
+.card p{margin:4px 0}
+.tw{overflow-x:auto;margin:20px 0;border:1px solid var(--line);border-radius:16px;background:var(--bg2)}
+table{border-collapse:collapse;width:100%;font-size:15.5px;min-width:560px}
+th,td{padding:12px 14px;text-align:left;vertical-align:top;color:#d6d3ce;border-bottom:1px solid #1f1f24}
+tr:last-child td{border-bottom:0}
+thead th{background:#18181b;color:var(--ink);font-weight:600;font-size:14.5px;border-bottom:1px solid var(--line);position:sticky;top:0}
+tbody td:first-child{color:var(--ink);font-weight:500}
+tbody tr:hover td{background:#ffffff05}
+td.y{color:var(--ok);font-weight:500}td.n{color:var(--dim)}
+/* the column of the product this site is about */
+table.cmp th:last-child,table.cmp td:last-child{background:#f29a5c0d;border-left:1px solid #f29a5c33}
+table.cmp thead th:last-child{color:var(--gold)}
+
+/* the offer at the end */
+.cta{display:grid;grid-template-columns:1.05fr .95fr;gap:0;border:1px solid #4a3220;background:linear-gradient(135deg,#221812,#15130f 60%);border-radius:22px;margin:56px 0 0;overflow:hidden;box-shadow:0 30px 80px -50px #f29a5c}
+.cta .t{padding:28px 30px}
+.cta h2{margin:0 0 10px;font-size:25px;line-height:1.25;letter-spacing:-.015em;font-weight:600}
+.cta h2::before{content:none}
+.cta p{color:#d6d3ce;margin:0 0 6px;font-size:16px}
+.cta ul{list-style:none;padding:0;margin:14px 0 20px;display:grid;gap:7px;font-size:15.5px;color:#d6d3ce}
+.cta li{display:flex;gap:9px;align-items:flex-start}
+.cta li svg{width:18px;height:18px;flex:none;margin-top:5px;color:var(--ok)}
+.cta .row{display:flex;flex-wrap:wrap;gap:10px}
+.cta .pic{position:relative;min-height:240px;border-left:1px solid #3a281b;background:#0f0f11}
+.cta .pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:left top}
+@media(max-width:760px){.cta{grid-template-columns:1fr}.cta .pic{min-height:210px;border-left:0;border-top:1px solid #3a281b}}
+
+.more{margin-top:46px}
+.more>b{display:block;font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--dim);margin-bottom:12px}
+.more .g{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}
+.more a{display:block;border:1px solid var(--line);background:var(--card);border-radius:14px;padding:14px 16px;text-decoration:none;color:var(--ink);font-weight:500;line-height:1.4;transition:border-color .15s,transform .15s}
+.more a:hover{border-color:#f29a5c66;transform:translateY(-2px)}
+.more a small{display:block;color:var(--dim);font-weight:400;font-size:14px;margin-top:4px}
+footer{border-top:1px solid #1a1a1e;margin-top:60px;padding:26px max(5vw,16px) 40px;color:var(--dim);font-size:14.5px;text-align:center}
+footer a{color:var(--mute)}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFD9A8"/><stop offset=".55" stop-color="#F29A5C"/><stop offset="1" stop-color="#D9653A"/></linearGradient>
+<radialGradient id="c"><stop offset="0" stop-color="#FFF6E8"/><stop offset=".45" stop-color="#FFC98A"/><stop offset="1" stop-color="#F08A4B" stop-opacity="0"/></radialGradient>
+<linearGradient id="o" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#F29A5C" stop-opacity="0"/><stop offset=".5" stop-color="#FFD9A8"/><stop offset="1" stop-color="#F29A5C" stop-opacity="0"/></linearGradient>
+<symbol id="mark" viewBox="0 0 100 100"><path d="M14 46 A 38 38 0 0 1 86 46" fill="none" stroke="url(#o)" stroke-width="3.2" stroke-linecap="round"/><path d="M27 80 L50 30 L73 80" fill="none" stroke="url(#g)" stroke-width="8.5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="50" cy="62" r="15" fill="url(#c)"/><circle cx="50" cy="62" r="5.2" fill="#FFF6E8"/></symbol>
+<symbol id="ok" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+</defs></svg>
+
+<nav>
+  <div class="in">
+    <a class="logo" href="../../" aria-label="Athena"><svg><use href="#mark"/></svg>Athena</a>
+    <div class="links">
+      <a href="../../#features">Fonctions</a>
+      <a href="../../#devices">Ton PC</a>
+      <a href="../../#price">Prix</a>
+      <a href="../" aria-current="page">Guides</a>
+    </div>
+    <a class="btn buy" href="../../#buy">Acheter Athena</a>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="in">
+    <div class="crumbs"><a href="../../">Athena</a><span>/</span><a href="../">Guides</a></div>
+    <span class="tag">Guide pratique</span>
+    <h1>Un assistant de code IA en local : de l'aide privée pour ton code, sur ton propre PC</h1>
+    <div class="byline"><span><svg><use href="#mark"/></svg>Aegis Pocket Labs, créateur d’Athena</span><span>Mis à jour 2026-12-23</span><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>7 min de lecture</span></div>
+  </div>
+</header>
+
+<div class="wrap">
+<div class="toc" role="navigation" aria-label="Sur cette page"><b>Sur cette page</b><ol><li><a href="#pourquoi-faire-tourner-un-assistant-de-code-en-local">Pourquoi faire tourner un assistant de code en local</a></li><li><a href="#l-cart-honn-tement">L'écart, honnêtement</a></li><li><a href="#quel-mod-le-pour-quelle-m-moire-vid-o">Quel modèle pour quelle mémoire vidéo</a></li><li><a href="#les-outils">Les outils</a></li><li><a href="#ce-qui-marche-bien">Ce qui marche bien</a></li><li><a href="#ce-qui-marche-moins-bien">Ce qui marche moins bien</a></li><li><a href="#obtenir-de-meilleures-r-ponses">Obtenir de meilleures réponses</a></li><li><a href="#la-voie-courte-athena">La voie courte : Athena</a></li></ol></div>
+<article>
+<p class="lead">Un modèle ouvert sur ton propre PC peut expliquer du code, écrire des fonctions et des tests et corriger des erreurs, sans que rien ne quitte la machine. Il n'est pas aussi fort que les meilleurs modèles de code du cloud, et l'écart grandit avec la taille de la tâche. Cette page dit où l'aide locale suffit, quel matériel il faut et comment l'installer. Les noms de modèles sont une photo de décembre 2026.</p>
+
+<div class="card"><p><b>En bref.</b> Avec 8 Go de mémoire vidéo (VRAM), tu as une aide utile pour des fonctions et des fichiers isolés. Avec 16–24 Go, tu as une aide capable d'un vrai travail sur un petit projet. Pour les grands changements répartis sur de nombreux fichiers, les meilleurs modèles du cloud restent nettement devant. Beaucoup de gens utilisent les deux : le local pour le code privé et les tâches courantes, le cloud pour les plus difficiles.</p></div>
+
+<h2 id="pourquoi-faire-tourner-un-assistant-de-code-en-local">Pourquoi faire tourner un assistant de code en local</h2>
+<ul>
+<li><b>Le code privé reste privé.</b> Le modèle lit tes fichiers sur ton propre PC. Rien n'est envoyé, ce qui compte pour le dépôt d'un employeur, le projet d'un client couvert par un accord de confidentialité, ou du code qui contient des clés et des données personnelles.</li>
+<li><b>Pas de facture au token.</b> Les outils de programmation envoient beaucoup de texte : les fichiers, l'historique, les erreurs, encore et encore. Avec un service du cloud, c'est ce que tu paies. En local, le coût, c'est l'électricité.</li>
+<li><b>Ça marche hors ligne.</b> Dans un train, sur un réseau fermé, pendant une panne.</li>
+<li><b>Rien ne change sans toi.</b> Le modèle que tu as testé aujourd'hui répondra de la même façon l'an prochain.</li>
+</ul>
+
+<h2 id="l-cart-honn-tement">L'écart, honnêtement</h2>
+<p>Les meilleurs modèles de code du cloud sont en avance sur tout ce qui tient dans une carte graphique de maison. La différence est petite sur les petites tâches et grande sur les grandes :</p>
+<ul>
+<li>une fonction, un script, une requête, une explication — un bon modèle local suffit souvent ;</li>
+<li>un changement qui touche plusieurs fichiers et demande de garder toute la conception en tête — les petits modèles locaux perdent le fil, et les grands s'en sortent si on les surveille ;</li>
+<li>un long travail autonome, où le modèle planifie, modifie, lance les tests et se corrige pendant une heure — c'est là que les modèles du cloud ont le plus d'avance.</li>
+</ul>
+<p>Deux autres différences : sur une carte de maison, les modèles locaux gardent moins de texte en tête à la fois, et ils sont plus lents quand le modèle ne tient pas dans la mémoire vidéo.</p>
+
+<h2 id="quel-mod-le-pour-quelle-m-moire-vid-o">Quel modèle pour quelle mémoire vidéo</h2>
+<p>Un modèle ne répond vite que s'il tient dans la mémoire vidéo. Ces choix correspondent à notre guide sur <a href="../best-local-ai-models-by-vram/">les meilleurs modèles pour chaque quantité de mémoire vidéo</a>.</p>
+<div class="tw"><table>
+<thead><tr><th>Mémoire vidéo</th><th>Modèle</th><th>À quoi s'attendre</th></tr></thead>
+<tbody>
+<tr><td>6–8 Go</td><td>Qwen 2.5 Coder · 7B (fichier d'environ 4,4 Go)</td><td>Explique du code, écrit de petites fonctions, des scripts et des formules. Plus ancien, mais entraîné pour la programmation.</td></tr>
+<tr><td>12 Go</td><td>Le même modèle de code 7B avec une fenêtre de contexte plus grande</td><td>Les mêmes capacités, avec de la place pour un fichier plus long.</td></tr>
+<tr><td>16 Go</td><td>Qwen 3.8 · 27B (environ 13 Go) ; avec 32 Go de RAM, Qwen 4 · 35B</td><td>Des modèles généralistes à l'aise avec le code : fichiers entiers, débogage, réflexion sur une conception.</td></tr>
+<tr><td>24 Go</td><td>Qwen 3 Coder · 30B (environ 17 Go)</td><td>Un grand modèle entraîné pour la programmation ; le choix pour un travail sérieux sur une base de code.</td></tr>
+<tr><td>48 Go et plus</td><td>Qwen3 Coder Next · 80B</td><td>Classe station de travail. Proche des grands modèles du cloud.</td></tr>
+</tbody></table></div>
+<p>Certains grands modèles sont faits de nombreuses parties spécialisées et n'en utilisent que quelques-unes pour chaque mot. Ils restent utilisables quand une grande partie du fichier se trouve dans la mémoire vive : avec 32 Go de RAM, ils peuvent donc tourner sur une carte plus petite que leur taille ne le laisse penser, à une vitesse plus faible. Il existe d'autres bonnes familles de modèles de code ; un modèle de même taille, dans n'importe quelle famille actuelle, jouera dans la même catégorie.</p>
+
+<h2 id="les-outils">Les outils</h2>
+<p>Il te faut deux choses : un moteur qui fait tourner le modèle, et quelque chose qui le relie à ton code.</p>
+<ul>
+<li><b>Le moteur.</b> Ollama ou LM Studio. Les deux peuvent mettre un modèle à disposition d'autres programmes sur ton PC ; ce qui les distingue est expliqué dans <a href="../ollama-vs-lm-studio/">Ollama vs LM Studio</a>.</li>
+<li><b>Une extension d'éditeur.</b> Continue, une extension gratuite et open source pour VS Code, peut utiliser un modèle local d'Ollama pour discuter de ton code et pour le modifier. Tu l'installes, tu lui indiques le modèle local, et tu sélectionnes le code sur lequel tu as une question.</li>
+<li><b>Un agent de programmation.</b> Un programme à qui l'on donne une tâche et un dossier, et qui crée et modifie des fichiers, lance des commandes et des tests, et corrige ses propres erreurs. OpenCode est un agent open source de ce type, capable de travailler avec un modèle local.</li>
+<li><b>La simple fenêtre de chat.</b> Colle le code, pose la question. C'est moins pratique, et ça ne demande aucune installation.</li>
+</ul>
+<p>Un réglage compte plus que les autres : la fenêtre de contexte. Les outils de programmation envoient de longues instructions en plus de tes fichiers, et la valeur par défaut est en général trop petite pour ça. Si l'assistant « oublie » le début d'un fichier ou ignore ses outils, augmente la longueur du contexte dans les réglages du moteur — et rappelle-toi qu'un contexte plus long prend plus de mémoire.</p>
+
+<h2 id="ce-qui-marche-bien">Ce qui marche bien</h2>
+<ul>
+<li><b>Expliquer du code.</b> « Que fait cette fonction ? », « pourquoi est-ce que ça échoue ? » — avec le code et le message d'erreur collés dans la conversation.</li>
+<li><b>Les petites fonctions et les scripts.</b> Une tâche claire, avec des entrées et des sorties claires.</li>
+<li><b>Les tests.</b> Des tests unitaires pour une fonction que tu lui montres.</li>
+<li><b>Expressions régulières, requêtes, formules de tableur.</b> Courtes, exactes, faciles à vérifier.</li>
+<li><b>Le refactoring d'un seul fichier.</b> Renommer, découper une longue fonction, ajouter des types et des commentaires.</li>
+<li><b>Traduire d'un langage à un autre.</b> Un script d'un langage vers un autre, morceau par morceau.</li>
+<li><b>Le code répétitif.</b> Des fichiers de configuration, un analyseur de ligne de commande, une première version d'une page.</li>
+</ul>
+
+<h2 id="ce-qui-marche-moins-bien">Ce qui marche moins bien</h2>
+<ul>
+<li><b>Les grands changements sur de nombreux fichiers avec un petit modèle.</b> Un modèle 7B ne peut pas garder en tête la structure d'un projet. Donne-lui un fichier et une tâche à la fois.</li>
+<li><b>Les bibliothèques récentes ou rares.</b> Le modèle connaît ce qui existait au moment de son entraînement. Il peut inventer une fonction qui a l'air juste. Colle la documentation utile dans la conversation.</li>
+<li><b>Les agents sur de petits modèles.</b> Un agent a besoin d'un modèle qui appelle les outils de façon fiable et qui tient une longue conversation. En dessous de la classe 27–30B, attends-toi à ce qu'il se bloque ou tourne en rond.</li>
+<li><b>Faire confiance sans exécuter.</b> Du code qui a l'air juste peut ne pas fonctionner. Exécute-le, lis-le, et garde ton projet sous gestion de versions pour pouvoir annuler n'importe quel changement.</li>
+</ul>
+
+<h2 id="obtenir-de-meilleures-r-ponses">Obtenir de meilleures réponses</h2>
+<ul>
+<li>Donne le texte exact de l'erreur, pas une description.</li>
+<li>Montre le code sur lequel porte la question, et rien d'autre.</li>
+<li>Indique le langage, sa version et les bibliothèques.</li>
+<li>Demande une chose à la fois ; demande la suivante quand la première fonctionne.</li>
+<li>Commence une nouvelle conversation pour une nouvelle tâche. Un ancien contexte embrouille les petits modèles.</li>
+</ul>
+
+<h2 id="la-voie-courte-athena">La voie courte : Athena</h2>
+<p>Athena est une application Windows qui installe Ollama et des modèles adaptés à ton matériel ; sa liste comprend les modèles de code cités plus haut. Dans le chat, tu peux coller ou joindre du code et poser des questions dessus, et l'assistant peut lire et écrire des fichiers et lancer des commandes sur ton PC. Pour les travaux plus gros, il y a un agent de programmation en option : Athena confie les programmes, les jeux, les sites web et les scripts à OpenCode, qui travaille seul dans un dossier de projet — il écrit les fichiers, les exécute et les vérifie, corrige ses propres erreurs — puis rend compte dans le chat. Il utilise le même modèle local que le chat, ce modèle doit savoir utiliser des outils, et une tâche prend d'une minute à plusieurs dizaines de minutes. L'agent travaille dans un dossier de projet, jamais dans les dossiers système de Windows ni sur un disque entier ; tu peux l'arrêter à tout moment, et un interrupteur le désactive pour que l'assistant écrive le code lui-même. Tout ce qui est dit plus haut sur la taille des modèles s'applique : sur une carte de 8 Go, attends-toi à de l'aide sur un fichier, pas à une application terminée.</p>
+
+</article>
+
+<section class="cta" aria-label="Athena">
+  <div class="t">
+    <h2>Le chemin court : un seul installateur</h2>
+    <p>Athena configure tout cela pour toi sous Windows et le réunit dans une seule fenêtre de chat.</p>
+    <ul><li><svg><use href="#ok"/></svg>Vérifie ton matériel et installe les modèles adaptés</li><li><svg><use href="#ok"/></svg>Chat, photos, images, vidéo, musique, voix, documents</li><li><svg><use href="#ok"/></svg>Fonctionne hors ligne ; pas de compte, rien ne quitte ton PC</li><li><svg><use href="#ok"/></svg>10 $ une fois, sans abonnement</li></ul>
+    <div class="row"><a class="btn buy" href="../../#buy">Acheter Athena · $10</a><a class="btn ghost" href="../../">Voir comment ça marche</a></div>
+  </div>
+  <div class="pic"><img src="../../../img/app-chat.jpg" alt="Athena répond à une question avec recherche web sur un PC Windows" width="1200" height="750" loading="lazy"></div>
+</section>
+
+<div class="more">
+<b>Autres guides</b>
+<div class="g"><a href="../run-ai-locally-on-windows/">Comment faire tourner une IA en local sur un PC Windows<small>5 min de lecture</small></a><a href="../graphics-card-for-local-ai/">Quelle carte graphique faut-il pour l'IA locale ?<small>4 min de lecture</small></a><a href="../local-ai-on-laptop-without-gpu/">IA locale sur un portable sans carte graphique : ce qui marche vraiment<small>4 min de lecture</small></a><a href="../">Tous les guides<small>La liste complète</small></a></div>
+</div>
+</div>
+
+<footer>Une question ou une erreur à signaler ? <a href="mailto:support@aegispocketlabs.com">support@aegispocketlabs.com</a> · <a href="../../../terms/">Conditions, remboursements et confidentialité</a> · <a href="../../">athena.aegispocketlabs.com</a></footer>
+</body>
+</html>
