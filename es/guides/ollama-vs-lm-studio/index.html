@@ -150,7 +150,7 @@ footer a{color:var(--mute)}
     <div class="crumbs"><a href="../../">Athena</a><span>/</span><a href="../">Guías</a></div>
     <span class="tag">Comparativa</span>
     <h1>Ollama vs LM Studio: ¿cuál deberías elegir?</h1>
-    <div class="byline"><span><svg><use href="#mark"/></svg>Aegis Pocket Labs, creadores de Athena</span><span>Actualizado 2026-12-23</span><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>4 min de lectura</span></div>
+    <div class="byline"><span><svg><use href="#mark"/></svg>Aegis Pocket Labs, creadores de Athena</span><span>Actualizado 2026-12-23</span><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>5 min de lectura</span></div>
   </div>
 </header>
 
@@ -164,15 +164,15 @@ footer a{color:var(--mute)}
 <h2 id="qu-tienen-en-com-n">Qué tienen en común</h2>
 <ul>
 <li>Los dos ejecutan modelos abiertos en tu propio PC, sin enviar nada a un servidor.</li>
-<li>Los dos son gratuitos y funcionan en Windows, Mac y Linux.</li>
+<li>Los dos se pueden usar gratis en tu propio PC y funcionan en Windows, macOS y Linux (LM Studio, solo en Mac con chip de Apple).</li>
 <li>Los dos usan el mismo tipo de archivos de modelo y la misma tecnología de base, así que en el mismo equipo el mismo modelo responde a una velocidad parecida.</li>
 <li>Los dos pueden ofrecer el modelo a otros programas de tu ordenador.</li>
-<li>Los dos se dedican a los <b>modelos de lenguaje</b>. Ninguno dibuja imágenes ni crea vídeo o música.</li>
+<li>Los dos se dedican sobre todo a los <b>modelos de lenguaje</b>. Ninguno crea vídeo ni música, y ninguno dibuja imágenes en Windows.</li>
 </ul>
 
 <h2 id="la-diferencia-real-una-aplicaci-n-o-un-servicio">La diferencia real: una aplicación o un servicio</h2>
-<p><b>LM Studio es una aplicación.</b> La abres como cualquier otro programa. Tiene un catálogo donde buscas modelos, te muestra cuáles caben en tu equipo y ofrece una ventana de chat muy cuidada, con ajustes que cambias a golpe de clic.</p>
-<p><b>Ollama es un servicio.</b> Funciona en silencio en segundo plano y espera peticiones. Hablas con él desde la línea de comandos, desde su propia aplicación de chat, que es sencilla, o (lo más habitual) a través de otro programa que lo usa como motor. Es la pieza sobre la que están construidas muchas otras herramientas de IA local.</p>
+<p><b>LM Studio es una aplicación.</b> La abres como cualquier otro programa. Tiene un catálogo donde buscas modelos, te muestra cuáles caben en tu equipo y ofrece una ventana de chat muy cuidada, con ajustes que cambias a golpe de clic. También tiene un agente integrado y admite herramientas complementarias (MCP).</p>
+<p><b>Ollama es un servicio.</b> Funciona en silencio en segundo plano y espera peticiones. Hablas con él desde la línea de comandos, desde su propia aplicación de chat de escritorio o (lo más habitual) a través de otro programa que lo usa como motor. Es la pieza sobre la que están construidas muchas otras herramientas de IA local. Ollama ofrece además modelos en la nube de pago, opcionales, que funcionan en sus servidores; el uso local sigue siendo gratis.</p>
 
 <h2 id="frente-a-frente">Frente a frente</h2>
 <div class="tw"><table class="cmp">
@@ -180,15 +180,19 @@ footer a{color:var(--mute)}
 <tbody>
 <tr><td>Precio</td><td>Gratis</td><td>Gratis</td></tr>
 <tr><td>Código fuente</td><td class="y">Abierto (licencia MIT)</td><td class="n">Cerrado</td></tr>
-<tr><td>Forma principal de usarlo</td><td>Servicio en segundo plano, línea de comandos, aplicación de chat sencilla</td><td>Aplicación de escritorio con una ventana de chat completa</td></tr>
+<tr><td>Forma principal de usarlo</td><td>Servicio en segundo plano, línea de comandos, aplicación de chat de escritorio</td><td>Aplicación de escritorio con una ventana de chat completa</td></tr>
 <tr><td>Buscar modelos</td><td>Por nombre, en su propia biblioteca</td><td class="y">Catálogo integrado con buscador</td></tr>
 <tr><td>Muestra qué cabe en tu equipo</td><td class="n">No, eliges tú</td><td class="y">Sí</td></tr>
 <tr><td>Cambiar los ajustes</td><td>Comandos y archivos</td><td class="y">Controles deslizantes e interruptores</td></tr>
 <tr><td>Otras aplicaciones lo usan como motor</td><td class="y">Muchísimas</td><td>Sí, mediante su servidor local</td></tr>
 <tr><td>Funciona sin ventana, en un servidor</td><td class="y">Sí, es su naturaleza</td><td>Sí, en un modo aparte</td></tr>
 <tr><td>Arranca con el ordenador</td><td class="y">Sí</td><td>Opcional</td></tr>
-<tr><td>Chat con documentos adjuntos</td><td>A través de otras aplicaciones</td><td class="y">Integrado</td></tr>
-<tr><td>Imágenes, vídeo, música, voz</td><td class="n">No</td><td class="n">No</td></tr>
+<tr><td>Chat con documentos adjuntos</td><td>Archivos de texto y PDF, en su aplicación de escritorio</td><td class="y">Integrado</td></tr>
+<tr><td>Imágenes</td><td>Experimental, por ahora solo en macOS</td><td class="n">No</td></tr>
+<tr><td>Vídeo y música</td><td class="n">No</td><td class="n">No</td></tr>
+<tr><td>Voz</td><td>Modelos de voz a través de la API, desde el otoño de 2026</td><td>Entrada de voz; no anuncia respuestas habladas</td></tr>
+<tr><td>Búsqueda en la web</td><td>A través de su API, con una cuenta de Ollama</td><td>No la anuncia; posible mediante complementos</td></tr>
+<tr><td>Agente integrado</td><td>A través de otros programas</td><td class="y">Sí, más complementos (MCP)</td></tr>
 </tbody></table></div>
 <p>Las dos herramientas cambian deprisa; consulta las novedades en sus propios sitios.</p>
 
@@ -198,7 +202,8 @@ footer a{color:var(--mute)}
 <li>prefieres hacer clic a escribir comandos;</li>
 <li>quieres explorar modelos y que te digan cuáles van a caber;</li>
 <li>te gusta probar muchos modelos y compararlos uno al lado del otro;</li>
-<li>quieres adjuntar un documento y preguntar sobre él sin instalar nada más.</li>
+<li>quieres adjuntar un documento y preguntar sobre él sin instalar nada más;</li>
+<li>quieres un agente integrado que trabaje con documentos y tareas de programación.</li>
 </ul>
 
 <h2 id="elige-ollama-si">Elige Ollama si…</h2>
@@ -215,7 +220,7 @@ footer a{color:var(--mute)}
 <p>Lo que decide la velocidad es si el modelo cabe en tu memoria de vídeo. Mira <a href="../best-local-ai-models-by-vram/">los mejores modelos para cada cantidad de memoria de vídeo</a>.</p>
 
 <h2 id="lo-que-no-hace-ninguno-de-los-dos">Lo que no hace ninguno de los dos</h2>
-<p>Los dos se quedan en los modelos de lenguaje. Si además quieres imágenes, vídeo, música, voz o herramientas que creen documentos, tienes que añadir tú otros programas (un generador de imágenes con sus propios archivos de modelo, reconocimiento de voz, una voz) y conectarlos. Se puede hacer perfectamente y lo explicamos en <a href="../run-ai-locally-on-windows/">cómo usar IA en local en Windows</a>; simplemente es más de lo que pretende cualquiera de las dos herramientas.</p>
+<p>Ninguno crea vídeo ni música. En Windows faltan las imágenes: LM Studio no dibuja, y la generación de imágenes de Ollama es experimental y, por ahora, solo para macOS. La voz está a medias: LM Studio tiene entrada de voz, pero su sitio no anuncia respuestas habladas; Ollama ha empezado a añadir modelos de voz a través de su API y, que sepamos, su aplicación no tiene conversación por voz. Si quieres todo eso, tienes que añadir tú otros programas (un generador de imágenes con sus propios archivos de modelo, una voz) y conectarlos. Se puede hacer perfectamente y lo explicamos en <a href="../run-ai-locally-on-windows/">cómo usar IA en local en Windows</a>; simplemente es más de lo que pretende cualquiera de las dos herramientas.</p>
 
 <h2 id="d-nde-encaja-athena">Dónde encaja Athena</h2>
 <p>Athena no es tanto una competidora de estas dos como una capa por encima: instala y gestiona Ollama para los modelos de lenguaje, añade un generador de imágenes, voz y herramientas para documentos, elige los modelos para tu equipo y lo pone todo en una sola ventana. Si ya usas Ollama, Athena trabaja con la copia que tienes. Cuesta $10 una sola vez; Ollama y LM Studio son gratuitos. Si solo necesitas chat, con ellos te basta. Hay una comparación más completa, con más herramientas, en <a href="../lm-studio-ollama-alternatives/">comparación de aplicaciones de IA local</a>.</p>
