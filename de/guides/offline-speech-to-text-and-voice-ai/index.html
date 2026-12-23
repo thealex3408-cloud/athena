@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Spracherkennung und Sprach-KI offline auf dem eigenen PC | Athena</title>
+<meta name="description" content="Spracherkennung und Vorlesen offline auf dem eigenen PC: Whisper zum Diktieren und Transkribieren, offene Stimmen, die nötige Hardware und ehrliche Grenzen.">
+<link rel="canonical" href="https://athena.aegispocketlabs.com/de/guides/offline-speech-to-text-and-voice-ai/">
+<link rel="alternate" hreflang="en" href="https://athena.aegispocketlabs.com/guides/offline-speech-to-text-and-voice-ai/">
+<link rel="alternate" hreflang="ru" href="https://athena.aegispocketlabs.com/ru/guides/offline-speech-to-text-and-voice-ai/">
+<link rel="alternate" hreflang="es" href="https://athena.aegispocketlabs.com/es/guides/offline-speech-to-text-and-voice-ai/">
+<link rel="alternate" hreflang="de" href="https://athena.aegispocketlabs.com/de/guides/offline-speech-to-text-and-voice-ai/">
+<link rel="alternate" hreflang="fr" href="https://athena.aegispocketlabs.com/fr/guides/offline-speech-to-text-and-voice-ai/">
+<link rel="alternate" hreflang="x-default" href="https://athena.aegispocketlabs.com/guides/offline-speech-to-text-and-voice-ai/">
+<link rel="icon" href="../../../favicon.ico" sizes="48x48">
+<link rel="icon" href="../../../icon.svg" type="image/svg+xml">
+<link rel="icon" href="../../../icon-192.png" type="image/png" sizes="192x192">
+<link rel="apple-touch-icon" href="../../../apple-touch-icon.png">
+<meta name="theme-color" content="#0d0d0f">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Athena">
+<meta property="og:title" content="Spracherkennung und Sprach-KI offline auf dem eigenen PC | Athena">
+<meta property="og:description" content="Spracherkennung und Vorlesen offline auf dem eigenen PC: Whisper zum Diktieren und Transkribieren, offene Stimmen, die nötige Hardware und ehrliche Grenzen.">
+<meta property="og:url" content="https://athena.aegispocketlabs.com/de/guides/offline-speech-to-text-and-voice-ai/">
+<meta property="og:image" content="https://athena.aegispocketlabs.com/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="../../../fonts/onest-latin.woff2" as="font" type="font/woff2" crossorigin>
+<style>@font-face{font-family:"Onest";font-style:normal;font-weight:400 700;font-display:swap;src:url(../../../fonts/onest-cyrillic-ext.woff2) format("woff2");unicode-range:U+0460-052F,U+1C80-1C8A,U+20B4,U+2DE0-2DFF,U+A640-A69F,U+FE2E-FE2F}@font-face{font-family:"Onest";font-style:normal;font-weight:400 700;font-display:swap;src:url(../../../fonts/onest-cyrillic.woff2) format("woff2");unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}@font-face{font-family:"Onest";font-style:normal;font-weight:400 700;font-display:swap;src:url(../../../fonts/onest-latin-ext.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF}@font-face{font-family:"Onest";font-style:normal;font-weight:400 700;font-display:swap;src:url(../../../fonts/onest-latin.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}</style>
+<script type="application/ld+json">[{"@context":"https://schema.org","@type":"Article","headline":"Spracherkennung und Sprach-KI offline auf dem eigenen PC","description":"Spracherkennung und Vorlesen offline auf dem eigenen PC: Whisper zum Diktieren und Transkribieren, offene Stimmen, die nötige Hardware und ehrliche Grenzen.","dateModified":"2026-12-23","mainEntityOfPage":"https://athena.aegispocketlabs.com/de/guides/offline-speech-to-text-and-voice-ai/","inLanguage":"de","image":"https://athena.aegispocketlabs.com/og.png","author":{"@type":"Organization","name":"Aegis Pocket Labs","url":"https://athena.aegispocketlabs.com/"},"publisher":{"@type":"Organization","name":"Aegis Pocket Labs","logo":{"@type":"ImageObject","url":"https://athena.aegispocketlabs.com/icon-512.png"}}},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Athena","item":"https://athena.aegispocketlabs.com/de/"},{"@type":"ListItem","position":2,"name":"Anleitungen","item":"https://athena.aegispocketlabs.com/de/guides/"},{"@type":"ListItem","position":3,"name":"Spracherkennung und Sprach-KI offline auf dem eigenen PC","item":"https://athena.aegispocketlabs.com/de/guides/offline-speech-to-text-and-voice-ai/"}]}]</script>
+<style>
+:root{color-scheme:dark;--bg:#0d0d0f;--bg2:#121214;--card:#161618;--line:#27272c;--ink:#f3f1ee;--mute:#a9a6a1;--dim:#908d88;--ember:#f29a5c;--gold:#ffd9a8;--deep:#d9653a;--ok:#8fd49a}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.7 Onest,"Segoe UI",system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+a{color:var(--gold);text-underline-offset:3px}
+a:focus-visible{outline:2px solid var(--gold);outline-offset:3px;border-radius:4px}
+img,svg{max-width:100%}
+
+/* the same bar as on the main page */
+nav{position:sticky;top:0;z-index:20;background:#0d0d0fd1;background:color-mix(in srgb,var(--bg) 82%,transparent);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border-bottom:1px solid #1e1e22}
+nav .in{display:flex;align-items:center;gap:24px;height:64px;padding-inline:max(5vw,16px);max-width:calc(1180px + 10vw);margin-inline:auto}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;font-weight:700;font-size:18px;letter-spacing:-.01em;color:var(--ink)}
+.logo svg{width:30px;height:30px}
+.links{display:flex;gap:24px;margin-left:auto;font-size:15px}
+.links a{text-decoration:none;color:var(--mute)}.links a:hover,.links a[aria-current]{color:var(--ink)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;height:50px;padding:0 24px;border-radius:12px;text-decoration:none;font:600 16px Onest,"Segoe UI",sans-serif;white-space:nowrap;transition:transform .15s,filter .15s}
+.btn:active{transform:scale(.98)}
+.buy{background:linear-gradient(180deg,#f7a86e,#e8824a);color:#1d0f07;box-shadow:0 1px 0 #ffffff55 inset,0 10px 30px -12px #f29a5c}
+.buy:hover{filter:brightness(1.07)}
+.ghost{background:#ffffff0a;color:var(--ink);border:1px solid var(--line)}.ghost:hover{background:#ffffff12}
+nav .buy{height:40px;padding:0 16px;font-size:15px;flex:none}
+@media(max-width:720px){.links{display:none}nav .buy{margin-left:auto}}
+
+/* the head of the article: a warm glow behind the title, like the main page's first screen */
+.hero{position:relative;padding:clamp(40px,6vw,76px) max(5vw,16px) clamp(28px,4vw,44px);overflow:hidden;border-bottom:1px solid #1a1a1e}
+.hero::before{content:"";position:absolute;inset:-40% -10% auto;height:520px;background:radial-gradient(60% 60% at 50% 40%,#f29a5c26,#f29a5c0a 45%,transparent 70%);pointer-events:none}
+.hero .in{position:relative;max-width:860px;margin-inline:auto}
+.crumbs{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:14px;color:var(--dim);margin-bottom:18px}
+.crumbs a{color:var(--mute);text-decoration:none}.crumbs a:hover{color:var(--ink)}
+.tag{display:inline-block;font-size:12.5px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--ember);border:1px solid #f29a5c40;background:#f29a5c12;border-radius:99px;padding:4px 12px;margin-bottom:16px}
+h1{font-size:clamp(30px,4.4vw,48px);line-height:1.12;letter-spacing:-.02em;font-weight:600;margin:0 0 16px}
+.byline{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;color:var(--dim);font-size:14.5px}
+.byline svg{width:22px;height:22px;flex:none}
+.byline span{display:inline-flex;align-items:center;gap:8px}
+
+.wrap{max-width:calc(860px + 2 * max(5vw,16px));margin-inline:auto;padding:clamp(26px,4vw,44px) max(5vw,16px) 80px}
+/* what is on the page */
+.toc{border:1px solid var(--line);background:var(--bg2);border-radius:16px;padding:16px 20px;margin-bottom:34px}
+.toc b{display:block;font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--dim);margin-bottom:8px}
+.toc ol{margin:0;padding-left:22px;columns:2;column-gap:32px;font-size:15.5px}
+.toc li{margin:3px 0;break-inside:avoid;color:var(--dim)}
+.toc a{color:var(--mute);text-decoration:none}.toc a:hover{color:var(--gold)}
+@media(max-width:640px){.toc ol{columns:1}}
+
+article h2{font-size:clamp(23px,2.6vw,29px);line-height:1.25;letter-spacing:-.015em;font-weight:600;margin:52px 0 12px;padding-top:6px}
+article h2::before{content:"";display:block;width:44px;height:3px;border-radius:3px;background:linear-gradient(90deg,var(--ember),var(--gold));margin-bottom:16px}
+article h3{font-size:19px;line-height:1.35;font-weight:600;margin:28px 0 6px;color:var(--ink)}
+article p,article li{color:#d6d3ce}
+article p{margin:12px 0}
+article li{margin:7px 0}
+article li::marker{color:var(--ember)}
+article b{color:var(--ink);font-weight:600}
+.lead{font-size:clamp(18px,1.7vw,20.5px);line-height:1.6;color:#e9e6e1;margin-top:0}
+ul,ol{padding-left:24px}
+code{background:#1c1c20;border:1px solid #2a2a30;border-radius:7px;padding:2px 7px;font:14.5px Consolas,"Cascadia Mono",monospace;color:#ffe2bd;white-space:nowrap}
+.card{border:1px solid #3a2a1e;background:linear-gradient(180deg,#1b1613,#151414);border-radius:16px;padding:18px 22px;margin:22px 0;position:relative}
+.card::before{content:"";position:absolute;left:0;top:18px;bottom:18px;width:3px;border-radius:3px;background:linear-gradient(180deg,var(--gold),var(--deep))}
+.card p{margin:4px 0}
+.tw{overflow-x:auto;margin:20px 0;border:1px solid var(--line);border-radius:16px;background:var(--bg2)}
+table{border-collapse:collapse;width:100%;font-size:15.5px;min-width:560px}
+th,td{padding:12px 14px;text-align:left;vertical-align:top;color:#d6d3ce;border-bottom:1px solid #1f1f24}
+tr:last-child td{border-bottom:0}
+thead th{background:#18181b;color:var(--ink);font-weight:600;font-size:14.5px;border-bottom:1px solid var(--line);position:sticky;top:0}
+tbody td:first-child{color:var(--ink);font-weight:500}
+tbody tr:hover td{background:#ffffff05}
+td.y{color:var(--ok);font-weight:500}td.n{color:var(--dim)}
+/* the column of the product this site is about */
+table.cmp th:last-child,table.cmp td:last-child{background:#f29a5c0d;border-left:1px solid #f29a5c33}
+table.cmp thead th:last-child{color:var(--gold)}
+
+/* the offer at the end */
+.cta{display:grid;grid-template-columns:1.05fr .95fr;gap:0;border:1px solid #4a3220;background:linear-gradient(135deg,#221812,#15130f 60%);border-radius:22px;margin:56px 0 0;overflow:hidden;box-shadow:0 30px 80px -50px #f29a5c}
+.cta .t{padding:28px 30px}
+.cta h2{margin:0 0 10px;font-size:25px;line-height:1.25;letter-spacing:-.015em;font-weight:600}
+.cta h2::before{content:none}
+.cta p{color:#d6d3ce;margin:0 0 6px;font-size:16px}
+.cta ul{list-style:none;padding:0;margin:14px 0 20px;display:grid;gap:7px;font-size:15.5px;color:#d6d3ce}
+.cta li{display:flex;gap:9px;align-items:flex-start}
+.cta li svg{width:18px;height:18px;flex:none;margin-top:5px;color:var(--ok)}
+.cta .row{display:flex;flex-wrap:wrap;gap:10px}
+.cta .pic{position:relative;min-height:240px;border-left:1px solid #3a281b;background:#0f0f11}
+.cta .pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:left top}
+@media(max-width:760px){.cta{grid-template-columns:1fr}.cta .pic{min-height:210px;border-left:0;border-top:1px solid #3a281b}}
+
+.more{margin-top:46px}
+.more>b{display:block;font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--dim);margin-bottom:12px}
+.more .g{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}
+.more a{display:block;border:1px solid var(--line);background:var(--card);border-radius:14px;padding:14px 16px;text-decoration:none;color:var(--ink);font-weight:500;line-height:1.4;transition:border-color .15s,transform .15s}
+.more a:hover{border-color:#f29a5c66;transform:translateY(-2px)}
+.more a small{display:block;color:var(--dim);font-weight:400;font-size:14px;margin-top:4px}
+footer{border-top:1px solid #1a1a1e;margin-top:60px;padding:26px max(5vw,16px) 40px;color:var(--dim);font-size:14.5px;text-align:center}
+footer a{color:var(--mute)}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFD9A8"/><stop offset=".55" stop-color="#F29A5C"/><stop offset="1" stop-color="#D9653A"/></linearGradient>
+<radialGradient id="c"><stop offset="0" stop-color="#FFF6E8"/><stop offset=".45" stop-color="#FFC98A"/><stop offset="1" stop-color="#F08A4B" stop-opacity="0"/></radialGradient>
+<linearGradient id="o" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#F29A5C" stop-opacity="0"/><stop offset=".5" stop-color="#FFD9A8"/><stop offset="1" stop-color="#F29A5C" stop-opacity="0"/></linearGradient>
+<symbol id="mark" viewBox="0 0 100 100"><path d="M14 46 A 38 38 0 0 1 86 46" fill="none" stroke="url(#o)" stroke-width="3.2" stroke-linecap="round"/><path d="M27 80 L50 30 L73 80" fill="none" stroke="url(#g)" stroke-width="8.5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="50" cy="62" r="15" fill="url(#c)"/><circle cx="50" cy="62" r="5.2" fill="#FFF6E8"/></symbol>
+<symbol id="ok" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+</defs></svg>
+
+<nav>
+  <div class="in">
+    <a class="logo" href="../../" aria-label="Athena"><svg><use href="#mark"/></svg>Athena</a>
+    <div class="links">
+      <a href="../../#features">Funktionen</a>
+      <a href="../../#devices">Dein PC</a>
+      <a href="../../#price">Preis</a>
+      <a href="../" aria-current="page">Anleitungen</a>
+    </div>
+    <a class="btn buy" href="../../#buy">Athena kaufen</a>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="in">
+    <div class="crumbs"><a href="../../">Athena</a><span>/</span><a href="../">Anleitungen</a></div>
+    <span class="tag">Anleitung</span>
+    <h1>Spracherkennung und Sprach-KI offline auf dem eigenen PC</h1>
+    <div class="byline"><span><svg><use href="#mark"/></svg>Aegis Pocket Labs, die Entwickler von Athena</span><span>Aktualisiert 2026-12-23</span><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>6 Min. Lesezeit</span></div>
+  </div>
+</header>
+
+<div class="wrap">
+<div class="toc" role="navigation" aria-label="Auf dieser Seite"><b>Auf dieser Seite</b><ol><li><a href="#was-heute-offline-funktioniert">Was heute offline funktioniert</a></li><li><a href="#whisper-das-modell-hinter-den-meisten-offline-spracherkennungen">Whisper: das Modell hinter den meisten Offline-Spracherkennungen</a></li><li><a href="#kostenlose-programme-die-du-installieren-kannst">Kostenlose Programme, die du installieren kannst</a></li><li><a href="#welche-hardware-offline-sprache-braucht">Welche Hardware Offline-Sprache braucht</a></li><li><a href="#wie-genau-ist-offline-spracherkennung-in-verschiedenen-sprachen">Wie genau ist Offline-Spracherkennung in verschiedenen Sprachen?</a></li><li><a href="#warum-die-stimme-auf-dem-eigenen-pc-bleiben-sollte">Warum die Stimme auf dem eigenen PC bleiben sollte</a></li><li><a href="#ehrliche-grenzen">Ehrliche Grenzen</a></li><li><a href="#ein-sprachgespr-ch-von-hand-einrichten">Ein Sprachgespräch von Hand einrichten</a></li><li><a href="#der-kurze-weg-athena">Der kurze Weg: Athena</a></li></ol></div>
+<article>
+<p class="lead">Spracherkennung und eine sprechende Stimme brauchen keine Cloud mehr. Offene Modelle machen aus einer Aufnahme Text, lesen Text vor und lassen dich mit einem lokalen Assistenten sprechen – alles auf deinem eigenen PC, auch mit gezogenem Netzwerkkabel. Klein sind sie außerdem: Eine Grafikkarte ist kein Muss. Diese Seite erklärt, was funktioniert, was du dafür brauchst und wo die Grenzen liegen. Die Namen sind eine Momentaufnahme vom Dezember 2026.</p>
+
+<h2 id="was-heute-offline-funktioniert">Was heute offline funktioniert</h2>
+<ul>
+<li><b>Aufnahmen transkribieren.</b> Du gibst dem Programm eine Audio- oder Videodatei – ein Interview, eine Vorlesung, eine Besprechung – und bekommst den Text, auf Wunsch mit Zeitstempeln für Untertitel. Das ist die ausgereifteste Anwendung.</li>
+<li><b>Diktieren.</b> Du sprichst ins Mikrofon, und der Text erscheint, sobald du eine Pause machst. Er kommt Satzteil für Satzteil, nicht Buchstabe für Buchstabe wie auf dem Handy.</li>
+<li><b>Vorlesen.</b> Der Computer liest einen Artikel, einen Brief oder eine Antwort mit einer klaren synthetischen Stimme vor.</li>
+<li><b>Ein Sprachgespräch mit einem lokalen Modell.</b> Drei Teile in einer Kette: Die Spracherkennung macht aus deiner Frage Text, ein Sprachmodell antwortet, und eine Stimme liest die Antwort vor. Jeder Teil läuft auf deinem PC.</li>
+<li><b>Gesprochenes übersetzen.</b> Whisper kann fremdsprachige Rede direkt als englischen Text aufschreiben.</li>
+</ul>
+
+<h2 id="whisper-das-modell-hinter-den-meisten-offline-spracherkennungen">Whisper: das Modell hinter den meisten Offline-Spracherkennungen</h2>
+<p>Whisper ist ein offenes Spracherkennungsmodell von OpenAI. Seine Dateien und sein Code sind veröffentlicht, es läuft also überall, und die meisten kostenlosen Offline-Programme bauen darauf auf. Whisper gibt es in mehreren Größen: Je größer das Modell, desto weniger Fehler und desto langsamer die Arbeit.</p>
+<div class="tw"><table>
+<thead><tr><th>Größe</th><th>Datei</th><th>Hardware</th><th>Was du erwarten kannst</th></tr></thead>
+<tbody>
+<tr><td>tiny, base</td><td>Etwa 75–150 MB</td><td>Jeder Prozessor</td><td>Sehr schnell; in Ordnung für deutliches Englisch, sonst viele Fehler</td></tr>
+<tr><td>small</td><td>Etwa 0,5 GB</td><td>Ein Prozessor reicht</td><td>Das praktische Minimum für Diktat und kurze Befehle in den meisten großen Sprachen</td></tr>
+<tr><td>medium</td><td>Etwa 1,5 GB</td><td>Ein Prozessor (langsam) oder eine Karte mit etwa 5 GB</td><td>Merklich weniger Fehler; eine gute Wahl für lange Aufnahmen</td></tr>
+<tr><td>large, turbo</td><td>Etwa 1,6–3 GB</td><td>Bequem mit einer Karte mit 6–10 GB Grafikspeicher (VRAM)</td><td>Die beste Genauigkeit, vor allem außerhalb des Englischen und bei Störgeräuschen</td></tr>
+</tbody></table></div>
+<p>Das Originalprogramm wirst du selten nutzen. Zwei schnellere Neufassungen erledigen dieselbe Aufgabe mit denselben Modellen: <b>faster-whisper</b> und <b>whisper.cpp</b>. Beide laufen gut auf einem Prozessor – deshalb funktioniert Offline-Diktat sogar auf einem Laptop.</p>
+
+<h2 id="kostenlose-programme-die-du-installieren-kannst">Kostenlose Programme, die du installieren kannst</h2>
+<ul>
+<li><b>Buzz</b> und ähnliche Desktop-Programme. Ein Fenster, in das du eine Datei ziehst und den Text bekommst; auf Whisper aufgebaut, kostenlos und offen. Der einfachste Einstieg ins Transkribieren von Aufnahmen.</li>
+<li><b>whisper.cpp und faster-whisper.</b> Kommandozeilenprogramme und Bausteine für alle, die mit einem Terminal oder mit Python zurechtkommen. Schnell, flexibel, ohne Fenster.</li>
+<li><b>Piper.</b> Liest Text vor: schnell, läuft auf einem Prozessor, mit Stimmen in vielen Sprachen. Jede Stimme ist eine kleine Datei von einigen Dutzend Megabyte. Gut verständlich, klingt aber ein wenig nach Nachrichtensprecher.</li>
+<li><b>Kokoro.</b> Ein sehr kleines offenes Stimmmodell mit natürlicherem Klang, in einer begrenzten Zahl von Sprachen.</li>
+<li><b>XTTS, F5-TTS und andere.</b> Lebensechtere Stimmen und das Klonen einer Stimme aus einer Probe; sie brauchen eine Grafikkarte und etwas Sorgfalt. Verwende die Stimme eines anderen Menschen nicht ohne dessen Erlaubnis.</li>
+</ul>
+<p>Windows hat eine eigene Diktierfunktion (Win + H), aber je nach Version und Einstellungen schickt sie deine Sprache möglicherweise an Microsofts Server. Wenn du wegen des Datenschutzes hier bist, prüf das, bevor du dich darauf verlässt. Eine breitere Liste offener Modelle steht in <a href="../top-local-neural-networks/">Die besten lokalen KI-Modelle für deinen PC</a>.</p>
+
+<h2 id="welche-hardware-offline-sprache-braucht">Welche Hardware Offline-Sprache braucht</h2>
+<p>Modelle für gesprochene Sprache sind neben Sprachmodellen klein. Ein Chatmodell belegt 5–20 GB; eine gute Spracherkennung belegt ein halbes Gigabyte, eine Stimme noch weniger.</p>
+<ul>
+<li><b>Nur Prozessor.</b> Reicht für Diktat mit dem Modell small und für das Vorlesen mit Piper. Eine lange Aufnahme wird im Hintergrund transkribiert – auf einem modernen Prozessor ungefähr in Abspielgeschwindigkeit oder schneller, auf einem alten langsamer.</li>
+<li><b>Eine Grafikkarte.</b> Macht große Whisper-Modelle um ein Vielfaches schneller – eine Stunde Audio in Minuten. Lohnt sich, wenn du viel transkribierst.</li>
+<li><b>Arbeitsspeicher.</b> 8 GB Arbeitsspeicher reichen für Sprache allein.</li>
+<li><b>Ein Mikrofon.</b> Es zählt mehr als das Modell. Ein Headset nah am Mund schlägt ein Laptop-Mikrofon am anderen Ende des Zimmers.</li>
+</ul>
+<p>Bei einem Sprachgespräch ist das Sprachmodell der schwere Teil, nicht die Sprache. Ein nützlicher Trick: Lass Erkennung und Stimme auf dem Prozessor laufen, dann bleibt der ganze Grafikspeicher beim Chatmodell. Welche Chatmodelle auf welchen PC passen, steht in <a href="../local-ai-on-laptop-without-gpu/">Lokale KI auf dem Laptop ohne Grafikkarte</a>.</p>
+
+<h2 id="wie-genau-ist-offline-spracherkennung-in-verschiedenen-sprachen">Wie genau ist Offline-Spracherkennung in verschiedenen Sprachen?</h2>
+<p>Whisper wurde mit etwa hundert Sprachen trainiert, aber nicht mit allen gleich viel. Englisch ist am stärksten. Andere weit verbreitete Sprachen – Spanisch, Deutsch, Französisch, Russisch, Portugiesisch, Italienisch, Chinesisch, Japanisch und weitere – gelingen mit dem Modell small gut und mit den großen sehr gut. Sprachen mit wenig Trainingsmaterial gelingen deutlich schlechter, und für sie ist das größte Modell die einzig sinnvolle Wahl.</p>
+<p>Unabhängig von der Sprache senken dieselben Dinge die Genauigkeit: Hintergrundgeräusche und Musik, mehrere Menschen, die gleichzeitig reden, ein starker Akzent, ein weit entferntes Mikrofon und seltene Wörter – Namen, Marken, Fachbegriffe. Rechne damit, sie von Hand zu korrigieren. Zahlen und Satzzeichen stimmen meistens, aber nicht immer.</p>
+
+<h2 id="warum-die-stimme-auf-dem-eigenen-pc-bleiben-sollte">Warum die Stimme auf dem eigenen PC bleiben sollte</h2>
+<p>Eine Stimme gehört zu den persönlichsten Daten überhaupt: Sie identifiziert dich, und was du diktierst, ist oft privater als das, was du tippst. Ein Cloud-Dienst erhält die Tonaufnahme selbst. Bei einem lokalen Modell verlässt die Aufnahme den Computer nie: Interviews mit Quellen, Patientennotizen, Kundengespräche und Familiengespräche lassen sich transkribieren, ohne sie jemandem zu schicken.</p>
+<p>Dazu kommen praktische Vorteile: kein Preis pro Minute, kein Upload einer Zwei-Stunden-Datei, keine Längenbegrenzung, und es funktioniert im Flugzeug. Mehr zu dem Gedanken in <a href="../private-offline-ai-assistant/">Ein privater KI-Assistent, der offline funktioniert</a>.</p>
+
+<h2 id="ehrliche-grenzen">Ehrliche Grenzen</h2>
+<ul>
+<li><b>Es geht nicht sofort.</b> Offline-Diktat wartet, bis du den Satzteil beendet hast. Der flüssige Sprachmodus der großen Cloud-Assistenten, bei dem du jederzeit unterbrechen kannst, ist noch voraus.</li>
+<li><b>Erfundener Text.</b> Bei Stille, Musik oder Rauschen kann Whisper Wörter aufschreiben, die niemand gesagt hat, oder einen Satz wiederholen. Überflieg das Ergebnis, vor allem die leisen Stellen.</li>
+<li><b>Wer was gesagt hat.</b> Whisper trennt keine Sprecher. Sie zu kennzeichnen braucht ein zusätzliches Programm und ist weniger zuverlässig.</li>
+<li><b>Stimmen klingen synthetisch.</b> Die leichten Stimmen sind klar und angenehm, aber niemand wird sie für einen Menschen halten. Die Betonung ungewöhnlicher Wörter und Namen geht daneben, und Gefühl fehlt.</li>
+<li><b>Ein Sprachchat hat eine Verzögerung.</b> Erkennung, Antwort und Stimme laufen nacheinander; auf einem bescheidenen PC heißt das ein paar Sekunden Stille vor der Antwort.</li>
+<li><b>Gemischte Sprachen.</b> Ein Satz, der mittendrin die Sprache wechselt, wird oft falsch aufgeschrieben.</li>
+</ul>
+
+<h2 id="ein-sprachgespr-ch-von-hand-einrichten">Ein Sprachgespräch von Hand einrichten</h2>
+<p>Du brauchst ein Programm, das das Sprachmodell ausführt (siehe <a href="../run-ai-locally-on-windows/">KI lokal auf dem Windows-PC nutzen</a>), eine Python-Umgebung mit einer Spracherkennung und einer Stimme, deren Modelldateien und ein Chatfenster, das die drei verbindet und das Mikrofon bedient. Jedes Teil ist kostenlos und dokumentiert; sie zusammenzufügen ist die Arbeit eines Abends für jemanden, der das schon einmal gemacht hat.</p>
+
+<h2 id="der-kurze-weg-athena">Der kurze Weg: Athena</h2>
+<p>Athena ist eine Windows-App (einmalig $10), die die Sprachmodelle installiert und – wenn du im Setup „Sprache“ ankreuzt – auch die Teile für Erkennung und Stimme. Du drückst auf das Mikrofon und sprichst, statt zu tippen; die Aufnahme endet, sobald du eine Pause machst, und die Frage geht an die Assistentin. Auf eine gesprochene Frage bekommst du eine gesprochene Antwort, und mit einer Einstellung liest Athena jede Antwort vor. Zum Zuhören dient das Whisper-Modell small über faster-whisper, zum Sprechen dienen Piper-Stimmen; beide laufen auf dem Prozessor und nehmen dem Chatmodell deshalb keinen Grafikspeicher weg. Die Stimme funktioniert in Athenas acht Sprachen; das Setup installiert eine Stimme für deine Sprache und dazu Englisch, und in den Einstellungen kannst du eine andere wählen. Deine Sprache wird auf deinem PC verarbeitet. Ein ehrlicher Hinweis: Athenas Stimme ist für das Gespräch mit der Assistentin da – sie ist kein Werkzeug zum Transkribieren langer Aufnahmen, dafür ist Buzz oder whisper.cpp die richtige Wahl.</p>
+
+</article>
+
+<section class="cta" aria-label="Athena">
+  <div class="t">
+    <h2>Der kurze Weg: ein Installer</h2>
+    <p>Athena richtet all das unter Windows für dich ein und bündelt es in einem einzigen Chatfenster.</p>
+    <ul><li><svg><use href="#ok"/></svg>Prüft deine Hardware und installiert passende Modelle</li><li><svg><use href="#ok"/></svg>Chat, Fotos, Bilder, Video, Musik, Sprache, Dokumente</li><li><svg><use href="#ok"/></svg>Läuft offline; kein Konto, nichts verlässt deinen PC</li><li><svg><use href="#ok"/></svg>Einmalig $10, kein Abo</li></ul>
+    <div class="row"><a class="btn buy" href="../../#buy">Athena kaufen · $10</a><a class="btn ghost" href="../../">So funktioniert es</a></div>
+  </div>
+  <div class="pic"><img src="../../../img/app-chat.jpg" alt="Athena beantwortet eine Frage mit Websuche auf einem Windows-PC" width="1200" height="750" loading="lazy"></div>
+</section>
+
+<div class="more">
+<b>Weitere Anleitungen</b>
+<div class="g"><a href="../run-ai-locally-on-windows/">KI lokal auf dem Windows-PC nutzen: so geht es<small>4 Min. Lesezeit</small></a><a href="../graphics-card-for-local-ai/">Welche Grafikkarte brauchst du für lokale KI?<small>3 Min. Lesezeit</small></a><a href="../local-ai-on-laptop-without-gpu/">Lokale KI auf dem Laptop ohne Grafikkarte: Was geht wirklich?<small>3 Min. Lesezeit</small></a><a href="../">Alle Anleitungen<small>Die ganze Liste</small></a></div>
+</div>
+</div>
+
+<footer>Fragen oder einen Fehler gefunden? <a href="mailto:support@aegispocketlabs.com">support@aegispocketlabs.com</a> · <a href="../../../terms/">Bedingungen, Erstattung und Datenschutz</a> · <a href="../../">athena.aegispocketlabs.com</a></footer>
+</body>
+</html>
