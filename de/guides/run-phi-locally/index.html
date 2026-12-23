@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Phi lokal ausführen: kleines KI-Modell für schwache PCs | Athena</title>
+<meta name="description" content="Microsoft Phi-3 und Phi-4 lokal ausführen: ein kleines KI-Modell für schwache PCs und Laptops ohne Grafikkarte, Größen für 4–8 GB Grafikspeicher, Ollama.">
+<link rel="canonical" href="https://athena.aegispocketlabs.com/de/guides/run-phi-locally/">
+<link rel="alternate" hreflang="en" href="https://athena.aegispocketlabs.com/guides/run-phi-locally/">
+<link rel="alternate" hreflang="ru" href="https://athena.aegispocketlabs.com/ru/guides/run-phi-locally/">
+<link rel="alternate" hreflang="es" href="https://athena.aegispocketlabs.com/es/guides/run-phi-locally/">
+<link rel="alternate" hreflang="de" href="https://athena.aegispocketlabs.com/de/guides/run-phi-locally/">
+<link rel="alternate" hreflang="fr" href="https://athena.aegispocketlabs.com/fr/guides/run-phi-locally/">
+<link rel="alternate" hreflang="x-default" href="https://athena.aegispocketlabs.com/guides/run-phi-locally/">
+<link rel="icon" href="../../../favicon.ico" sizes="48x48">
+<link rel="icon" href="../../../icon.svg" type="image/svg+xml">
+<link rel="icon" href="../../../icon-192.png" type="image/png" sizes="192x192">
+<link rel="apple-touch-icon" href="../../../apple-touch-icon.png">
+<meta name="theme-color" content="#0d0d0f">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Athena">
+<meta property="og:title" content="Phi lokal ausführen: kleines KI-Modell für schwache PCs | Athena">
+<meta property="og:description" content="Microsoft Phi-3 und Phi-4 lokal ausführen: ein kleines KI-Modell für schwache PCs und Laptops ohne Grafikkarte, Größen für 4–8 GB Grafikspeicher, Ollama.">
+<meta property="og:url" content="https://athena.aegispocketlabs.com/de/guides/run-phi-locally/">
+<meta property="og:image" content="https://athena.aegispocketlabs.com/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="../../../fonts/onest-latin.woff2" as="font" type="font/woff2" crossorigin>
+<style>@font-face{font-family:"Onest";font-style:normal;font-weight:400 700;font-display:swap;src:url(../../../fonts/onest-cyrillic-ext.woff2) format("woff2");unicode-range:U+0460-052F,U+1C80-1C8A,U+20B4,U+2DE0-2DFF,U+A640-A69F,U+FE2E-FE2F}@font-face{font-family:"Onest";font-style:normal;font-weight:400 700;font-display:swap;src:url(../../../fonts/onest-cyrillic.woff2) format("woff2");unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}@font-face{font-family:"Onest";font-style:normal;font-weight:400 700;font-display:swap;src:url(../../../fonts/onest-latin-ext.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF}@font-face{font-family:"Onest";font-style:normal;font-weight:400 700;font-display:swap;src:url(../../../fonts/onest-latin.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}</style>
+<script type="application/ld+json">[{"@context":"https://schema.org","@type":"Article","headline":"Microsofts Phi lokal auf dem eigenen PC oder Laptop ausführen","description":"Microsoft Phi-3 und Phi-4 lokal ausführen: ein kleines KI-Modell für schwache PCs und Laptops ohne Grafikkarte, Größen für 4–8 GB Grafikspeicher, Ollama.","dateModified":"2026-12-23","mainEntityOfPage":"https://athena.aegispocketlabs.com/de/guides/run-phi-locally/","inLanguage":"de","image":"https://athena.aegispocketlabs.com/og.png","author":{"@type":"Organization","name":"Aegis Pocket Labs","url":"https://athena.aegispocketlabs.com/"},"publisher":{"@type":"Organization","name":"Aegis Pocket Labs","logo":{"@type":"ImageObject","url":"https://athena.aegispocketlabs.com/icon-512.png"}}},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Athena","item":"https://athena.aegispocketlabs.com/de/"},{"@type":"ListItem","position":2,"name":"Anleitungen","item":"https://athena.aegispocketlabs.com/de/guides/"},{"@type":"ListItem","position":3,"name":"Microsofts Phi lokal auf dem eigenen PC oder Laptop ausführen","item":"https://athena.aegispocketlabs.com/de/guides/run-phi-locally/"}]}]</script>
+<style>
+:root{color-scheme:dark;--bg:#0d0d0f;--bg2:#121214;--card:#161618;--line:#27272c;--ink:#f3f1ee;--mute:#a9a6a1;--dim:#908d88;--ember:#f29a5c;--gold:#ffd9a8;--deep:#d9653a;--ok:#8fd49a}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.7 Onest,"Segoe UI",system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+a{color:var(--gold);text-underline-offset:3px}
+a:focus-visible{outline:2px solid var(--gold);outline-offset:3px;border-radius:4px}
+img,svg{max-width:100%}
+
+/* the same bar as on the main page */
+nav{position:sticky;top:0;z-index:20;background:#0d0d0fd1;background:color-mix(in srgb,var(--bg) 82%,transparent);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border-bottom:1px solid #1e1e22}
+nav .in{display:flex;align-items:center;gap:24px;height:64px;padding-inline:max(5vw,16px);max-width:calc(1180px + 10vw);margin-inline:auto}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;font-weight:700;font-size:18px;letter-spacing:-.01em;color:var(--ink)}
+.logo svg{width:30px;height:30px}
+.links{display:flex;gap:24px;margin-left:auto;font-size:15px}
+.links a{text-decoration:none;color:var(--mute)}.links a:hover,.links a[aria-current]{color:var(--ink)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;height:50px;padding:0 24px;border-radius:12px;text-decoration:none;font:600 16px Onest,"Segoe UI",sans-serif;white-space:nowrap;transition:transform .15s,filter .15s}
+.btn:active{transform:scale(.98)}
+.buy{background:linear-gradient(180deg,#f7a86e,#e8824a);color:#1d0f07;box-shadow:0 1px 0 #ffffff55 inset,0 10px 30px -12px #f29a5c}
+.buy:hover{filter:brightness(1.07)}
+.ghost{background:#ffffff0a;color:var(--ink);border:1px solid var(--line)}.ghost:hover{background:#ffffff12}
+nav .buy{height:40px;padding:0 16px;font-size:15px;flex:none}
+@media(max-width:720px){.links{display:none}nav .buy{margin-left:auto}}
+
+/* the head of the article: a warm glow behind the title, like the main page's first screen */
+.hero{position:relative;padding:clamp(40px,6vw,76px) max(5vw,16px) clamp(28px,4vw,44px);overflow:hidden;border-bottom:1px solid #1a1a1e}
+.hero::before{content:"";position:absolute;inset:-40% -10% auto;height:520px;background:radial-gradient(60% 60% at 50% 40%,#f29a5c26,#f29a5c0a 45%,transparent 70%);pointer-events:none}
+.hero .in{position:relative;max-width:860px;margin-inline:auto}
+.crumbs{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:14px;color:var(--dim);margin-bottom:18px}
+.crumbs a{color:var(--mute);text-decoration:none}.crumbs a:hover{color:var(--ink)}
+.tag{display:inline-block;font-size:12.5px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--ember);border:1px solid #f29a5c40;background:#f29a5c12;border-radius:99px;padding:4px 12px;margin-bottom:16px}
+h1{font-size:clamp(30px,4.4vw,48px);line-height:1.12;letter-spacing:-.02em;font-weight:600;margin:0 0 16px}
+.byline{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;color:var(--dim);font-size:14.5px}
+.byline svg{width:22px;height:22px;flex:none}
+.byline span{display:inline-flex;align-items:center;gap:8px}
+
+.wrap{max-width:calc(860px + 2 * max(5vw,16px));margin-inline:auto;padding:clamp(26px,4vw,44px) max(5vw,16px) 80px}
+/* what is on the page */
+.toc{border:1px solid var(--line);background:var(--bg2);border-radius:16px;padding:16px 20px;margin-bottom:34px}
+.toc b{display:block;font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--dim);margin-bottom:8px}
+.toc ol{margin:0;padding-left:22px;columns:2;column-gap:32px;font-size:15.5px}
+.toc li{margin:3px 0;break-inside:avoid;color:var(--dim)}
+.toc a{color:var(--mute);text-decoration:none}.toc a:hover{color:var(--gold)}
+@media(max-width:640px){.toc ol{columns:1}}
+
+article h2{font-size:clamp(23px,2.6vw,29px);line-height:1.25;letter-spacing:-.015em;font-weight:600;margin:52px 0 12px;padding-top:6px}
+article h2::before{content:"";display:block;width:44px;height:3px;border-radius:3px;background:linear-gradient(90deg,var(--ember),var(--gold));margin-bottom:16px}
+article h3{font-size:19px;line-height:1.35;font-weight:600;margin:28px 0 6px;color:var(--ink)}
+article p,article li{color:#d6d3ce}
+article p{margin:12px 0}
+article li{margin:7px 0}
+article li::marker{color:var(--ember)}
+article b{color:var(--ink);font-weight:600}
+.lead{font-size:clamp(18px,1.7vw,20.5px);line-height:1.6;color:#e9e6e1;margin-top:0}
+ul,ol{padding-left:24px}
+code{background:#1c1c20;border:1px solid #2a2a30;border-radius:7px;padding:2px 7px;font:14.5px Consolas,"Cascadia Mono",monospace;color:#ffe2bd;white-space:nowrap}
+.card{border:1px solid #3a2a1e;background:linear-gradient(180deg,#1b1613,#151414);border-radius:16px;padding:18px 22px;margin:22px 0;position:relative}
+.card::before{content:"";position:absolute;left:0;top:18px;bottom:18px;width:3px;border-radius:3px;background:linear-gradient(180deg,var(--gold),var(--deep))}
+.card p{margin:4px 0}
+.tw{overflow-x:auto;margin:20px 0;border:1px solid var(--line);border-radius:16px;background:var(--bg2)}
+table{border-collapse:collapse;width:100%;font-size:15.5px;min-width:560px}
+th,td{padding:12px 14px;text-align:left;vertical-align:top;color:#d6d3ce;border-bottom:1px solid #1f1f24}
+tr:last-child td{border-bottom:0}
+thead th{background:#18181b;color:var(--ink);font-weight:600;font-size:14.5px;border-bottom:1px solid var(--line);position:sticky;top:0}
+tbody td:first-child{color:var(--ink);font-weight:500}
+tbody tr:hover td{background:#ffffff05}
+td.y{color:var(--ok);font-weight:500}td.n{color:var(--dim)}
+/* the column of the product this site is about */
+table.cmp th:last-child,table.cmp td:last-child{background:#f29a5c0d;border-left:1px solid #f29a5c33}
+table.cmp thead th:last-child{color:var(--gold)}
+
+/* the offer at the end */
+.cta{display:grid;grid-template-columns:1.05fr .95fr;gap:0;border:1px solid #4a3220;background:linear-gradient(135deg,#221812,#15130f 60%);border-radius:22px;margin:56px 0 0;overflow:hidden;box-shadow:0 30px 80px -50px #f29a5c}
+.cta .t{padding:28px 30px}
+.cta h2{margin:0 0 10px;font-size:25px;line-height:1.25;letter-spacing:-.015em;font-weight:600}
+.cta h2::before{content:none}
+.cta p{color:#d6d3ce;margin:0 0 6px;font-size:16px}
+.cta ul{list-style:none;padding:0;margin:14px 0 20px;display:grid;gap:7px;font-size:15.5px;color:#d6d3ce}
+.cta li{display:flex;gap:9px;align-items:flex-start}
+.cta li svg{width:18px;height:18px;flex:none;margin-top:5px;color:var(--ok)}
+.cta .row{display:flex;flex-wrap:wrap;gap:10px}
+.cta .pic{position:relative;min-height:240px;border-left:1px solid #3a281b;background:#0f0f11}
+.cta .pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:left top}
+@media(max-width:760px){.cta{grid-template-columns:1fr}.cta .pic{min-height:210px;border-left:0;border-top:1px solid #3a281b}}
+
+.more{margin-top:46px}
+.more>b{display:block;font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--dim);margin-bottom:12px}
+.more .g{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}
+.more a{display:block;border:1px solid var(--line);background:var(--card);border-radius:14px;padding:14px 16px;text-decoration:none;color:var(--ink);font-weight:500;line-height:1.4;transition:border-color .15s,transform .15s}
+.more a:hover{border-color:#f29a5c66;transform:translateY(-2px)}
+.more a small{display:block;color:var(--dim);font-weight:400;font-size:14px;margin-top:4px}
+footer{border-top:1px solid #1a1a1e;margin-top:60px;padding:26px max(5vw,16px) 40px;color:var(--dim);font-size:14.5px;text-align:center}
+footer a{color:var(--mute)}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFD9A8"/><stop offset=".55" stop-color="#F29A5C"/><stop offset="1" stop-color="#D9653A"/></linearGradient>
+<radialGradient id="c"><stop offset="0" stop-color="#FFF6E8"/><stop offset=".45" stop-color="#FFC98A"/><stop offset="1" stop-color="#F08A4B" stop-opacity="0"/></radialGradient>
+<linearGradient id="o" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#F29A5C" stop-opacity="0"/><stop offset=".5" stop-color="#FFD9A8"/><stop offset="1" stop-color="#F29A5C" stop-opacity="0"/></linearGradient>
+<symbol id="mark" viewBox="0 0 100 100"><path d="M14 46 A 38 38 0 0 1 86 46" fill="none" stroke="url(#o)" stroke-width="3.2" stroke-linecap="round"/><path d="M27 80 L50 30 L73 80" fill="none" stroke="url(#g)" stroke-width="8.5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="50" cy="62" r="15" fill="url(#c)"/><circle cx="50" cy="62" r="5.2" fill="#FFF6E8"/></symbol>
+<symbol id="ok" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+</defs></svg>
+
+<nav>
+  <div class="in">
+    <a class="logo" href="../../" aria-label="Athena"><svg><use href="#mark"/></svg>Athena</a>
+    <div class="links">
+      <a href="../../#features">Funktionen</a>
+      <a href="../../#devices">Dein PC</a>
+      <a href="../../#price">Preis</a>
+      <a href="../" aria-current="page">Anleitungen</a>
+    </div>
+    <a class="btn buy" href="../../#buy">Athena kaufen</a>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="in">
+    <div class="crumbs"><a href="../../">Athena</a><span>/</span><a href="../">Anleitungen</a></div>
+    <span class="tag">Anleitung</span>
+    <h1>Microsofts Phi lokal auf dem eigenen PC oder Laptop ausführen</h1>
+    <div class="byline"><span><svg><use href="#mark"/></svg>Aegis Pocket Labs, die Entwickler von Athena</span><span>Aktualisiert 2026-12-23</span><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>7 Min. Lesezeit</span></div>
+  </div>
+</header>
+
+<div class="wrap">
+<div class="toc" role="navigation" aria-label="Auf dieser Seite"><b>Auf dieser Seite</b><ol><li><a href="#was-phi-ist-und-warum-kleine-modelle-wichtig-sind">Was Phi ist und warum kleine Modelle wichtig sind</a></li><li><a href="#welche-phi-modelle-es-gibt">Welche Phi-Modelle es gibt</a></li><li><a href="#welches-phi-f-r-welchen-pc">Welches Phi für welchen PC</a></li><li><a href="#phi-mit-ollama-ausf-hren">Phi mit Ollama ausführen</a></li><li><a href="#phi-mit-lm-studio-ausf-hren">Phi mit LM Studio ausführen</a></li><li><a href="#phi-auf-dem-laptop-oder-einem-pc-ohne-grafikkarte">Phi auf dem Laptop oder einem PC ohne Grafikkarte</a></li><li><a href="#was-ein-kleines-modell-kann-und-was-nicht">Was ein kleines Modell kann und was nicht</a></li><li><a href="#die-reasoning-versionen-wann-du-sie-nutzt">Die Reasoning-Versionen: wann du sie nutzt</a></li><li><a href="#ist-phi-kostenlos-die-lizenz">Ist Phi kostenlos? Die Lizenz</a></li><li><a href="#h-ufige-probleme">Häufige Probleme</a></li><li><a href="#der-kurze-weg-athena">Der kurze Weg: Athena</a></li></ol></div>
+<article>
+<p class="lead">Phi ist Microsofts Familie kleiner offener Sprachmodelle. Sie sind für die Hardware gemacht, die die meisten wirklich haben: einen Laptop, einen Büro-PC ohne Grafikkarte, eine Karte mit 4–8 GB Grafikspeicher (VRAM). Das kleinste brauchbare Phi ist ein Download von 2,5 GB. Hier steht, welches du nimmst, wie du es startest und – ehrlich – was ein kleines Modell kann und was nicht.</p>
+
+<div class="card"><p><b>Die kurze Antwort.</b> Auf einem Laptop oder einem PC mit bis zu 6 GB Grafikspeicher nimm Phi-4 Mini: <code>ollama run phi4-mini</code>. Mit 12 GB nimm Phi-4 (14B). Für Mathematik und Logik gibt es von beiden Reasoning-Versionen. Phi ist auf Englisch am stärksten und verarbeitet nur Text. Größen und Namen sind hier eine Momentaufnahme vom Dezember 2026.</p></div>
+
+<h2 id="was-phi-ist-und-warum-kleine-modelle-wichtig-sind">Was Phi ist und warum kleine Modelle wichtig sind</h2>
+<p>Die meisten offenen Modelle werden groß gebaut und dann verkleinert. Phi geht den umgekehrten Weg: Microsoft trainiert ein kleines Modell mit sorgfältig ausgewählten und synthetischen Daten, damit es für seine Größe gut logisch denkt. Das Ergebnis hat etwa 3,8 Milliarden Parameter in den Mini-Versionen und 14 Milliarden in den vollen.</p>
+<p>Klein zählt aus drei Gründen. Ein Modell mit 2–3 GB passt in den Grafikspeicher einer alten oder einer Einsteigerkarte und antwortet deshalb schnell. Es läuft auch nur auf dem Prozessor akzeptabel – auf vielen Laptops die einzige Möglichkeit. Und es lässt Speicher frei für alles andere, was du geöffnet hast. Wenn deine Frage lautet „Was ist das beste kleine KI-Modell für einen schwachen PC?“, gehört Phi-4 Mini zu den Standardantworten.</p>
+
+<h2 id="welche-phi-modelle-es-gibt">Welche Phi-Modelle es gibt</h2>
+<p>In der Ollama-Bibliothek sieht die Familie so aus:</p>
+<ul>
+<li><b>Phi-4 Mini</b> (<code>phi4-mini</code>) – 3.8B. Das aktuelle kleine Modell; die Bibliothek markiert es als fähig, Tools aufzurufen, und seine Beschreibung nennt eine bessere Mehrsprachigkeit als bei früheren Versionen.</li>
+<li><b>Phi-4</b> (<code>phi4</code>) – 14B. Das Modell in voller Größe, für eine Karte mit 12 GB.</li>
+<li><b>Phi-4 Reasoning</b> (<code>phi4-reasoning</code>) und <b>Phi-4 Mini Reasoning</b> (<code>phi4-mini-reasoning</code>) – Versionen, die darauf trainiert sind, eine Aufgabe Schritt für Schritt durchzuarbeiten, bevor sie antworten. Die Mini-Version ist auf Mathematik ausgerichtet.</li>
+<li><b>Phi-3 und Phi-3.5</b> (<code>phi3</code>, <code>phi3.5</code>) – die vorige Generation: Mini mit 3.8B und Medium mit 14B. Immer noch in Ordnung und von jedem Programm unterstützt, aber nimm Phi-4, wenn nichts dagegen spricht.</li>
+<li><b>Phi-2</b> (<code>phi</code>) – das 2.7B-Modell, mit dem die Linie begann. Heute nur noch von historischem Interesse.</li>
+</ul>
+<p>Microsoft hat auch Phi-Modelle veröffentlicht, die Bilder und Audio lesen. Stand Dezember 2026 haben wir in der Ollama-Bibliothek kein offizielles gefunden: Jedes offizielle Phi ist dort nur mit Texteingabe gelistet. Es gibt ein Community-Modell, <code>llava-phi3</code> (2,9 GB), das Phi-3 Mini das Lesen von Bildern beibringt, aber es ist alt und hat einen sehr kurzen Kontext. Wenn du ein kleines Modell brauchst, das Fotos liest, ist <a href="../run-qwen-locally/">Qwen 3.5 · 4B</a> oder <a href="../run-gemma-locally/">Gemma 3 · 4B</a> die bessere Wahl.</p>
+
+<h2 id="welches-phi-f-r-welchen-pc">Welches Phi für welchen PC</h2>
+<p>Ein Modell antwortet nur dann schnell, wenn es vollständig in den Grafikspeicher passt und 1–2 GB für das Gespräch frei bleiben. Ohne Grafikkarte muss dieselbe Datei in den Arbeitsspeicher passen. Die Größen unten sind die Standard-Downloads der Ollama-Bibliothek.</p>
+<div class="tw"><table>
+<thead><tr><th>Modell</th><th>Name in Ollama</th><th>Dateigröße</th><th>Grafikspeicher</th><th>Was du erwarten kannst</th></tr></thead>
+<tbody>
+<tr><td>Phi-4 Mini · 3.8B</td><td><code>phi4-mini</code></td><td>2,5 GB</td><td>Keiner bis 4 GB</td><td>Fragen, Zusammenfassungen, kurze Texte, einfacher Code</td></tr>
+<tr><td>Phi-4 Mini Reasoning · 3.8B</td><td><code>phi4-mini-reasoning</code></td><td>3,2 GB</td><td>Keiner bis 6 GB</td><td>Mathematik- und Logikaufgaben, Schritt für Schritt</td></tr>
+<tr><td>Phi-3.5 Mini · 3.8B</td><td><code>phi3.5</code></td><td>2,2 GB</td><td>Keiner bis 4 GB</td><td>Das ältere kleine Modell; etwas leichter</td></tr>
+<tr><td>Phi-3 Medium · 14B</td><td><code>phi3:medium</code></td><td>7,9 GB</td><td>12 GB</td><td>Das vorige Modell in voller Größe</td></tr>
+<tr><td>Phi-4 · 14B</td><td><code>phi4</code></td><td>9,1 GB</td><td>12 GB</td><td>Ein fähiger Assistent für den Alltag, vor allem auf Englisch</td></tr>
+<tr><td>Phi-4 Reasoning · 14B</td><td><code>phi4-reasoning</code></td><td>11 GB</td><td>16 GB (12 GB sind knapp)</td><td>Langsamer, besser bei Aufgaben mit mehreren Schritten</td></tr>
+</tbody></table></div>
+<p>Mit einer Karte mit 8 GB ist die Wahl einfach: Ein Mini-Modell läuft mit viel Luft, und Phi-4 passt nicht vollständig hinein. Der freie Speicher ist nicht verschenkt – er kann in einen längeren Kontext für Dokumente fließen. Wie sich die Dateigröße aus Parametern und Komprimierung ergibt, erklären wir im Ratgeber zu <a href="../ai-model-parameters-quantization/">Parametern und Quantisierung</a>; Empfehlungen aus anderen Familien für jede Speichermenge stehen in <a href="../best-local-ai-models-by-vram/">Die besten lokalen KI-Modelle für deine Grafikkarte</a>.</p>
+
+<h2 id="phi-mit-ollama-ausf-hren">Phi mit Ollama ausführen</h2>
+<ol>
+<li><b>Installier Ollama.</b> Lade es für Windows von der offiziellen Website herunter und starte das Installationsprogramm. Es läuft im Hintergrund und bringt den Befehl <code>ollama</code> mit.</li>
+<li><b>Lade das Modell herunter.</b> Öffne ein Terminal und tipp <code>ollama pull phi4-mini</code> ein. Ersetze den Namen durch den aus der Tabelle, der zu deinem PC passt.</li>
+<li><b>Starte es.</b> Tipp <code>ollama run phi4-mini</code> ein und stell eine Frage.</li>
+</ol>
+<p>Die Seite von Phi-4 Mini verlangt Ollama 0.5.13 oder neuer, eine alte Installation braucht also zuerst ein Update. Vom Reasoning-Modell gibt es außerdem einen „Plus“-Build, <code>phi4-reasoning:plus</code>, gleich groß, den seine Seite als zusätzlich auf Genauigkeit trainiert beschreibt.</p>
+<p>Für einen Chat im Terminal ist das alles. Ein Fenster mit Chatverlauf, Dokumenten und Stimme ist eine eigene Aufgabe; den ganzen Weg beschreibt <a href="../run-ai-locally-on-windows/">KI lokal auf dem Windows-PC nutzen</a>.</p>
+
+<h2 id="phi-mit-lm-studio-ausf-hren">Phi mit LM Studio ausführen</h2>
+<ol>
+<li><b>Installier LM Studio</b> von der offiziellen Website. Es ist ein kostenloses Programm mit einem gewöhnlichen Fenster, ein Terminal brauchst du nicht.</li>
+<li><b>Such das Modell.</b> Öffne die Modellsuche und tipp <code>phi-4</code> ein. LM Studio markiert, welche Builds zu deiner Hardware passen. Nimm einen Q4-Build, wenn du nicht bewusst einen anderen willst.</li>
+<li><b>Laden und chatten.</b> Wähl nach dem Download das Modell oben im Chatfenster aus und schreib deine Frage.</li>
+</ol>
+<p>Welches der beiden Programme zu dir passt, steht in <a href="../ollama-vs-lm-studio/">Ollama vs. LM Studio</a>.</p>
+
+<h2 id="phi-auf-dem-laptop-oder-einem-pc-ohne-grafikkarte">Phi auf dem Laptop oder einem PC ohne Grafikkarte</h2>
+<p>Hier verdient sich Phi seinen Platz. Phi-4 Mini läuft nur auf dem Prozessor und schreibt auf einem gewöhnlichen aktuellen Laptop ein paar Wörter pro Sekunde; 8 GB Arbeitsspeicher reichen, 16 GB sind bequem. Phi-4 (14B) startet mit 16 GB Arbeitsspeicher, ist aber so langsam, dass die meisten zum Mini zurückkehren.</p>
+<p>Auch ein Laptop mit einer kleinen Grafikkarte mit 4 GB passt gut: Ein Mini-Modell passt vollständig hinein und antwortet schnell. Mehr zu dieser Art von Hardware steht in <a href="../local-ai-on-laptop-without-gpu/">Lokale KI auf dem Laptop ohne Grafikkarte</a>.</p>
+
+<h2 id="was-ein-kleines-modell-kann-und-was-nicht">Was ein kleines Modell kann und was nicht</h2>
+<p>Ein 3.8B-Modell ist nützlich, aber es hilft zu wissen, wo seine Grenzen liegen.</p>
+<ul>
+<li><b>Gut bei:</b> Alltagsfragen beantworten, eine Seite Text zusammenfassen, einen Brief umformulieren, einen Begriff erklären, kurze Code-Stücke, Sortieren und Verschlagworten.</li>
+<li><b>Schwach bei Fakten.</b> Ein kleines Modell speichert schlicht weniger Wissen. Es nennt ein falsches Datum oder ein erfundenes Detail mit voller Überzeugung. Nutz es nicht als Lexikon.</li>
+<li><b>Verliert lange Aufgaben.</b> Bei Anweisungen mit vielen Bedingungen, langen Dokumenten und langen Gesprächen lässt es Dinge fallen. Halt die Aufgaben kurz und konkret.</li>
+<li><b>Englisch zuerst.</b> Die Seiten von Phi-3 und Phi-4 sagen, dass die Modelle in erster Linie für Englisch gedacht sind. Phi-4 Mini wird als mehrsprachiger beschrieben, aber in anderen Sprachen musst du mit einfacheren und ungenaueren Texten rechnen als bei <a href="../run-mistral-locally/">Mistral</a> oder Qwen ähnlicher Größe. Auf Deutsch machen Modelle dieser Größe generell Fehler bei Fall und Genus und streuen das eine oder andere englische Wort ein.</li>
+<li><b>Kurzer Kontext bei Phi-4.</b> Das 14B-Modell ist mit einem Kontext von 16.000 Tokens gelistet – grob ein paar Dutzend Seiten. Die Mini-Modelle sind mit 128.000 gelistet, aber jede zusätzliche Seite kostet Speicher zusätzlich zum Modell.</li>
+</ul>
+
+<h2 id="die-reasoning-versionen-wann-du-sie-nutzt">Die Reasoning-Versionen: wann du sie nutzt</h2>
+<p>Phi-4 Reasoning und Phi-4 Mini Reasoning schreiben zuerst ihren Rechenweg auf und geben dann die Antwort. Das hilft bei einer Mathematikaufgabe, einem Logikrätsel oder einem Plan mit mehreren Schritten. Bei einer schnellen Frage bedeutet es nur Wartezeit und viel Text. Behalt also das gewöhnliche Modell als Standard und nimm das Reasoning-Modell, wenn eine Aufgabe es braucht.</p>
+
+<h2 id="ist-phi-kostenlos-die-lizenz">Ist Phi kostenlos? Die Lizenz</h2>
+<p>Ja. Die Phi-Modelle in der Ollama-Bibliothek kommen mit der MIT-Lizenz – geprüft haben wir Phi-3, Phi-3.5, Phi-4, Phi-4 Mini und beide Reasoning-Versionen. MIT ist eine der freizügigsten Lizenzen überhaupt: Private und kommerzielle Nutzung sind beide erlaubt. Das macht Phi zu einer einfachen Wahl für ein kleines Werkzeug bei der Arbeit. Das Community-Modell <code>llava-phi3</code> ist ein eigenes Modell; seine Bedingungen stehen auf seiner Seite.</p>
+
+<h2 id="h-ufige-probleme">Häufige Probleme</h2>
+<ul>
+<li><b>„Model not found.“</b> Die Namen haben keinen Bindestrich nach „phi“: <code>phi4</code>, <code>phi4-mini</code>, <code>phi3.5</code>. Schau auf der Seite des Modells in der Ollama-Bibliothek nach.</li>
+<li><b>Seltsame Antworten außerhalb des Englischen.</b> Das ist die Grenze des Modells, kein Fehler. Probier eine Familie, die mit mehr Sprachen trainiert ist.</li>
+<li><b>Es vergisst den Anfang des Chats.</b> Das Kontextfenster ist voll. Fang für ein neues Thema einen neuen Chat an.</li>
+<li><b>Der Laptop wird quälend langsam.</b> Der Arbeitsspeicher ist voll. Schließ den Browser oder nimm ein Mini-Modell statt 14B.</li>
+</ul>
+<p>Weitere Fälle behandelt <a href="../local-ai-troubleshooting/">Lokale KI funktioniert nicht? Die häufigsten Probleme und wie du sie löst</a>.</p>
+
+<h2 id="der-kurze-weg-athena">Der kurze Weg: Athena</h2>
+<p>Athena ist eine Windows-App (einmalig $10), die Ollama und die Modelle für dich installiert und in ein einziges Chatfenster bringt. Ein ehrlicher Hinweis: Athenas eigene Modellliste ist um andere Familien herum aufgebaut, Phi installiert sie also nicht; für einen schwachen PC enthält ihre Liste ein kleines Modell derselben Klasse, das auch Fotos versteht. Im Setup liest Athena deinen Grafikspeicher aus und markiert, welche Modelle auf deinem PC gut und welche langsam laufen werden. Wenn du gezielt Phi willst, nimm die Schritte mit Ollama oder LM Studio weiter oben; sie sind kostenlos.</p>
+
+</article>
+
+<section class="cta" aria-label="Athena">
+  <div class="t">
+    <h2>Der kurze Weg: ein Installer</h2>
+    <p>Athena richtet all das unter Windows für dich ein und bündelt es in einem einzigen Chatfenster.</p>
+    <ul><li><svg><use href="#ok"/></svg>Prüft deine Hardware und installiert passende Modelle</li><li><svg><use href="#ok"/></svg>Chat, Fotos, Bilder, Video, Musik, Sprache, Dokumente</li><li><svg><use href="#ok"/></svg>Läuft offline; kein Konto, nichts verlässt deinen PC</li><li><svg><use href="#ok"/></svg>Einmalig $10, kein Abo</li></ul>
+    <div class="row"><a class="btn buy" href="../../#buy">Athena kaufen · $10</a><a class="btn ghost" href="../../">So funktioniert es</a></div>
+  </div>
+  <div class="pic"><img src="../../../img/app-chat.jpg" alt="Athena beantwortet eine Frage mit Websuche auf einem Windows-PC" width="1200" height="750" loading="lazy"></div>
+</section>
+
+<div class="more">
+<b>Weitere Anleitungen</b>
+<div class="g"><a href="../run-stable-diffusion-flux-locally/">Stable Diffusion und Flux lokal auf dem eigenen PC ausführen<small>6 Min. Lesezeit</small></a><a href="../local-ai-on-rtx-3060-4060-4070/">Welche KI auf RTX 3060, 4060, 4070, 4090 und anderen Karten läuft<small>6 Min. Lesezeit</small></a><a href="../run-ai-locally-on-windows/">KI lokal auf dem Windows-PC nutzen: so geht es<small>4 Min. Lesezeit</small></a><a href="../">Alle Anleitungen<small>Die ganze Liste</small></a></div>
+</div>
+</div>
+
+<footer>Fragen oder einen Fehler gefunden? <a href="mailto:support@aegispocketlabs.com">support@aegispocketlabs.com</a> · <a href="../../../terms/">Bedingungen, Erstattung und Datenschutz</a> · <a href="../../">athena.aegispocketlabs.com</a></footer>
+</body>
+</html>
