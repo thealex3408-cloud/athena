@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI music generator on your own PC: what it takes | Athena</title>
+<meta name="description" content="What local AI music generation can really do: songs and instrumentals from text, the video memory you need, open models, licences, honest limits.">
+<link rel="canonical" href="https://athena.aegispocketlabs.com/guides/ai-music-generator-on-your-pc/">
+<link rel="alternate" hreflang="en" href="https://athena.aegispocketlabs.com/guides/ai-music-generator-on-your-pc/">
+<link rel="alternate" hreflang="ru" href="https://athena.aegispocketlabs.com/ru/guides/ai-music-generator-on-your-pc/">
+<link rel="alternate" hreflang="es" href="https://athena.aegispocketlabs.com/es/guides/ai-music-generator-on-your-pc/">
+<link rel="alternate" hreflang="de" href="https://athena.aegispocketlabs.com/de/guides/ai-music-generator-on-your-pc/">
+<link rel="alternate" hreflang="fr" href="https://athena.aegispocketlabs.com/fr/guides/ai-music-generator-on-your-pc/">
+<link rel="alternate" hreflang="x-default" href="https://athena.aegispocketlabs.com/guides/ai-music-generator-on-your-pc/">
+<link rel="icon" href="../../favicon.ico" sizes="48x48">
+<link rel="icon" href="../../icon.svg" type="image/svg+xml">
+<link rel="icon" href="../../icon-192.png" type="image/png" sizes="192x192">
+<link rel="apple-touch-icon" href="../../apple-touch-icon.png">
+<meta name="theme-color" content="#0d0d0f">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Athena">
+<meta property="og:title" content="AI music generator on your own PC: what it takes | Athena">
+<meta property="og:description" content="What local AI music generation can really do: songs and instrumentals from text, the video memory you need, open models, licences, honest limits.">
+<meta property="og:url" content="https://athena.aegispocketlabs.com/guides/ai-music-generator-on-your-pc/">
+<meta property="og:image" content="https://athena.aegispocketlabs.com/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="../../fonts/onest-latin.woff2" as="font" type="font/woff2" crossorigin>
+<style>@font-face{font-family:"Onest";font-style:normal;font-weight:400 700;font-display:swap;src:url(../../fonts/onest-cyrillic-ext.woff2) format("woff2");unicode-range:U+0460-052F,U+1C80-1C8A,U+20B4,U+2DE0-2DFF,U+A640-A69F,U+FE2E-FE2F}@font-face{font-family:"Onest";font-style:normal;font-weight:400 700;font-display:swap;src:url(../../fonts/onest-cyrillic.woff2) format("woff2");unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}@font-face{font-family:"Onest";font-style:normal;font-weight:400 700;font-display:swap;src:url(../../fonts/onest-latin-ext.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF}@font-face{font-family:"Onest";font-style:normal;font-weight:400 700;font-display:swap;src:url(../../fonts/onest-latin.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}</style>
+<script type="application/ld+json">[{"@context":"https://schema.org","@type":"Article","headline":"AI music generator on your own PC: what it takes","description":"What local AI music generation can really do: songs and instrumentals from text, the video memory you need, open models, licences, honest limits.","dateModified":"2026-12-23","mainEntityOfPage":"https://athena.aegispocketlabs.com/guides/ai-music-generator-on-your-pc/","inLanguage":"en","image":"https://athena.aegispocketlabs.com/og.png","author":{"@type":"Organization","name":"Aegis Pocket Labs","url":"https://athena.aegispocketlabs.com/"},"publisher":{"@type":"Organization","name":"Aegis Pocket Labs","logo":{"@type":"ImageObject","url":"https://athena.aegispocketlabs.com/icon-512.png"}}},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Athena","item":"https://athena.aegispocketlabs.com/"},{"@type":"ListItem","position":2,"name":"Guides","item":"https://athena.aegispocketlabs.com/guides/"},{"@type":"ListItem","position":3,"name":"AI music generator on your own PC: what it takes","item":"https://athena.aegispocketlabs.com/guides/ai-music-generator-on-your-pc/"}]}]</script>
+<style>
+:root{color-scheme:dark;--bg:#0d0d0f;--bg2:#121214;--card:#161618;--line:#27272c;--ink:#f3f1ee;--mute:#a9a6a1;--dim:#908d88;--ember:#f29a5c;--gold:#ffd9a8;--deep:#d9653a;--ok:#8fd49a}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.7 Onest,"Segoe UI",system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+a{color:var(--gold);text-underline-offset:3px}
+a:focus-visible{outline:2px solid var(--gold);outline-offset:3px;border-radius:4px}
+img,svg{max-width:100%}
+
+/* the same bar as on the main page */
+nav{position:sticky;top:0;z-index:20;background:#0d0d0fd1;background:color-mix(in srgb,var(--bg) 82%,transparent);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border-bottom:1px solid #1e1e22}
+nav .in{display:flex;align-items:center;gap:24px;height:64px;padding-inline:max(5vw,16px);max-width:calc(1180px + 10vw);margin-inline:auto}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;font-weight:700;font-size:18px;letter-spacing:-.01em;color:var(--ink)}
+.logo svg{width:30px;height:30px}
+.links{display:flex;gap:24px;margin-left:auto;font-size:15px}
+.links a{text-decoration:none;color:var(--mute)}.links a:hover,.links a[aria-current]{color:var(--ink)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;height:50px;padding:0 24px;border-radius:12px;text-decoration:none;font:600 16px Onest,"Segoe UI",sans-serif;white-space:nowrap;transition:transform .15s,filter .15s}
+.btn:active{transform:scale(.98)}
+.buy{background:linear-gradient(180deg,#f7a86e,#e8824a);color:#1d0f07;box-shadow:0 1px 0 #ffffff55 inset,0 10px 30px -12px #f29a5c}
+.buy:hover{filter:brightness(1.07)}
+.ghost{background:#ffffff0a;color:var(--ink);border:1px solid var(--line)}.ghost:hover{background:#ffffff12}
+nav .buy{height:40px;padding:0 16px;font-size:15px;flex:none}
+@media(max-width:720px){.links{display:none}nav .buy{margin-left:auto}}
+
+/* the head of the article: a warm glow behind the title, like the main page's first screen */
+.hero{position:relative;padding:clamp(40px,6vw,76px) max(5vw,16px) clamp(28px,4vw,44px);overflow:hidden;border-bottom:1px solid #1a1a1e}
+.hero::before{content:"";position:absolute;inset:-40% -10% auto;height:520px;background:radial-gradient(60% 60% at 50% 40%,#f29a5c26,#f29a5c0a 45%,transparent 70%);pointer-events:none}
+.hero .in{position:relative;max-width:860px;margin-inline:auto}
+.crumbs{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:14px;color:var(--dim);margin-bottom:18px}
+.crumbs a{color:var(--mute);text-decoration:none}.crumbs a:hover{color:var(--ink)}
+.tag{display:inline-block;font-size:12.5px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--ember);border:1px solid #f29a5c40;background:#f29a5c12;border-radius:99px;padding:4px 12px;margin-bottom:16px}
+h1{font-size:clamp(30px,4.4vw,48px);line-height:1.12;letter-spacing:-.02em;font-weight:600;margin:0 0 16px}
+.byline{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;color:var(--dim);font-size:14.5px}
+.byline svg{width:22px;height:22px;flex:none}
+.byline span{display:inline-flex;align-items:center;gap:8px}
+
+.wrap{max-width:calc(860px + 2 * max(5vw,16px));margin-inline:auto;padding:clamp(26px,4vw,44px) max(5vw,16px) 80px}
+/* what is on the page */
+.toc{border:1px solid var(--line);background:var(--bg2);border-radius:16px;padding:16px 20px;margin-bottom:34px}
+.toc b{display:block;font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--dim);margin-bottom:8px}
+.toc ol{margin:0;padding-left:22px;columns:2;column-gap:32px;font-size:15.5px}
+.toc li{margin:3px 0;break-inside:avoid;color:var(--dim)}
+.toc a{color:var(--mute);text-decoration:none}.toc a:hover{color:var(--gold)}
+@media(max-width:640px){.toc ol{columns:1}}
+
+article h2{font-size:clamp(23px,2.6vw,29px);line-height:1.25;letter-spacing:-.015em;font-weight:600;margin:52px 0 12px;padding-top:6px}
+article h2::before{content:"";display:block;width:44px;height:3px;border-radius:3px;background:linear-gradient(90deg,var(--ember),var(--gold));margin-bottom:16px}
+article h3{font-size:19px;line-height:1.35;font-weight:600;margin:28px 0 6px;color:var(--ink)}
+article p,article li{color:#d6d3ce}
+article p{margin:12px 0}
+article li{margin:7px 0}
+article li::marker{color:var(--ember)}
+article b{color:var(--ink);font-weight:600}
+.lead{font-size:clamp(18px,1.7vw,20.5px);line-height:1.6;color:#e9e6e1;margin-top:0}
+ul,ol{padding-left:24px}
+code{background:#1c1c20;border:1px solid #2a2a30;border-radius:7px;padding:2px 7px;font:14.5px Consolas,"Cascadia Mono",monospace;color:#ffe2bd;white-space:nowrap}
+.card{border:1px solid #3a2a1e;background:linear-gradient(180deg,#1b1613,#151414);border-radius:16px;padding:18px 22px;margin:22px 0;position:relative}
+.card::before{content:"";position:absolute;left:0;top:18px;bottom:18px;width:3px;border-radius:3px;background:linear-gradient(180deg,var(--gold),var(--deep))}
+.card p{margin:4px 0}
+.tw{overflow-x:auto;margin:20px 0;border:1px solid var(--line);border-radius:16px;background:var(--bg2)}
+table{border-collapse:collapse;width:100%;font-size:15.5px;min-width:560px}
+th,td{padding:12px 14px;text-align:left;vertical-align:top;color:#d6d3ce;border-bottom:1px solid #1f1f24}
+tr:last-child td{border-bottom:0}
+thead th{background:#18181b;color:var(--ink);font-weight:600;font-size:14.5px;border-bottom:1px solid var(--line);position:sticky;top:0}
+tbody td:first-child{color:var(--ink);font-weight:500}
+tbody tr:hover td{background:#ffffff05}
+td.y{color:var(--ok);font-weight:500}td.n{color:var(--dim)}
+/* the column of the product this site is about */
+table.cmp th:last-child,table.cmp td:last-child{background:#f29a5c0d;border-left:1px solid #f29a5c33}
+table.cmp thead th:last-child{color:var(--gold)}
+
+/* the offer at the end */
+.cta{display:grid;grid-template-columns:1.05fr .95fr;gap:0;border:1px solid #4a3220;background:linear-gradient(135deg,#221812,#15130f 60%);border-radius:22px;margin:56px 0 0;overflow:hidden;box-shadow:0 30px 80px -50px #f29a5c}
+.cta .t{padding:28px 30px}
+.cta h2{margin:0 0 10px;font-size:25px;line-height:1.25;letter-spacing:-.015em;font-weight:600}
+.cta h2::before{content:none}
+.cta p{color:#d6d3ce;margin:0 0 6px;font-size:16px}
+.cta ul{list-style:none;padding:0;margin:14px 0 20px;display:grid;gap:7px;font-size:15.5px;color:#d6d3ce}
+.cta li{display:flex;gap:9px;align-items:flex-start}
+.cta li svg{width:18px;height:18px;flex:none;margin-top:5px;color:var(--ok)}
+.cta .row{display:flex;flex-wrap:wrap;gap:10px}
+.cta .pic{position:relative;min-height:240px;border-left:1px solid #3a281b;background:#0f0f11}
+.cta .pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:left top}
+@media(max-width:760px){.cta{grid-template-columns:1fr}.cta .pic{min-height:210px;border-left:0;border-top:1px solid #3a281b}}
+
+.more{margin-top:46px}
+.more>b{display:block;font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--dim);margin-bottom:12px}
+.more .g{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}
+.more a{display:block;border:1px solid var(--line);background:var(--card);border-radius:14px;padding:14px 16px;text-decoration:none;color:var(--ink);font-weight:500;line-height:1.4;transition:border-color .15s,transform .15s}
+.more a:hover{border-color:#f29a5c66;transform:translateY(-2px)}
+.more a small{display:block;color:var(--dim);font-weight:400;font-size:14px;margin-top:4px}
+footer{border-top:1px solid #1a1a1e;margin-top:60px;padding:26px max(5vw,16px) 40px;color:var(--dim);font-size:14.5px;text-align:center}
+footer a{color:var(--mute)}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFD9A8"/><stop offset=".55" stop-color="#F29A5C"/><stop offset="1" stop-color="#D9653A"/></linearGradient>
+<radialGradient id="c"><stop offset="0" stop-color="#FFF6E8"/><stop offset=".45" stop-color="#FFC98A"/><stop offset="1" stop-color="#F08A4B" stop-opacity="0"/></radialGradient>
+<linearGradient id="o" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#F29A5C" stop-opacity="0"/><stop offset=".5" stop-color="#FFD9A8"/><stop offset="1" stop-color="#F29A5C" stop-opacity="0"/></linearGradient>
+<symbol id="mark" viewBox="0 0 100 100"><path d="M14 46 A 38 38 0 0 1 86 46" fill="none" stroke="url(#o)" stroke-width="3.2" stroke-linecap="round"/><path d="M27 80 L50 30 L73 80" fill="none" stroke="url(#g)" stroke-width="8.5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="50" cy="62" r="15" fill="url(#c)"/><circle cx="50" cy="62" r="5.2" fill="#FFF6E8"/></symbol>
+<symbol id="ok" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+</defs></svg>
+
+<nav>
+  <div class="in">
+    <a class="logo" href="../../" aria-label="Athena"><svg><use href="#mark"/></svg>Athena</a>
+    <div class="links">
+      <a href="../../#features">Features</a>
+      <a href="../../#devices">Your PC</a>
+      <a href="../../#price">Price</a>
+      <a href="../" aria-current="page">Guides</a>
+    </div>
+    <a class="btn buy" href="../../#buy">Get Athena</a>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="in">
+    <div class="crumbs"><a href="../../">Athena</a><span>/</span><a href="../">Guides</a></div>
+    <span class="tag">How-to</span>
+    <h1>AI music generator on your own PC: what it takes</h1>
+    <div class="byline"><span><svg><use href="#mark"/></svg>Aegis Pocket Labs, the maker of Athena</span><span>Updated 2026-12-23</span><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>5 min read</span></div>
+  </div>
+</header>
+
+<div class="wrap">
+<div class="toc" role="navigation" aria-label="On this page"><b>On this page</b><ol><li><a href="#what-local-music-generation-can-do-today">What local music generation can do today</a></li><li><a href="#hardware-by-video-memory">Hardware by video memory</a></li><li><a href="#the-tools-comfyui-and-open-music-models">The tools: ComfyUI and open music models</a></li><li><a href="#tips-for-prompts">Tips for prompts</a></li><li><a href="#honest-limits">Honest limits</a></li><li><a href="#rights-and-licences">Rights and licences</a></li><li><a href="#the-short-way-athena">The short way: Athena</a></li></ol></div>
+<article>
+<p class="lead">Open music models can run on a home PC, and they are lighter than you might expect: a mid-range graphics card makes a song in a minute or two. The results are uneven — sometimes surprisingly good, sometimes plainly wrong. This page explains what is realistic, what hardware it takes, and where the limits are. The model names are a December 2026 snapshot.</p>
+
+<h2 id="what-local-music-generation-can-do-today">What local music generation can do today</h2>
+<ul>
+<li><b>Instrumentals from a description.</b> You name a genre, a mood and instruments, and get a track. This is the most reliable use.</li>
+<li><b>Songs with vocals.</b> Some models take lyrics and sing them, in a number of languages. It works, but it is hit and miss: one attempt sounds like a demo recording, the next swallows half the words.</li>
+<li><b>Short clips and sound effects.</b> A loop, a jingle, rain on a window, a door closing.</li>
+<li><b>Length.</b> From a few seconds up to a few minutes per piece, depending on the model.</li>
+<li><b>Speed.</b> Usually a minute or two per track on a suitable graphics card. Far quicker than <a href="../ai-video-generator-on-your-pc/">video</a>.</li>
+</ul>
+<p>What you get is a finished audio file, not a project. You cannot open it and move one note or turn the drums down. If something is wrong, you change the description and generate again.</p>
+
+<h2 id="hardware-by-video-memory">Hardware by video memory</h2>
+<p>Music is the least demanding of the three kinds of generation. A card that struggles with video is usually fine here.</p>
+<div class="tw"><table>
+<thead><tr><th>Video memory</th><th>What is realistic</th></tr></thead>
+<tbody>
+<tr><td>No graphics card</td><td>Only the smallest instrumental models, slowly. Song models are not practical.</td></tr>
+<tr><td>4–6 GB</td><td>The lighter song models. Full songs are possible; allow a few minutes each.</td></tr>
+<tr><td>8 GB</td><td>The comfortable tier: current song models in compressed form, a track in a minute or two.</td></tr>
+<tr><td>12 GB and more</td><td>The larger versions of the same models, which follow the description and the lyrics more closely.</td></tr>
+</tbody></table></div>
+<p>Two more things matter:</p>
+<ul>
+<li><b>Ordinary memory.</b> 8 GB is the floor; 16 GB is comfortable. The largest versions want 24 GB or more.</li>
+<li><b>Disk space.</b> A music model with its text encoder takes roughly 6–19 GB, much less than a video model.</li>
+</ul>
+<p>How to choose a card is covered in our guide on <a href="../graphics-card-for-local-ai/">graphics cards for local AI</a>.</p>
+
+<h2 id="the-tools-comfyui-and-open-music-models">The tools: ComfyUI and open music models</h2>
+<p>The usual program is ComfyUI, the same one used for <a href="../ai-image-generator-on-your-pc/">pictures</a> and video. It works with diagrams of connected blocks; each music model needs its own files and a matching diagram. The open model families worth knowing:</p>
+<ul>
+<li><b>ACE-Step.</b> Makes whole songs: vocals from your lyrics in many languages, or instrumentals, up to several minutes long. It comes in lighter and larger versions and runs in ComfyUI. This is the family to start with if you want songs.</li>
+<li><b>Stable Audio Open.</b> Made for short clips, loops and sound effects of under a minute, not for full songs. It also runs in ComfyUI.</li>
+<li><b>MusicGen.</b> An older model from Meta for short instrumental pieces. It is small, which is why it runs even on modest hardware. It is usually run with Meta's own code, not in ComfyUI.</li>
+</ul>
+<p>By hand the route is: install the ComfyUI build for your card, download the model's files into the right folders (the model, a text encoder, a decoder), load the diagram the authors publish, fill in the style and the lyrics, and run it. Expect an hour or two the first time.</p>
+
+<h2 id="tips-for-prompts">Tips for prompts</h2>
+<p>A song model usually takes two things: a style description and, for a song, the lyrics.</p>
+<ul>
+<li><b>Write the style as short tags.</b> Genre, mood, instruments, type of voice, production: "synthwave, dreamy, female vocals, analog synths". Most models follow English tags best, whatever language the lyrics are in.</li>
+<li><b>Name the instruments.</b> "Acoustic guitar, upright bass, brushed drums" gives more control than "jazz".</li>
+<li><b>Set tempo and key if the model accepts them.</b> 90 beats per minute and 140 are different songs.</li>
+<li><b>Mark the song's sections.</b> Put [Verse], [Chorus], [Bridge], [Outro] on their own lines in the lyrics. The model uses them to build the structure.</li>
+<li><b>Keep lines short and singable.</b> Long lines get rushed or cut. Four to eight lines per section is plenty.</li>
+<li><b>Match the lyrics to the length.</b> Two verses and a chorus will not fill four minutes, and six verses will not fit into one.</li>
+<li><b>Leave the lyrics empty for an instrumental.</b> Do not describe the melody in the lyrics field: it may be sung.</li>
+<li><b>Generate several times.</b> The same description gives a different track on each attempt. Pick the best of three or four.</li>
+</ul>
+
+<h2 id="honest-limits">Honest limits</h2>
+<ul>
+<li><b>Vocals.</b> Words get slurred, skipped or invented. English is the most reliable; other languages work with more misses, and accents can be odd.</li>
+<li><b>Sound quality.</b> Often close to a decent demo, not to a studio master. Listen for a thin, slightly metallic top end and blurred cymbals.</li>
+<li><b>Structure.</b> Long tracks can lose the thread: a chorus that never returns, an ending that simply stops.</li>
+<li><b>Control.</b> You steer with words, not notes. You cannot ask for a particular melody, change one bar, or get separate tracks for each instrument.</li>
+<li><b>Sameness.</b> Popular genres come out well; unusual combinations drift back towards something familiar.</li>
+<li><b>Misses.</b> Not every attempt is usable. Luckily each one costs a minute, not half an hour.</li>
+</ul>
+<p>The cloud music services are ahead, most of all in vocals and sound quality. What local gives you is no per-track price, no queue, and tracks that stay on your PC.</p>
+
+<h2 id="rights-and-licences">Rights and licences</h2>
+<p>Three separate questions, and none of them has a universal answer:</p>
+<ul>
+<li><b>The model's licence.</b> Every open model is published under a licence that says what you may do with it and with what it produces. Some allow commercial use, some do not, some set conditions. Read the licence of the exact model and version before you put a track in a paid product, an advertisement or a monetised video.</li>
+<li><b>Other people's rights.</b> Do not ask for a copy of an existing song or for the voice of a real singer. That can break the law whatever tool you used.</li>
+<li><b>Your own rights in the result.</b> Whether music made by a machine is protected by copyright, and who owns it, differs between countries and is still being settled. If it matters for your work, ask a lawyer rather than a web page.</li>
+</ul>
+
+<h2 id="the-short-way-athena">The short way: Athena</h2>
+<p>Athena is a Windows app that installs ComfyUI and a music model that fits your hardware, then makes music from the chat window: you say what you want, the assistant writes the style tags and, unless you gave your own, the lyrics, and the track appears in the conversation. Music needs a graphics card with about 4 GB of video memory and 8 GB of RAM. As of December 2026 it installs ACE Music v1 Flash on NVIDIA cards with 8 GB or more (a download of about 6.4 GB), and ACE-Step 1.5 elsewhere: the XL version on cards with 12 GB and 24 GB of RAM, the lighter Turbo version below that. A piece can be from 10 seconds to 4 minutes long, two minutes by default, with vocals or instrumental, and takes about one to three minutes to make. Athena unloads the chat model while the music model works. The limits above apply to it just the same.</p>
+
+</article>
+
+<section class="cta" aria-label="Athena">
+  <div class="t">
+    <h2>The short way: one installer</h2>
+    <p>Athena sets all of this up for you on Windows and puts it behind one chat window.</p>
+    <ul><li><svg><use href="#ok"/></svg>Checks your hardware and installs models that fit</li><li><svg><use href="#ok"/></svg>Chat, photos, pictures, video, music, voice, documents</li><li><svg><use href="#ok"/></svg>Works offline; no account, nothing leaves your PC</li><li><svg><use href="#ok"/></svg>US$10 once, no subscription</li></ul>
+    <div class="row"><a class="btn buy" href="../../#buy">Get Athena · $10</a><a class="btn ghost" href="../../">See how it works</a></div>
+  </div>
+  <div class="pic"><img src="../../img/app-chat.jpg" alt="Athena answering a question with web search on a Windows PC" width="1200" height="750" loading="lazy"></div>
+</section>
+
+<div class="more">
+<b>More guides</b>
+<div class="g"><a href="../local-ai-coding-assistant/">A local AI coding assistant: private code help on your own PC<small>6 min read</small></a><a href="../run-ai-locally-on-windows/">How to run AI locally on a Windows PC<small>5 min read</small></a><a href="../graphics-card-for-local-ai/">What graphics card do you need for local AI?<small>4 min read</small></a><a href="../">All guides<small>The full list</small></a></div>
+</div>
+</div>
+
+<footer>Questions or a correction? <a href="mailto:support@aegispocketlabs.com">support@aegispocketlabs.com</a> · <a href="../../terms/">Terms, refunds and privacy</a> · <a href="../../">athena.aegispocketlabs.com</a></footer>
+</body>
+</html>
