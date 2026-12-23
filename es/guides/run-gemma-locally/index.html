@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gemma en local: cómo usar Gemma 3 y 4 en tu propio PC | Athena</title>
+<meta name="description" content="Gemma 3 y Gemma 4 de Google en tu PC con Windows: qué tamaño cabe en tu memoria de vídeo, los pasos con Ollama y LM Studio y qué funciona sin tarjeta gráfica.">
+<link rel="canonical" href="https://athena.aegispocketlabs.com/es/guides/run-gemma-locally/">
+<link rel="alternate" hreflang="en" href="https://athena.aegispocketlabs.com/guides/run-gemma-locally/">
+<link rel="alternate" hreflang="ru" href="https://athena.aegispocketlabs.com/ru/guides/run-gemma-locally/">
+<link rel="alternate" hreflang="es" href="https://athena.aegispocketlabs.com/es/guides/run-gemma-locally/">
+<link rel="alternate" hreflang="de" href="https://athena.aegispocketlabs.com/de/guides/run-gemma-locally/">
+<link rel="alternate" hreflang="fr" href="https://athena.aegispocketlabs.com/fr/guides/run-gemma-locally/">
+<link rel="alternate" hreflang="x-default" href="https://athena.aegispocketlabs.com/guides/run-gemma-locally/">
+<link rel="icon" href="../../../favicon.ico" sizes="48x48">
+<link rel="icon" href="../../../icon.svg" type="image/svg+xml">
+<link rel="icon" href="../../../icon-192.png" type="image/png" sizes="192x192">
+<link rel="apple-touch-icon" href="../../../apple-touch-icon.png">
+<meta name="theme-color" content="#0d0d0f">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Athena">
+<meta property="og:title" content="Gemma en local: cómo usar Gemma 3 y 4 en tu propio PC | Athena">
+<meta property="og:description" content="Gemma 3 y Gemma 4 de Google en tu PC con Windows: qué tamaño cabe en tu memoria de vídeo, los pasos con Ollama y LM Studio y qué funciona sin tarjeta gráfica.">
+<meta property="og:url" content="https://athena.aegispocketlabs.com/es/guides/run-gemma-locally/">
+<meta property="og:image" content="https://athena.aegispocketlabs.com/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="../../../fonts/onest-latin.woff2" as="font" type="font/woff2" crossorigin>
+<style>@font-face{font-family:"Onest";font-style:normal;font-weight:400 700;font-display:swap;src:url(../../../fonts/onest-cyrillic-ext.woff2) format("woff2");unicode-range:U+0460-052F,U+1C80-1C8A,U+20B4,U+2DE0-2DFF,U+A640-A69F,U+FE2E-FE2F}@font-face{font-family:"Onest";font-style:normal;font-weight:400 700;font-display:swap;src:url(../../../fonts/onest-cyrillic.woff2) format("woff2");unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}@font-face{font-family:"Onest";font-style:normal;font-weight:400 700;font-display:swap;src:url(../../../fonts/onest-latin-ext.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF}@font-face{font-family:"Onest";font-style:normal;font-weight:400 700;font-display:swap;src:url(../../../fonts/onest-latin.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}</style>
+<script type="application/ld+json">[{"@context":"https://schema.org","@type":"Article","headline":"Cómo usar Gemma de Google en tu propio PC","description":"Gemma 3 y Gemma 4 de Google en tu PC con Windows: qué tamaño cabe en tu memoria de vídeo, los pasos con Ollama y LM Studio y qué funciona sin tarjeta gráfica.","dateModified":"2026-12-23","mainEntityOfPage":"https://athena.aegispocketlabs.com/es/guides/run-gemma-locally/","inLanguage":"es","image":"https://athena.aegispocketlabs.com/og.png","author":{"@type":"Organization","name":"Aegis Pocket Labs","url":"https://athena.aegispocketlabs.com/"},"publisher":{"@type":"Organization","name":"Aegis Pocket Labs","logo":{"@type":"ImageObject","url":"https://athena.aegispocketlabs.com/icon-512.png"}}},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Athena","item":"https://athena.aegispocketlabs.com/es/"},{"@type":"ListItem","position":2,"name":"Guías","item":"https://athena.aegispocketlabs.com/es/guides/"},{"@type":"ListItem","position":3,"name":"Cómo usar Gemma de Google en tu propio PC","item":"https://athena.aegispocketlabs.com/es/guides/run-gemma-locally/"}]}]</script>
+<style>
+:root{color-scheme:dark;--bg:#0d0d0f;--bg2:#121214;--card:#161618;--line:#27272c;--ink:#f3f1ee;--mute:#a9a6a1;--dim:#908d88;--ember:#f29a5c;--gold:#ffd9a8;--deep:#d9653a;--ok:#8fd49a}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.7 Onest,"Segoe UI",system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+a{color:var(--gold);text-underline-offset:3px}
+a:focus-visible{outline:2px solid var(--gold);outline-offset:3px;border-radius:4px}
+img,svg{max-width:100%}
+
+/* the same bar as on the main page */
+nav{position:sticky;top:0;z-index:20;background:#0d0d0fd1;background:color-mix(in srgb,var(--bg) 82%,transparent);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border-bottom:1px solid #1e1e22}
+nav .in{display:flex;align-items:center;gap:24px;height:64px;padding-inline:max(5vw,16px);max-width:calc(1180px + 10vw);margin-inline:auto}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;font-weight:700;font-size:18px;letter-spacing:-.01em;color:var(--ink)}
+.logo svg{width:30px;height:30px}
+.links{display:flex;gap:24px;margin-left:auto;font-size:15px}
+.links a{text-decoration:none;color:var(--mute)}.links a:hover,.links a[aria-current]{color:var(--ink)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;height:50px;padding:0 24px;border-radius:12px;text-decoration:none;font:600 16px Onest,"Segoe UI",sans-serif;white-space:nowrap;transition:transform .15s,filter .15s}
+.btn:active{transform:scale(.98)}
+.buy{background:linear-gradient(180deg,#f7a86e,#e8824a);color:#1d0f07;box-shadow:0 1px 0 #ffffff55 inset,0 10px 30px -12px #f29a5c}
+.buy:hover{filter:brightness(1.07)}
+.ghost{background:#ffffff0a;color:var(--ink);border:1px solid var(--line)}.ghost:hover{background:#ffffff12}
+nav .buy{height:40px;padding:0 16px;font-size:15px;flex:none}
+@media(max-width:720px){.links{display:none}nav .buy{margin-left:auto}}
+
+/* the head of the article: a warm glow behind the title, like the main page's first screen */
+.hero{position:relative;padding:clamp(40px,6vw,76px) max(5vw,16px) clamp(28px,4vw,44px);overflow:hidden;border-bottom:1px solid #1a1a1e}
+.hero::before{content:"";position:absolute;inset:-40% -10% auto;height:520px;background:radial-gradient(60% 60% at 50% 40%,#f29a5c26,#f29a5c0a 45%,transparent 70%);pointer-events:none}
+.hero .in{position:relative;max-width:860px;margin-inline:auto}
+.crumbs{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:14px;color:var(--dim);margin-bottom:18px}
+.crumbs a{color:var(--mute);text-decoration:none}.crumbs a:hover{color:var(--ink)}
+.tag{display:inline-block;font-size:12.5px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--ember);border:1px solid #f29a5c40;background:#f29a5c12;border-radius:99px;padding:4px 12px;margin-bottom:16px}
+h1{font-size:clamp(30px,4.4vw,48px);line-height:1.12;letter-spacing:-.02em;font-weight:600;margin:0 0 16px}
+.byline{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;color:var(--dim);font-size:14.5px}
+.byline svg{width:22px;height:22px;flex:none}
+.byline span{display:inline-flex;align-items:center;gap:8px}
+
+.wrap{max-width:calc(860px + 2 * max(5vw,16px));margin-inline:auto;padding:clamp(26px,4vw,44px) max(5vw,16px) 80px}
+/* what is on the page */
+.toc{border:1px solid var(--line);background:var(--bg2);border-radius:16px;padding:16px 20px;margin-bottom:34px}
+.toc b{display:block;font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--dim);margin-bottom:8px}
+.toc ol{margin:0;padding-left:22px;columns:2;column-gap:32px;font-size:15.5px}
+.toc li{margin:3px 0;break-inside:avoid;color:var(--dim)}
+.toc a{color:var(--mute);text-decoration:none}.toc a:hover{color:var(--gold)}
+@media(max-width:640px){.toc ol{columns:1}}
+
+article h2{font-size:clamp(23px,2.6vw,29px);line-height:1.25;letter-spacing:-.015em;font-weight:600;margin:52px 0 12px;padding-top:6px}
+article h2::before{content:"";display:block;width:44px;height:3px;border-radius:3px;background:linear-gradient(90deg,var(--ember),var(--gold));margin-bottom:16px}
+article h3{font-size:19px;line-height:1.35;font-weight:600;margin:28px 0 6px;color:var(--ink)}
+article p,article li{color:#d6d3ce}
+article p{margin:12px 0}
+article li{margin:7px 0}
+article li::marker{color:var(--ember)}
+article b{color:var(--ink);font-weight:600}
+.lead{font-size:clamp(18px,1.7vw,20.5px);line-height:1.6;color:#e9e6e1;margin-top:0}
+ul,ol{padding-left:24px}
+code{background:#1c1c20;border:1px solid #2a2a30;border-radius:7px;padding:2px 7px;font:14.5px Consolas,"Cascadia Mono",monospace;color:#ffe2bd;white-space:nowrap}
+.card{border:1px solid #3a2a1e;background:linear-gradient(180deg,#1b1613,#151414);border-radius:16px;padding:18px 22px;margin:22px 0;position:relative}
+.card::before{content:"";position:absolute;left:0;top:18px;bottom:18px;width:3px;border-radius:3px;background:linear-gradient(180deg,var(--gold),var(--deep))}
+.card p{margin:4px 0}
+.tw{overflow-x:auto;margin:20px 0;border:1px solid var(--line);border-radius:16px;background:var(--bg2)}
+table{border-collapse:collapse;width:100%;font-size:15.5px;min-width:560px}
+th,td{padding:12px 14px;text-align:left;vertical-align:top;color:#d6d3ce;border-bottom:1px solid #1f1f24}
+tr:last-child td{border-bottom:0}
+thead th{background:#18181b;color:var(--ink);font-weight:600;font-size:14.5px;border-bottom:1px solid var(--line);position:sticky;top:0}
+tbody td:first-child{color:var(--ink);font-weight:500}
+tbody tr:hover td{background:#ffffff05}
+td.y{color:var(--ok);font-weight:500}td.n{color:var(--dim)}
+/* the column of the product this site is about */
+table.cmp th:last-child,table.cmp td:last-child{background:#f29a5c0d;border-left:1px solid #f29a5c33}
+table.cmp thead th:last-child{color:var(--gold)}
+
+/* the offer at the end */
+.cta{display:grid;grid-template-columns:1.05fr .95fr;gap:0;border:1px solid #4a3220;background:linear-gradient(135deg,#221812,#15130f 60%);border-radius:22px;margin:56px 0 0;overflow:hidden;box-shadow:0 30px 80px -50px #f29a5c}
+.cta .t{padding:28px 30px}
+.cta h2{margin:0 0 10px;font-size:25px;line-height:1.25;letter-spacing:-.015em;font-weight:600}
+.cta h2::before{content:none}
+.cta p{color:#d6d3ce;margin:0 0 6px;font-size:16px}
+.cta ul{list-style:none;padding:0;margin:14px 0 20px;display:grid;gap:7px;font-size:15.5px;color:#d6d3ce}
+.cta li{display:flex;gap:9px;align-items:flex-start}
+.cta li svg{width:18px;height:18px;flex:none;margin-top:5px;color:var(--ok)}
+.cta .row{display:flex;flex-wrap:wrap;gap:10px}
+.cta .pic{position:relative;min-height:240px;border-left:1px solid #3a281b;background:#0f0f11}
+.cta .pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:left top}
+@media(max-width:760px){.cta{grid-template-columns:1fr}.cta .pic{min-height:210px;border-left:0;border-top:1px solid #3a281b}}
+
+.more{margin-top:46px}
+.more>b{display:block;font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--dim);margin-bottom:12px}
+.more .g{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}
+.more a{display:block;border:1px solid var(--line);background:var(--card);border-radius:14px;padding:14px 16px;text-decoration:none;color:var(--ink);font-weight:500;line-height:1.4;transition:border-color .15s,transform .15s}
+.more a:hover{border-color:#f29a5c66;transform:translateY(-2px)}
+.more a small{display:block;color:var(--dim);font-weight:400;font-size:14px;margin-top:4px}
+footer{border-top:1px solid #1a1a1e;margin-top:60px;padding:26px max(5vw,16px) 40px;color:var(--dim);font-size:14.5px;text-align:center}
+footer a{color:var(--mute)}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFD9A8"/><stop offset=".55" stop-color="#F29A5C"/><stop offset="1" stop-color="#D9653A"/></linearGradient>
+<radialGradient id="c"><stop offset="0" stop-color="#FFF6E8"/><stop offset=".45" stop-color="#FFC98A"/><stop offset="1" stop-color="#F08A4B" stop-opacity="0"/></radialGradient>
+<linearGradient id="o" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#F29A5C" stop-opacity="0"/><stop offset=".5" stop-color="#FFD9A8"/><stop offset="1" stop-color="#F29A5C" stop-opacity="0"/></linearGradient>
+<symbol id="mark" viewBox="0 0 100 100"><path d="M14 46 A 38 38 0 0 1 86 46" fill="none" stroke="url(#o)" stroke-width="3.2" stroke-linecap="round"/><path d="M27 80 L50 30 L73 80" fill="none" stroke="url(#g)" stroke-width="8.5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="50" cy="62" r="15" fill="url(#c)"/><circle cx="50" cy="62" r="5.2" fill="#FFF6E8"/></symbol>
+<symbol id="ok" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+</defs></svg>
+
+<nav>
+  <div class="in">
+    <a class="logo" href="../../" aria-label="Athena"><svg><use href="#mark"/></svg>Athena</a>
+    <div class="links">
+      <a href="../../#features">Funciones</a>
+      <a href="../../#devices">Tu PC</a>
+      <a href="../../#price">Precio</a>
+      <a href="../" aria-current="page">Guías</a>
+    </div>
+    <a class="btn buy" href="../../#buy">Comprar Athena</a>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="in">
+    <div class="crumbs"><a href="../../">Athena</a><span>/</span><a href="../">Guías</a></div>
+    <span class="tag">Guía práctica</span>
+    <h1>Cómo usar Gemma de Google en tu propio PC</h1>
+    <div class="byline"><span><svg><use href="#mark"/></svg>Aegis Pocket Labs, creadores de Athena</span><span>Actualizado 2026-12-23</span><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>7 min de lectura</span></div>
+  </div>
+</header>
+
+<div class="wrap">
+<div class="toc" role="navigation" aria-label="En esta página"><b>En esta página</b><ol><li><a href="#qu-es-gemma">Qué es Gemma</a></li><li><a href="#qu-versiones-y-tama-os-de-gemma-existen">Qué versiones y tamaños de Gemma existen</a></li><li><a href="#cu-nta-memoria-de-v-deo-necesita-cada-gemma">Cuánta memoria de vídeo necesita cada Gemma</a></li><li><a href="#c-mo-usar-gemma-con-ollama">Cómo usar Gemma con Ollama</a></li><li><a href="#c-mo-usar-gemma-en-lm-studio">Cómo usar Gemma en LM Studio</a></li><li><a href="#puedo-usar-gemma-sin-tarjeta-gr-fica">¿Puedo usar Gemma sin tarjeta gráfica?</a></li><li><a href="#qu-velocidad-y-qu-calidad-da-gemma">Qué velocidad y qué calidad da Gemma</a></li><li><a href="#problemas-habituales">Problemas habituales</a></li><li><a href="#gemma-es-gratis-la-licencia">¿Gemma es gratis? La licencia</a></li><li><a href="#el-camino-corto-athena">El camino corto: Athena</a></li></ol></div>
+<article>
+<p class="lead">Gemma es la familia de modelos abiertos de Google: sus archivos están publicados, así que funcionan en tu propio ordenador y no en los servidores de Google. Hay tamaños para casi cualquier PC, y la mayoría, además de leer texto, puede mirar imágenes. Aquí verás cuál cabe en tu equipo, cómo ponerlo en marcha y qué puedes esperar.</p>
+
+<div class="card"><p><b>La respuesta corta.</b> Elige el tamaño según tu memoria de vídeo: Gemma 3 · 4B para 6 GB, un modelo 12B para 12 GB, Gemma 3 · 27B o Gemma 4 · 26B para 24 GB. Instala Ollama, ejecuta un comando y a chatear. Los tamaños y nombres de esta página son una foto de diciembre de 2026.</p></div>
+
+<h2 id="qu-es-gemma">Qué es Gemma</h2>
+<p>Gemma es un modelo de lenguaje de uso general: redacta, resume, traduce, explica y responde preguntas. Google lo construye a partir de la misma investigación que sus modelos Gemini en la nube, pero Gemma es mucho más pequeño, hecho para funcionar en una sola tarjeta gráfica o incluso en un portátil.</p>
+<p>Dos cosas lo distinguen de otras familias abiertas. Está entrenado con un abanico muy amplio de idiomas —Google habla de más de 140 para Gemma 3—, así que es una opción razonable si no escribes en inglés; en español es cuidado y fluido incluso en los tamaños pequeños. Y a partir del tamaño 4B acepta imágenes: puedes darle una foto, una captura de pantalla o una página escaneada y preguntarle por ella.</p>
+
+<h2 id="qu-versiones-y-tama-os-de-gemma-existen">Qué versiones y tamaños de Gemma existen</h2>
+<p>En la biblioteca de Ollama conviene conocer hoy dos generaciones:</p>
+<ul>
+<li><b>Gemma 3</b>: tamaños 270M, 1B, 4B, 12B y 27B. Los dos más pequeños solo leen texto; 4B, 12B y 27B leen texto e imágenes. Está muy probado y lo admiten todos los programas.</li>
+<li><b>Gemma 4</b>: la generación más nueva, en tamaños E2B, E4B, 12B, 26B y 31B. Todos leen imágenes, y la biblioteca indica que la familia puede usar herramientas y razonar antes de responder. Los tamaños «E» están hechos para dispositivos pequeños; sus archivos son más grandes de lo que sugiere el nombre.</li>
+</ul>
+<p>Existe también <b>Gemma 3n</b>, una línea hecha para portátiles, tabletas y móviles, y varios parientes especializados (para traducción, medicina, código). Para un PC doméstico, empieza por Gemma 3 o Gemma 4 a secas.</p>
+
+<h2 id="cu-nta-memoria-de-v-deo-necesita-cada-gemma">Cuánta memoria de vídeo necesita cada Gemma</h2>
+<p>Un modelo responde rápido solo cuando cabe entero en la memoria de vídeo, con 1–2 GB libres para la conversación. Los tamaños de abajo son las descargas estándar de la biblioteca de Ollama.</p>
+<div class="tw"><table>
+<thead><tr><th>Versión</th><th>Tamaño del archivo</th><th>Memoria de vídeo</th><th>Qué puedes esperar</th></tr></thead>
+<tbody>
+<tr><td>Gemma 3 · 270M</td><td>Unos 0,3 GB</td><td>Cualquiera, o ninguna</td><td>Solo texto; un juguete para clasificar y etiquetar cosas sencillas, no para conversar</td></tr>
+<tr><td>Gemma 3 · 1B</td><td>Unos 0,8 GB</td><td>Cualquiera, o ninguna</td><td>Solo texto; respuestas cortas en un PC modesto</td></tr>
+<tr><td>Gemma 3 · 4B</td><td>3,4 GB</td><td>6 GB (4 GB va justo)</td><td>Chat del día a día y fotos; el más pequeño que vale la pena usar</td></tr>
+<tr><td>Gemma 3 · 12B</td><td>8,2 GB</td><td>12 GB</td><td>La opción sensata para casa: buena redacción en muchos idiomas</td></tr>
+<tr><td>Gemma 3 · 27B</td><td>17 GB</td><td>24 GB</td><td>El Gemma 3 más fuerte; no cabe entero en una tarjeta de 16 GB</td></tr>
+<tr><td>Gemma 4 · E2B</td><td>Desde unos 4,6 GB</td><td>8 GB</td><td>Pequeño y rápido, con imágenes</td></tr>
+<tr><td>Gemma 4 · E4B</td><td>Desde unos 6,6 GB</td><td>12 GB (8 GB va justo)</td><td>Un paso más para el uso diario</td></tr>
+<tr><td>Gemma 4 · 12B</td><td>Unos 8 GB</td><td>12 GB</td><td>La alternativa más nueva a Gemma 3 · 12B</td></tr>
+<tr><td>Gemma 4 · 26B</td><td>16–19 GB</td><td>24 GB</td><td>Grande y capaz; para una tarjeta de consumo de gama alta</td></tr>
+<tr><td>Gemma 4 · 31B</td><td>19–20 GB</td><td>24 GB, muy justo</td><td>El más grande; queda poco sitio para una conversación larga</td></tr>
+</tbody></table></div>
+<p>Los archivos de Gemma 4 vienen en varias versiones, y por eso algunos tamaños se dan como intervalo; antes de descargar, mira la cifra exacta en la página del modelo en la biblioteca de Ollama. Para saber cuánta memoria de vídeo tienes, abre el Administrador de tareas → Rendimiento → GPU y mira la memoria dedicada. Cómo sale el tamaño del archivo a partir de los parámetros y la compresión lo explicamos en <a href="../ai-model-parameters-quantization/">parámetros y cuantización</a>, y cómo quedan otras familias con cada cantidad de memoria, en <a href="../best-local-ai-models-by-vram/">los mejores modelos locales según la memoria de vídeo</a>.</p>
+
+<h2 id="c-mo-usar-gemma-con-ollama">Cómo usar Gemma con Ollama</h2>
+<ol>
+<li><b>Instala Ollama.</b> Descárgalo para Windows desde la web oficial y ejecuta el instalador. Funciona en segundo plano y añade el comando <code>ollama</code>.</li>
+<li><b>Descarga el modelo.</b> Abre una terminal y escribe <code>ollama pull gemma3:12b</code>. Cambia la etiqueta por la que quepa en tu tarjeta: <code>gemma3:4b</code>, <code>gemma3:27b</code> o, para la generación más nueva, <code>gemma4:e4b</code>, <code>gemma4:12b</code>, <code>gemma4:26b</code>.</li>
+<li><b>Ejecútalo.</b> Escribe <code>ollama run gemma3:12b</code> y haz una pregunta.</li>
+<li><b>Enséñale una imagen.</b> Pon en tu mensaje la ruta completa de un archivo de imagen, por ejemplo <code>What is in this photo? C:\Users\you\Pictures\cat.jpg</code>. Funciona con los tamaños que aceptan imágenes.</li>
+</ol>
+<p>Gemma 3 tiene además versiones «QAT», como <code>gemma3:12b-it-qat</code>: Google las entrenó para que pierdan menos calidad al comprimirse. Son un poco más grandes que los archivos estándar, y vale la pena probarlas si tienes sitio.</p>
+<p>Con eso ya tienes un chat en la terminal. Una ventana con historial de chats, documentos y voz es otro trabajo; el camino completo está en <a href="../run-ai-locally-on-windows/">cómo usar IA local en tu PC con Windows</a>.</p>
+
+<h2 id="c-mo-usar-gemma-en-lm-studio">Cómo usar Gemma en LM Studio</h2>
+<ol>
+<li><b>Instala LM Studio</b> desde su web oficial y ábrelo.</li>
+<li><b>Busca el modelo.</b> Abre el buscador de modelos, escribe «gemma» y elige un tamaño. LM Studio muestra el tamaño del archivo de cada versión y avisa cuando alguna es demasiado grande para tu PC.</li>
+<li><b>Descárgalo y cárgalo,</b> y abre el chat. Con un tamaño que acepte imágenes puedes adjuntar una imagen a tu mensaje.</li>
+</ol>
+<p>Los modelos son los mismos; la diferencia es una ventana con botones en lugar de una terminal. Comparamos los dos programas en <a href="../ollama-vs-lm-studio/">Ollama vs LM Studio</a>.</p>
+
+<h2 id="puedo-usar-gemma-sin-tarjeta-gr-fica">¿Puedo usar Gemma sin tarjeta gráfica?</h2>
+<p>Sí. Sin tarjeta gráfica, el modelo funciona con el procesador y la memoria normal. Gemma 3 · 1B responde a un ritmo cómodo en casi cualquier PC moderno; Gemma 3 · 4B escribe unas pocas palabras por segundo y necesita 8 GB de memoria normal, mejor 16 GB. Los tamaños mayores arrancan, pero van demasiado lentos para usarlos a gusto. Más sobre esto en <a href="../local-ai-on-laptop-without-gpu/">IA local en un portátil sin tarjeta gráfica</a>.</p>
+
+<h2 id="qu-velocidad-y-qu-calidad-da-gemma">Qué velocidad y qué calidad da Gemma</h2>
+<ul>
+<li><b>Velocidad.</b> Cuando el modelo cabe en tu memoria de vídeo, el texto aparece más rápido de lo que puedes leer. Cuando parte de él pasa a la memoria normal, sigue funcionando, pero varias veces más lento.</li>
+<li><b>Calidad.</b> Un modelo 12B se defiende bien con cartas, resúmenes, traducciones y explicaciones. Sabe menos que los grandes modelos en la nube, pierde antes el hilo en las tareas largas y puede soltar un dato falso con toda seguridad. La clase de 26–31B reduce esa distancia, pero no la elimina.</li>
+<li><b>Imágenes.</b> Describe bien una foto, lee el texto de una captura de pantalla y explica un gráfico. Donde falla es en la letra pequeña, la escritura a mano y al contar muchos objetos.</li>
+<li><b>Documentos largos.</b> Sobre el papel, los Gemma más grandes aceptan un contexto muy largo, pero cada página de más ocupa memoria además de la del modelo, y Ollama arranca por defecto con una ventana mucho más corta.</li>
+</ul>
+<p>Si estás eligiendo entre familias, mira también <a href="../run-llama-locally/">cómo usar Llama en local</a> y <a href="../run-qwen-locally/">cómo usar Qwen en local</a>.</p>
+
+<h2 id="problemas-habituales">Problemas habituales</h2>
+<ul>
+<li><b>La respuesta va a paso de tortuga.</b> El modelo solo cabe en parte en la memoria de vídeo. Cierra el juego o el navegador con muchas pestañas —también ocupan memoria de vídeo— o baja un tamaño.</li>
+<li><b>No hace caso de la imagen.</b> Gemma 3 · 270M y 1B solo leen texto. Usa 4B o uno mayor, y comprueba que la ruta del archivo esté completa y sea correcta.</li>
+<li><b>«Model not found» o un error al arrancar.</b> Una generación nueva necesita un Ollama reciente. Actualiza Ollama y comprueba la etiqueta exacta en la página del modelo.</li>
+<li><b>Olvida el principio de un chat largo.</b> La ventana de contexto está llena. Abre un chat nuevo para cada tema nuevo.</li>
+<li><b>La descarga se detiene.</b> Ejecuta otra vez el mismo comando <code>pull</code>; continúa desde donde se quedó.</li>
+</ul>
+<p>Hay más casos en <a href="../local-ai-troubleshooting/">los problemas más comunes de la IA local y cómo solucionarlos</a>.</p>
+
+<h2 id="gemma-es-gratis-la-licencia">¿Gemma es gratis? La licencia</h2>
+<p>Descargar y usar Gemma no cuesta nada. Pero aquí «abierto» no siempre significa una licencia de código abierto estándar. Gemma 3 se publica con las condiciones de uso propias de Google (Gemma Terms of Use), que incluyen una lista de usos prohibidos; las condiciones pueden cambiar de una generación a otra. Para un uso particular rara vez importa. Antes de integrar Gemma en un producto o en un servicio de pago, lee la licencia que aparece en la página del modelo y la versión exactos.</p>
+
+<h2 id="el-camino-corto-athena">El camino corto: Athena</h2>
+<p>Athena es una aplicación para Windows ($10 una sola vez) que instala Ollama y los modelos por ti y los reúne en una sola ventana de chat. Un aviso honesto: la lista de modelos de Athena está hecha con otras familias de las mismas clases de tamaño —que también entienden fotos—, así que Gemma no es lo que instala. Durante la instalación, Athena lee tu memoria de vídeo y marca qué modelos irán bien o lentos en tu PC. Si quieres Gemma en concreto, sigue los pasos de arriba con Ollama o LM Studio.</p>
+
+</article>
+
+<section class="cta" aria-label="Athena">
+  <div class="t">
+    <h2>El camino corto: un solo instalador</h2>
+    <p>Athena lo configura todo por ti en Windows y lo reúne en una sola ventana de chat.</p>
+    <ul><li><svg><use href="#ok"/></svg>Revisa tu equipo e instala los modelos que le van bien</li><li><svg><use href="#ok"/></svg>Chat, fotos, imágenes, vídeo, música, voz, documentos</li><li><svg><use href="#ok"/></svg>Funciona sin internet; sin cuenta, nada sale de tu PC</li><li><svg><use href="#ok"/></svg>$10 una vez, sin suscripción</li></ul>
+    <div class="row"><a class="btn buy" href="../../#buy">Comprar Athena · $10</a><a class="btn ghost" href="../../">Mira cómo funciona</a></div>
+  </div>
+  <div class="pic"><img src="../../../img/app-chat.jpg" alt="Athena responde a una pregunta con búsqueda web en un PC con Windows" width="1200" height="750" loading="lazy"></div>
+</section>
+
+<div class="more">
+<b>Más guías</b>
+<div class="g"><a href="../offline-speech-to-text-and-voice-ai/">Voz a texto sin conexión e IA de voz en tu propio PC<small>7 min de lectura</small></a><a href="../run-ai-locally-on-windows/">Cómo usar IA local en tu PC con Windows<small>5 min de lectura</small></a><a href="../graphics-card-for-local-ai/">¿Qué tarjeta gráfica necesitas para la IA local?<small>4 min de lectura</small></a><a href="../">Todas las guías<small>La lista completa</small></a></div>
+</div>
+</div>
+
+<footer>¿Dudas o has visto un error? <a href="mailto:support@aegispocketlabs.com">support@aegispocketlabs.com</a> · <a href="../../../terms/">Condiciones, reembolsos y privacidad</a> · <a href="../../">athena.aegispocketlabs.com</a></footer>
+</body>
+</html>
