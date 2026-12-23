@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Llama en local: cómo usar Llama en tu PC con Windows | Athena</title>
+<meta name="description" content="Llama de Meta en tu PC con Windows: qué versión cabe en tu memoria de vídeo, los pasos con Ollama y LM Studio, velocidad, licencia y problemas habituales.">
+<link rel="canonical" href="https://athena.aegispocketlabs.com/es/guides/run-llama-locally/">
+<link rel="alternate" hreflang="en" href="https://athena.aegispocketlabs.com/guides/run-llama-locally/">
+<link rel="alternate" hreflang="ru" href="https://athena.aegispocketlabs.com/ru/guides/run-llama-locally/">
+<link rel="alternate" hreflang="es" href="https://athena.aegispocketlabs.com/es/guides/run-llama-locally/">
+<link rel="alternate" hreflang="de" href="https://athena.aegispocketlabs.com/de/guides/run-llama-locally/">
+<link rel="alternate" hreflang="fr" href="https://athena.aegispocketlabs.com/fr/guides/run-llama-locally/">
+<link rel="alternate" hreflang="x-default" href="https://athena.aegispocketlabs.com/guides/run-llama-locally/">
+<link rel="icon" href="../../../favicon.ico" sizes="48x48">
+<link rel="icon" href="../../../icon.svg" type="image/svg+xml">
+<link rel="icon" href="../../../icon-192.png" type="image/png" sizes="192x192">
+<link rel="apple-touch-icon" href="../../../apple-touch-icon.png">
+<meta name="theme-color" content="#0d0d0f">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Athena">
+<meta property="og:title" content="Llama en local: cómo usar Llama en tu PC con Windows | Athena">
+<meta property="og:description" content="Llama de Meta en tu PC con Windows: qué versión cabe en tu memoria de vídeo, los pasos con Ollama y LM Studio, velocidad, licencia y problemas habituales.">
+<meta property="og:url" content="https://athena.aegispocketlabs.com/es/guides/run-llama-locally/">
+<meta property="og:image" content="https://athena.aegispocketlabs.com/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="../../../fonts/onest-latin.woff2" as="font" type="font/woff2" crossorigin>
+<style>@font-face{font-family:"Onest";font-style:normal;font-weight:400 700;font-display:swap;src:url(../../../fonts/onest-cyrillic-ext.woff2) format("woff2");unicode-range:U+0460-052F,U+1C80-1C8A,U+20B4,U+2DE0-2DFF,U+A640-A69F,U+FE2E-FE2F}@font-face{font-family:"Onest";font-style:normal;font-weight:400 700;font-display:swap;src:url(../../../fonts/onest-cyrillic.woff2) format("woff2");unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}@font-face{font-family:"Onest";font-style:normal;font-weight:400 700;font-display:swap;src:url(../../../fonts/onest-latin-ext.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF}@font-face{font-family:"Onest";font-style:normal;font-weight:400 700;font-display:swap;src:url(../../../fonts/onest-latin.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}</style>
+<script type="application/ld+json">[{"@context":"https://schema.org","@type":"Article","headline":"Cómo usar Llama en tu propio PC","description":"Llama de Meta en tu PC con Windows: qué versión cabe en tu memoria de vídeo, los pasos con Ollama y LM Studio, velocidad, licencia y problemas habituales.","dateModified":"2026-12-23","mainEntityOfPage":"https://athena.aegispocketlabs.com/es/guides/run-llama-locally/","inLanguage":"es","image":"https://athena.aegispocketlabs.com/og.png","author":{"@type":"Organization","name":"Aegis Pocket Labs","url":"https://athena.aegispocketlabs.com/"},"publisher":{"@type":"Organization","name":"Aegis Pocket Labs","logo":{"@type":"ImageObject","url":"https://athena.aegispocketlabs.com/icon-512.png"}}},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Athena","item":"https://athena.aegispocketlabs.com/es/"},{"@type":"ListItem","position":2,"name":"Guías","item":"https://athena.aegispocketlabs.com/es/guides/"},{"@type":"ListItem","position":3,"name":"Cómo usar Llama en tu propio PC","item":"https://athena.aegispocketlabs.com/es/guides/run-llama-locally/"}]}]</script>
+<style>
+:root{color-scheme:dark;--bg:#0d0d0f;--bg2:#121214;--card:#161618;--line:#27272c;--ink:#f3f1ee;--mute:#a9a6a1;--dim:#908d88;--ember:#f29a5c;--gold:#ffd9a8;--deep:#d9653a;--ok:#8fd49a}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.7 Onest,"Segoe UI",system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+a{color:var(--gold);text-underline-offset:3px}
+a:focus-visible{outline:2px solid var(--gold);outline-offset:3px;border-radius:4px}
+img,svg{max-width:100%}
+
+/* the same bar as on the main page */
+nav{position:sticky;top:0;z-index:20;background:#0d0d0fd1;background:color-mix(in srgb,var(--bg) 82%,transparent);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border-bottom:1px solid #1e1e22}
+nav .in{display:flex;align-items:center;gap:24px;height:64px;padding-inline:max(5vw,16px);max-width:calc(1180px + 10vw);margin-inline:auto}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;font-weight:700;font-size:18px;letter-spacing:-.01em;color:var(--ink)}
+.logo svg{width:30px;height:30px}
+.links{display:flex;gap:24px;margin-left:auto;font-size:15px}
+.links a{text-decoration:none;color:var(--mute)}.links a:hover,.links a[aria-current]{color:var(--ink)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;height:50px;padding:0 24px;border-radius:12px;text-decoration:none;font:600 16px Onest,"Segoe UI",sans-serif;white-space:nowrap;transition:transform .15s,filter .15s}
+.btn:active{transform:scale(.98)}
+.buy{background:linear-gradient(180deg,#f7a86e,#e8824a);color:#1d0f07;box-shadow:0 1px 0 #ffffff55 inset,0 10px 30px -12px #f29a5c}
+.buy:hover{filter:brightness(1.07)}
+.ghost{background:#ffffff0a;color:var(--ink);border:1px solid var(--line)}.ghost:hover{background:#ffffff12}
+nav .buy{height:40px;padding:0 16px;font-size:15px;flex:none}
+@media(max-width:720px){.links{display:none}nav .buy{margin-left:auto}}
+
+/* the head of the article: a warm glow behind the title, like the main page's first screen */
+.hero{position:relative;padding:clamp(40px,6vw,76px) max(5vw,16px) clamp(28px,4vw,44px);overflow:hidden;border-bottom:1px solid #1a1a1e}
+.hero::before{content:"";position:absolute;inset:-40% -10% auto;height:520px;background:radial-gradient(60% 60% at 50% 40%,#f29a5c26,#f29a5c0a 45%,transparent 70%);pointer-events:none}
+.hero .in{position:relative;max-width:860px;margin-inline:auto}
+.crumbs{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:14px;color:var(--dim);margin-bottom:18px}
+.crumbs a{color:var(--mute);text-decoration:none}.crumbs a:hover{color:var(--ink)}
+.tag{display:inline-block;font-size:12.5px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--ember);border:1px solid #f29a5c40;background:#f29a5c12;border-radius:99px;padding:4px 12px;margin-bottom:16px}
+h1{font-size:clamp(30px,4.4vw,48px);line-height:1.12;letter-spacing:-.02em;font-weight:600;margin:0 0 16px}
+.byline{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;color:var(--dim);font-size:14.5px}
+.byline svg{width:22px;height:22px;flex:none}
+.byline span{display:inline-flex;align-items:center;gap:8px}
+
+.wrap{max-width:calc(860px + 2 * max(5vw,16px));margin-inline:auto;padding:clamp(26px,4vw,44px) max(5vw,16px) 80px}
+/* what is on the page */
+.toc{border:1px solid var(--line);background:var(--bg2);border-radius:16px;padding:16px 20px;margin-bottom:34px}
+.toc b{display:block;font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--dim);margin-bottom:8px}
+.toc ol{margin:0;padding-left:22px;columns:2;column-gap:32px;font-size:15.5px}
+.toc li{margin:3px 0;break-inside:avoid;color:var(--dim)}
+.toc a{color:var(--mute);text-decoration:none}.toc a:hover{color:var(--gold)}
+@media(max-width:640px){.toc ol{columns:1}}
+
+article h2{font-size:clamp(23px,2.6vw,29px);line-height:1.25;letter-spacing:-.015em;font-weight:600;margin:52px 0 12px;padding-top:6px}
+article h2::before{content:"";display:block;width:44px;height:3px;border-radius:3px;background:linear-gradient(90deg,var(--ember),var(--gold));margin-bottom:16px}
+article h3{font-size:19px;line-height:1.35;font-weight:600;margin:28px 0 6px;color:var(--ink)}
+article p,article li{color:#d6d3ce}
+article p{margin:12px 0}
+article li{margin:7px 0}
+article li::marker{color:var(--ember)}
+article b{color:var(--ink);font-weight:600}
+.lead{font-size:clamp(18px,1.7vw,20.5px);line-height:1.6;color:#e9e6e1;margin-top:0}
+ul,ol{padding-left:24px}
+code{background:#1c1c20;border:1px solid #2a2a30;border-radius:7px;padding:2px 7px;font:14.5px Consolas,"Cascadia Mono",monospace;color:#ffe2bd;white-space:nowrap}
+.card{border:1px solid #3a2a1e;background:linear-gradient(180deg,#1b1613,#151414);border-radius:16px;padding:18px 22px;margin:22px 0;position:relative}
+.card::before{content:"";position:absolute;left:0;top:18px;bottom:18px;width:3px;border-radius:3px;background:linear-gradient(180deg,var(--gold),var(--deep))}
+.card p{margin:4px 0}
+.tw{overflow-x:auto;margin:20px 0;border:1px solid var(--line);border-radius:16px;background:var(--bg2)}
+table{border-collapse:collapse;width:100%;font-size:15.5px;min-width:560px}
+th,td{padding:12px 14px;text-align:left;vertical-align:top;color:#d6d3ce;border-bottom:1px solid #1f1f24}
+tr:last-child td{border-bottom:0}
+thead th{background:#18181b;color:var(--ink);font-weight:600;font-size:14.5px;border-bottom:1px solid var(--line);position:sticky;top:0}
+tbody td:first-child{color:var(--ink);font-weight:500}
+tbody tr:hover td{background:#ffffff05}
+td.y{color:var(--ok);font-weight:500}td.n{color:var(--dim)}
+/* the column of the product this site is about */
+table.cmp th:last-child,table.cmp td:last-child{background:#f29a5c0d;border-left:1px solid #f29a5c33}
+table.cmp thead th:last-child{color:var(--gold)}
+
+/* the offer at the end */
+.cta{display:grid;grid-template-columns:1.05fr .95fr;gap:0;border:1px solid #4a3220;background:linear-gradient(135deg,#221812,#15130f 60%);border-radius:22px;margin:56px 0 0;overflow:hidden;box-shadow:0 30px 80px -50px #f29a5c}
+.cta .t{padding:28px 30px}
+.cta h2{margin:0 0 10px;font-size:25px;line-height:1.25;letter-spacing:-.015em;font-weight:600}
+.cta h2::before{content:none}
+.cta p{color:#d6d3ce;margin:0 0 6px;font-size:16px}
+.cta ul{list-style:none;padding:0;margin:14px 0 20px;display:grid;gap:7px;font-size:15.5px;color:#d6d3ce}
+.cta li{display:flex;gap:9px;align-items:flex-start}
+.cta li svg{width:18px;height:18px;flex:none;margin-top:5px;color:var(--ok)}
+.cta .row{display:flex;flex-wrap:wrap;gap:10px}
+.cta .pic{position:relative;min-height:240px;border-left:1px solid #3a281b;background:#0f0f11}
+.cta .pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:left top}
+@media(max-width:760px){.cta{grid-template-columns:1fr}.cta .pic{min-height:210px;border-left:0;border-top:1px solid #3a281b}}
+
+.more{margin-top:46px}
+.more>b{display:block;font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--dim);margin-bottom:12px}
+.more .g{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}
+.more a{display:block;border:1px solid var(--line);background:var(--card);border-radius:14px;padding:14px 16px;text-decoration:none;color:var(--ink);font-weight:500;line-height:1.4;transition:border-color .15s,transform .15s}
+.more a:hover{border-color:#f29a5c66;transform:translateY(-2px)}
+.more a small{display:block;color:var(--dim);font-weight:400;font-size:14px;margin-top:4px}
+footer{border-top:1px solid #1a1a1e;margin-top:60px;padding:26px max(5vw,16px) 40px;color:var(--dim);font-size:14.5px;text-align:center}
+footer a{color:var(--mute)}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFD9A8"/><stop offset=".55" stop-color="#F29A5C"/><stop offset="1" stop-color="#D9653A"/></linearGradient>
+<radialGradient id="c"><stop offset="0" stop-color="#FFF6E8"/><stop offset=".45" stop-color="#FFC98A"/><stop offset="1" stop-color="#F08A4B" stop-opacity="0"/></radialGradient>
+<linearGradient id="o" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#F29A5C" stop-opacity="0"/><stop offset=".5" stop-color="#FFD9A8"/><stop offset="1" stop-color="#F29A5C" stop-opacity="0"/></linearGradient>
+<symbol id="mark" viewBox="0 0 100 100"><path d="M14 46 A 38 38 0 0 1 86 46" fill="none" stroke="url(#o)" stroke-width="3.2" stroke-linecap="round"/><path d="M27 80 L50 30 L73 80" fill="none" stroke="url(#g)" stroke-width="8.5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="50" cy="62" r="15" fill="url(#c)"/><circle cx="50" cy="62" r="5.2" fill="#FFF6E8"/></symbol>
+<symbol id="ok" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+</defs></svg>
+
+<nav>
+  <div class="in">
+    <a class="logo" href="../../" aria-label="Athena"><svg><use href="#mark"/></svg>Athena</a>
+    <div class="links">
+      <a href="../../#features">Funciones</a>
+      <a href="../../#devices">Tu PC</a>
+      <a href="../../#price">Precio</a>
+      <a href="../" aria-current="page">Guías</a>
+    </div>
+    <a class="btn buy" href="../../#buy">Comprar Athena</a>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="in">
+    <div class="crumbs"><a href="../../">Athena</a><span>/</span><a href="../">Guías</a></div>
+    <span class="tag">Guía práctica</span>
+    <h1>Cómo usar Llama en tu propio PC</h1>
+    <div class="byline"><span><svg><use href="#mark"/></svg>Aegis Pocket Labs, creadores de Athena</span><span>Actualizado 2026-12-23</span><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>7 min de lectura</span></div>
+  </div>
+</header>
+
+<div class="wrap">
+<div class="toc" role="navigation" aria-label="En esta página"><b>En esta página</b><ol><li><a href="#qu-modelos-llama-existen">Qué modelos Llama existen</a></li><li><a href="#qu-llama-para-cada-tarjeta-gr-fica">Qué Llama para cada tarjeta gráfica</a></li><li><a href="#c-mo-usar-llama-con-ollama">Cómo usar Llama con Ollama</a></li><li><a href="#c-mo-usar-llama-con-lm-studio">Cómo usar Llama con LM Studio</a></li><li><a href="#puedo-usar-llama-sin-tarjeta-gr-fica">¿Puedo usar Llama sin tarjeta gráfica?</a></li><li><a href="#qu-velocidad-da-llama-en-un-pc-dom-stico">¿Qué velocidad da Llama en un PC doméstico?</a></li><li><a href="#qu-se-le-da-bien-a-llama-y-d-nde-flojea">Qué se le da bien a Llama y dónde flojea</a></li><li><a href="#llama-es-gratis-la-licencia">¿Llama es gratis? La licencia</a></li><li><a href="#problemas-habituales">Problemas habituales</a></li><li><a href="#el-camino-corto-athena">El camino corto: Athena</a></li></ol></div>
+<article>
+<p class="lead">Llama es la familia de modelos de lenguaje de Meta. Sus archivos están publicados, así que puede funcionar en tu propio ordenador y no en servidores ajenos. La familia es grande y tiene saltos extraños: modelos diminutos, uno mediano y, de golpe, tamaños de estación de trabajo. Aquí verás qué Llama cabe en un PC doméstico, cómo ponerlo en marcha y qué puedes esperar.</p>
+
+<div class="card"><p><b>La respuesta corta.</b> Sin tarjeta gráfica o con hasta 4 GB de memoria de vídeo: Llama 3.2 · 3B. Con 8 GB: Llama 3.1 · 8B. Con 12 GB y fotos: Llama 3.2 Vision · 11B. Los modelos 70B y Llama 4 necesitan 48 GB o más. Instala Ollama, ejecuta un comando y a chatear. Los tamaños y nombres de esta página son una foto de diciembre de 2026.</p></div>
+
+<h2 id="qu-modelos-llama-existen">Qué modelos Llama existen</h2>
+<p>Meta ha publicado varias generaciones, y las que caben en un equipo normal siguen siendo las más antiguas.</p>
+<ul>
+<li><b>Llama 3.1</b>: 8B, 70B y 405B. El 8B es el clásico modelo que «funciona en casi cualquier PC para juegos».</li>
+<li><b>Llama 3.2</b>: modelos de texto pequeños, 1B y 3B, pensados para portátiles y equipos modestos, más los modelos <b>Vision</b>, 11B y 90B, que van aparte y pueden mirar una imagen.</li>
+<li><b>Llama 3.3</b>: un único modelo 70B que, según la biblioteca de Ollama, rinde cerca del 3.1 · 405B, mucho más grande.</li>
+<li><b>Llama 4</b>: lo más nuevo, Scout y Maverick. Los dos entienden imágenes, y los dos están hechos de muchas partes especializadas, de las que solo unos 17.000 millones de parámetros trabajan en cada palabra. Eso los hace rápidos para su tamaño, pero el archivo entero tiene que caber en la memoria, y los archivos son enormes.</li>
+</ul>
+<p>Qué significan la «B» y el tamaño del archivo lo explicamos en nuestra guía sobre <a href="../ai-model-parameters-quantization/">parámetros y cuantización</a>.</p>
+
+<h2 id="qu-llama-para-cada-tarjeta-gr-fica">Qué Llama para cada tarjeta gráfica</h2>
+<p>Un modelo responde rápido solo cuando cabe entero en la memoria de vídeo, con 1–2 GB libres para la conversación. Los tamaños de abajo son las descargas por defecto de la biblioteca de Ollama.</p>
+<div class="tw"><table>
+<thead><tr><th>Modelo</th><th>Nombre en Ollama</th><th>Tamaño del archivo</th><th>Memoria de vídeo</th><th>Qué puedes esperar</th></tr></thead>
+<tbody>
+<tr><td>Llama 3.2 · 1B</td><td><code>llama3.2:1b</code></td><td>1,3 GB</td><td>Cualquiera, o ninguna</td><td>Muy rápido; solo respuestas cortas y reescrituras sencillas</td></tr>
+<tr><td>Llama 3.2 · 3B</td><td><code>llama3.2:3b</code></td><td>2,0 GB</td><td>4 GB, o ninguna</td><td>La opción sensata para un portátil sin tarjeta gráfica</td></tr>
+<tr><td>Llama 3.1 · 8B</td><td><code>llama3.1:8b</code></td><td>4,9 GB</td><td>8 GB (6 GB va justo)</td><td>Un asistente sólido para el día a día en inglés</td></tr>
+<tr><td>Llama 3.2 Vision · 11B</td><td><code>llama3.2-vision:11b</code></td><td>7,8 GB</td><td>12 GB</td><td>Chat y, además, preguntas sobre una foto o una captura de pantalla</td></tr>
+<tr><td>Llama 3.3 · 70B</td><td><code>llama3.3:70b</code></td><td>43 GB</td><td>48 GB o más</td><td>Estaciones de trabajo y equipos con varias tarjetas</td></tr>
+<tr><td>Llama 4 Scout</td><td><code>llama4:16x17b</code></td><td>67 GB</td><td>Memoria de estación de trabajo</td><td>No es para un PC doméstico corriente</td></tr>
+<tr><td>Llama 4 Maverick, Llama 3.1 · 405B</td><td>—</td><td>Unos 245 GB</td><td>Hardware de servidor</td><td>No es para un PC doméstico</td></tr>
+</tbody></table></div>
+<p>Fíjate en el hueco: entre 11B y 70B no hay ningún Llama. Si tienes una tarjeta de 16 o 24 GB, los modelos 8B y 11B dejan la mayor parte sin usar, y el 70B no cabe. En esas tarjetas, un modelo de 14–35B de otra familia aprovecha mejor el equipo: mira <a href="../run-qwen-locally/">cómo usar Qwen en local</a>, <a href="../run-gemma-locally/">cómo usar Gemma en local</a> y la selección de <a href="../best-local-ai-models-by-vram/">los mejores modelos locales según la memoria de vídeo</a>.</p>
+<p>Para saber cuánta memoria de vídeo tienes, abre el Administrador de tareas → Rendimiento → GPU y mira la memoria dedicada.</p>
+
+<h2 id="c-mo-usar-llama-con-ollama">Cómo usar Llama con Ollama</h2>
+<ol>
+<li><b>Instala Ollama.</b> Descárgalo para Windows desde la web oficial y ejecuta el instalador. Funciona en segundo plano y añade el comando <code>ollama</code>.</li>
+<li><b>Descarga el modelo.</b> Abre una terminal y escribe <code>ollama pull llama3.1:8b</code>. Cambia el nombre por el de la tabla que quepa en tu tarjeta, por ejemplo <code>llama3.2:3b</code>. La descarga ocupa lo que indica la tabla.</li>
+<li><b>Ejecútalo.</b> Escribe <code>ollama run llama3.1:8b</code> y haz una pregunta. Para enseñarle una imagen al modelo Vision, pon en tu mensaje la ruta del archivo de imagen.</li>
+</ol>
+<p>Con eso ya tienes un chat en la terminal. Una ventana con historial de chats, documentos y voz es otro trabajo; el camino completo está en <a href="../run-ai-locally-on-windows/">cómo usar IA local en tu PC con Windows</a>.</p>
+
+<h2 id="c-mo-usar-llama-con-lm-studio">Cómo usar Llama con LM Studio</h2>
+<ol>
+<li><b>Instala LM Studio</b> desde su web oficial. Es un programa gratuito con una ventana normal; no hace falta terminal.</li>
+<li><b>Busca el modelo.</b> Abre el buscador de modelos, escribe <code>llama 3.1 8b</code> y mira la lista de versiones. LM Studio marca cuáles caben en tu equipo. Elige una versión Q4, salvo que sepas que quieres otra.</li>
+<li><b>Cárgalo y chatea.</b> Cuando termine la descarga, elige el modelo en la parte superior de la ventana de chat y escribe tu pregunta.</li>
+</ol>
+<p>Los dos programas ejecutan los mismos archivos de modelo a una velocidad parecida; la diferencia está en cómo se trabaja con ellos. La comparativa está en <a href="../ollama-vs-lm-studio/">Ollama vs LM Studio</a>.</p>
+
+<h2 id="puedo-usar-llama-sin-tarjeta-gr-fica">¿Puedo usar Llama sin tarjeta gráfica?</h2>
+<p>Sí, los pequeños. Llama 3.2 · 1B y 3B se hicieron para eso. En un procesador reciente con 8 GB de memoria normal, el modelo 3B escribe unas pocas palabras por segundo: más despacio de lo que lees, pero sirve para preguntas, resúmenes y textos cortos. El modelo 8B también arranca sin tarjeta gráfica si tienes 16 GB de memoria, pero cuenta con una o dos palabras por segundo y un ventilador ruidoso.</p>
+<p>Cualquier cosa más grande solo con el procesador es un ejercicio de paciencia. Más sobre esto en <a href="../local-ai-on-laptop-without-gpu/">IA local en un portátil sin tarjeta gráfica</a>.</p>
+
+<h2 id="qu-velocidad-da-llama-en-un-pc-dom-stico">¿Qué velocidad da Llama en un PC doméstico?</h2>
+<ul>
+<li><b>Cabe en la memoria de vídeo:</b> el texto aparece más rápido de lo que puedes leer. Un modelo 8B en una tarjeta de 8 GB está en este grupo.</li>
+<li><b>Cabe solo en parte:</b> el resto se ejecuta en el procesador, y la velocidad cae varias veces. Es lo que pasa con el modelo Vision 11B en una tarjeta de 8 GB.</li>
+<li><b>Solo procesador:</b> desde unas pocas palabras por segundo con el 3B hasta ir a paso de tortuga con cualquier modelo grande.</li>
+</ul>
+
+<h2 id="qu-se-le-da-bien-a-llama-y-d-nde-flojea">Qué se le da bien a Llama y dónde flojea</h2>
+<ul>
+<li><b>Lo bueno:</b> un inglés natural, preguntas del día a día, resúmenes, reescritura, código sencillo. El modelo 8B es uno de los modelos locales más usados, así que casi todos los programas que trabajan con IA local lo admiten.</li>
+<li><b>La edad:</b> los tamaños que caben en un PC doméstico son de las generaciones 3.1 y 3.2. Familias más nuevas del mismo tamaño suelen responder mejor.</li>
+<li><b>Los idiomas:</b> Meta da una lista limitada de idiomas con soporte oficial; para Llama 4 son alemán, árabe, español, francés, hindi, indonesio, inglés, italiano, portugués, tagalo, tailandés y vietnamita. Los modelos también responden en otros idiomas, pero con menos fiabilidad. En español, Llama entiende bien y escribe de forma algo seca, y en los tamaños pequeños rinde claramente menos que en inglés.</li>
+<li><b>Sin modo de razonamiento:</b> Llama responde de inmediato. Para problemas de varios pasos va mejor un modelo de razonamiento: mira <a href="../run-deepseek-locally/">cómo usar DeepSeek en local</a>.</li>
+</ul>
+
+<h2 id="llama-es-gratis-la-licencia">¿Llama es gratis? La licencia</h2>
+<p>Descargar y usar Llama no cuesta nada, pero no es código abierto en sentido estricto. Cada generación sale con su propia Llama Community License y una política de uso aceptable. En resumen: se permiten el uso personal y el comercial, hay normas sobre aquello para lo que el modelo no se puede usar, y las empresas muy grandes necesitan un acuerdo aparte con Meta. Las licencias de los modelos que entienden imágenes han incluido además una restricción para personas y empresas con sede en la Unión Europea. Si piensas montar un producto sobre Llama, lee el texto de la licencia de la versión exacta: las condiciones cambian de una generación a otra.</p>
+
+<h2 id="problemas-habituales">Problemas habituales</h2>
+<ul>
+<li><b>La respuesta va a paso de tortuga.</b> El modelo solo cabe en parte en la memoria de vídeo. Cierra el juego o el navegador con muchas pestañas —también ocupan memoria de vídeo— o baja un tamaño.</li>
+<li><b>«Model not found».</b> El nombre tiene que coincidir exactamente con el de la biblioteca: <code>llama3.1:8b</code>, no <code>llama-3.1</code>. Si dudas, mira la página del modelo en la biblioteca de Ollama.</li>
+<li><b>Olvida el principio de un chat largo.</b> Un modelo solo retiene a la vez una cantidad limitada de texto, y el valor por defecto de Ollama es modesto. Abre un chat nuevo para cada tema nuevo, o sube la longitud del contexto en los ajustes si te sobra memoria.</li>
+<li><b>La descarga se detiene.</b> Ejecuta otra vez el mismo comando <code>pull</code>; continúa desde donde se quedó.</li>
+</ul>
+<p>Hay más casos en <a href="../local-ai-troubleshooting/">los problemas más comunes de la IA local y cómo solucionarlos</a>.</p>
+
+<h2 id="el-camino-corto-athena">El camino corto: Athena</h2>
+<p>Athena es una aplicación para Windows que instala Ollama y los modelos por ti y los reúne en una sola ventana de chat, junto con imágenes, vídeo y música. Durante la instalación lee tu memoria de vídeo y marca qué modelos irán bien y cuáles irán lentos. Un aviso honesto: la lista corta de Athena está hecha con otras familias —las de nuestra <a href="../best-local-ai-models-by-vram/">selección según la memoria de vídeo</a>— y Llama no está en ella. Los modelos de lenguaje de Athena son modelos normales de Ollama, guardados en el almacén del propio Ollama, así que un Llama que descargues con los comandos de arriba queda junto a ellos y sigue funcionando en Ollama como antes. Si lo que quieres es Llama en concreto, te basta con Ollama o LM Studio. Athena es para quien prefiere no elegir: $10 una sola vez, sin suscripción.</p>
+
+</article>
+
+<section class="cta" aria-label="Athena">
+  <div class="t">
+    <h2>El camino corto: un solo instalador</h2>
+    <p>Athena lo configura todo por ti en Windows y lo reúne en una sola ventana de chat.</p>
+    <ul><li><svg><use href="#ok"/></svg>Revisa tu equipo e instala los modelos que le van bien</li><li><svg><use href="#ok"/></svg>Chat, fotos, imágenes, vídeo, música, voz, documentos</li><li><svg><use href="#ok"/></svg>Funciona sin internet; sin cuenta, nada sale de tu PC</li><li><svg><use href="#ok"/></svg>$10 una vez, sin suscripción</li></ul>
+    <div class="row"><a class="btn buy" href="../../#buy">Comprar Athena · $10</a><a class="btn ghost" href="../../">Mira cómo funciona</a></div>
+  </div>
+  <div class="pic"><img src="../../../img/app-chat.jpg" alt="Athena responde a una pregunta con búsqueda web en un PC con Windows" width="1200" height="750" loading="lazy"></div>
+</section>
+
+<div class="more">
+<b>Más guías</b>
+<div class="g"><a href="../run-qwen-locally/">Cómo usar Qwen en tu propio PC<small>8 min de lectura</small></a><a href="../run-gemma-locally/">Cómo usar Gemma de Google en tu propio PC<small>7 min de lectura</small></a><a href="../offline-speech-to-text-and-voice-ai/">Voz a texto sin conexión e IA de voz en tu propio PC<small>7 min de lectura</small></a><a href="../">Todas las guías<small>La lista completa</small></a></div>
+</div>
+</div>
+
+<footer>¿Dudas o has visto un error? <a href="mailto:support@aegispocketlabs.com">support@aegispocketlabs.com</a> · <a href="../../../terms/">Condiciones, reembolsos y privacidad</a> · <a href="../../">athena.aegispocketlabs.com</a></footer>
+</body>
+</html>
