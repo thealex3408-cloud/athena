@@ -1,0 +1,42 @@
+# Athena
+
+> Athena is a private AI assistant for Windows 10/11 made by Aegis Pocket Labs. One installer sets up open language models (through Ollama) and picture, video and music generation (through ComfyUI) behind one chat window. It works offline after setup, needs no account, and costs US$10 once with no subscription.
+
+## Product
+
+- [Athena for Windows](https://athena.aegispocketlabs.com/): what it does, which PCs it runs on, price, how to buy
+- [Terms, refunds and privacy](https://athena.aegispocketlabs.com/terms/)
+
+## Guides
+
+- [How to run AI locally on a Windows PC](https://athena.aegispocketlabs.com/guides/run-ai-locally-on-windows/): What you need to run AI on your own Windows computer: the hardware, the programs, the models, and the steps, by hand or with one installer.
+- [A local alternative to ChatGPT: your own AI chat on a PC, with no subscription](https://athena.aegispocketlabs.com/guides/local-chatgpt-alternative/): A fair comparison of a cloud chat like ChatGPT and an AI chat on your own PC: cost, privacy, quality, speed and limits, plus two ways to set one up.
+- [Best local AI models to run on your PC: text, images, video, music and voice](https://athena.aegispocketlabs.com/guides/top-local-neural-networks/): Which AI models you can install on your own PC and use offline: models for text, images, video, music and speech, and the programs that run them.
+- [The best local AI models for your graphics card: 4, 8, 12, 16 and 24 GB of video memory](https://athena.aegispocketlabs.com/guides/best-local-ai-models-by-vram/): Which open AI models to run on your own PC by the amount of video memory: picks for chat, reasoning and code at 4, 8, 12, 16 and 24 GB, as of December 2026.
+- [How to run DeepSeek on your own PC](https://athena.aegispocketlabs.com/guides/run-deepseek-locally/): DeepSeek R1 on your own Windows PC: which size fits your video memory, the three Ollama steps, what to expect in speed and quality, and common problems.
+- [What graphics card do you need for local AI?](https://athena.aegispocketlabs.com/guides/graphics-card-for-local-ai/): How much video memory local AI needs for chat, pictures, video and music, what works without a graphics card, and what to look at before buying one.
+- [Local AI on a laptop without a graphics card: what really works](https://athena.aegispocketlabs.com/guides/local-ai-on-laptop-without-gpu/): What an ordinary laptop or office PC without a discrete graphics card can do with local AI, how fast it is, and how to get the most out of it.
+- [Ollama vs LM Studio: which one should you choose?](https://athena.aegispocketlabs.com/guides/ollama-vs-lm-studio/): A plain comparison of Ollama and LM Studio for running AI on your own PC: how they differ, what each is best at, and how to decide in a minute.
+- [Athena vs LM Studio: which one fits you?](https://athena.aegispocketlabs.com/guides/athena-vs-lm-studio/): An honest comparison of Athena and LM Studio for local AI on a PC, written by Athena's maker: price, platforms, control, and what each one leaves out.
+- [Athena vs Ollama: do you need more than the engine?](https://athena.aegispocketlabs.com/guides/athena-vs-ollama/): Athena runs on Ollama, so this is not a contest. What Ollama gives you for free, what Athena adds for US$10, and who should simply stay with Ollama.
+- [Local AI apps for Windows compared: LM Studio, Ollama, Jan, Open WebUI, ComfyUI and Athena](https://athena.aegispocketlabs.com/guides/lm-studio-ollama-alternatives/): An honest comparison of the popular ways to run AI on your own PC: what each one does, what it leaves to you, and who it suits.
+- [AI without a subscription: what your own assistant costs, and what you give up](https://athena.aegispocketlabs.com/guides/ai-without-subscription/): A fair comparison of paying monthly for a cloud AI and running one on your own PC: the real costs, what you gain, what you lose, and who should choose which.
+- [How to run an AI image generator on your own PC](https://athena.aegispocketlabs.com/guides/ai-image-generator-on-your-pc/): What you need to make AI pictures on your own Windows computer: the hardware, the programs and models, how to write a good description, and common problems.
+- [AI video generator on your own PC: what it takes](https://athena.aegispocketlabs.com/guides/ai-video-generator-on-your-pc/): What local AI video generation can really do: short clips from text or a picture, the video memory you need, the open models, honest limits and prompt tips.
+- [AI music generator on your own PC: what it takes](https://athena.aegispocketlabs.com/guides/ai-music-generator-on-your-pc/): What local AI music generation can really do: songs and instrumentals from text, the video memory you need, open models, licences, honest limits.
+- [A local AI coding assistant: private code help on your own PC](https://athena.aegispocketlabs.com/guides/local-ai-coding-assistant/): How to get AI help with code without sending it anywhere: which open coder models fit your video memory, the tools, what works well and what does not.
+- [AI for your documents without uploading them to the cloud](https://athena.aegispocketlabs.com/guides/ai-for-documents-without-cloud/): How to use AI on contracts, reports, medical letters and other private documents while they stay on your own computer: what works, what to watch for.
+- [A private AI assistant that works offline: what really stays on your PC](https://athena.aegispocketlabs.com/guides/private-offline-ai-assistant/): How to tell whether an AI assistant is really private: where your text goes, what "offline" means, and how to check it yourself.
+- ["Uncensored" AI models, explained: what they are, why people use them, and where the limits are](https://athena.aegispocketlabs.com/guides/uncensored-local-ai-models/): A plain explanation of so-called uncensored or abliterated AI models: how they are made, what they change, legitimate uses, and what stays your responsibility.
+- [How to read an AI model's name: parameters, quantization and context, explained](https://athena.aegispocketlabs.com/guides/ai-model-parameters-quantization/): What 9B, Q4_K_M, GGUF and 32K context mean, how they decide a model's quality, speed and memory use, and how to pick the right version for your PC.
+- [How AI models are measured: speed, benchmarks, and what the numbers do not tell you](https://athena.aegispocketlabs.com/guides/how-ai-models-are-measured/): What tokens per second, benchmark scores and leaderboards really measure, why they can mislead, and how to judge an AI model yourself in ten minutes.
+- [Local AI not working? The common problems and how to fix them](https://athena.aegispocketlabs.com/guides/local-ai-troubleshooting/): Why a local AI model is slow, runs out of memory, will not load or will not download, and what to do about it on a Windows PC with Ollama, ComfyUI or similar tools.
+
+## Other languages
+
+- [Руководства: нейросети на своём компьютере](https://athena.aegispocketlabs.com/ru/guides/)
+- [Guías: inteligencia artificial en tu propio PC](https://athena.aegispocketlabs.com/es/guides/)
+- [Anleitungen: KI auf dem eigenen PC](https://athena.aegispocketlabs.com/de/guides/)
+- [Guides : l’IA sur ton propre PC](https://athena.aegispocketlabs.com/fr/guides/)
+
+Contact: support@aegispocketlabs.com
