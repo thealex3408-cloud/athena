@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Нейросеть на ноутбуке без видеокарты: что реально работает | Athena</title>
-<meta name="description" content="Что может обычный ноутбук или офисный компьютер без дискретной видеокарты в работе с локальным ИИ, насколько это быстро и как выжать из него максимум.">
+<meta name="description" content="Можно ли запустить ИИ на ноутбуке или ПК без видеокарты? Да: небольшие нейросети на процессоре. Какая модель для 8, 16 и 32 ГБ оперативной памяти.">
 <link rel="canonical" href="https://athena.aegispocketlabs.com/ru/guides/local-ai-on-laptop-without-gpu/">
 <link rel="alternate" hreflang="en" href="https://athena.aegispocketlabs.com/guides/local-ai-on-laptop-without-gpu/">
 <link rel="alternate" hreflang="ru" href="https://athena.aegispocketlabs.com/ru/guides/local-ai-on-laptop-without-gpu/">
@@ -20,13 +20,13 @@
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Athena">
 <meta property="og:title" content="Нейросеть на ноутбуке без видеокарты: что реально работает | Athena">
-<meta property="og:description" content="Что может обычный ноутбук или офисный компьютер без дискретной видеокарты в работе с локальным ИИ, насколько это быстро и как выжать из него максимум.">
+<meta property="og:description" content="Можно ли запустить ИИ на ноутбуке или ПК без видеокарты? Да: небольшие нейросети на процессоре. Какая модель для 8, 16 и 32 ГБ оперативной памяти.">
 <meta property="og:url" content="https://athena.aegispocketlabs.com/ru/guides/local-ai-on-laptop-without-gpu/">
 <meta property="og:image" content="https://athena.aegispocketlabs.com/og.png">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preload" href="../../../fonts/onest-latin.woff2" as="font" type="font/woff2" crossorigin>
 <style>@font-face{font-family:"Onest";font-style:normal;font-weight:400 700;font-display:swap;src:url(../../../fonts/onest-cyrillic-ext.woff2) format("woff2");unicode-range:U+0460-052F,U+1C80-1C8A,U+20B4,U+2DE0-2DFF,U+A640-A69F,U+FE2E-FE2F}@font-face{font-family:"Onest";font-style:normal;font-weight:400 700;font-display:swap;src:url(../../../fonts/onest-cyrillic.woff2) format("woff2");unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}@font-face{font-family:"Onest";font-style:normal;font-weight:400 700;font-display:swap;src:url(../../../fonts/onest-latin-ext.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF}@font-face{font-family:"Onest";font-style:normal;font-weight:400 700;font-display:swap;src:url(../../../fonts/onest-latin.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}</style>
-<script type="application/ld+json">[{"@context":"https://schema.org","@type":"Article","headline":"Локальная нейросеть на ноутбуке без видеокарты: что реально работает","description":"Что может обычный ноутбук или офисный компьютер без дискретной видеокарты в работе с локальным ИИ, насколько это быстро и как выжать из него максимум.","dateModified":"2026-12-23","mainEntityOfPage":"https://athena.aegispocketlabs.com/ru/guides/local-ai-on-laptop-without-gpu/","inLanguage":"ru","image":"https://athena.aegispocketlabs.com/og.png","author":{"@type":"Organization","name":"Aegis Pocket Labs","url":"https://athena.aegispocketlabs.com/"},"publisher":{"@type":"Organization","name":"Aegis Pocket Labs","logo":{"@type":"ImageObject","url":"https://athena.aegispocketlabs.com/icon-512.png"}}},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Athena","item":"https://athena.aegispocketlabs.com/ru/"},{"@type":"ListItem","position":2,"name":"Руководства","item":"https://athena.aegispocketlabs.com/ru/guides/"},{"@type":"ListItem","position":3,"name":"Локальная нейросеть на ноутбуке без видеокарты: что реально работает","item":"https://athena.aegispocketlabs.com/ru/guides/local-ai-on-laptop-without-gpu/"}]}]</script>
+<script type="application/ld+json">[{"@context":"https://schema.org","@type":"Article","headline":"Локальная нейросеть на ноутбуке без видеокарты: что реально работает","description":"Можно ли запустить ИИ на ноутбуке или ПК без видеокарты? Да: небольшие нейросети на процессоре. Какая модель для 8, 16 и 32 ГБ оперативной памяти.","dateModified":"2026-12-26","mainEntityOfPage":"https://athena.aegispocketlabs.com/ru/guides/local-ai-on-laptop-without-gpu/","inLanguage":"ru","image":"https://athena.aegispocketlabs.com/og.png","author":{"@type":"Organization","name":"Aegis Pocket Labs","url":"https://athena.aegispocketlabs.com/"},"publisher":{"@type":"Organization","name":"Aegis Pocket Labs","logo":{"@type":"ImageObject","url":"https://athena.aegispocketlabs.com/icon-512.png"}}},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Athena","item":"https://athena.aegispocketlabs.com/ru/"},{"@type":"ListItem","position":2,"name":"Руководства","item":"https://athena.aegispocketlabs.com/ru/guides/"},{"@type":"ListItem","position":3,"name":"Локальная нейросеть на ноутбуке без видеокарты: что реально работает","item":"https://athena.aegispocketlabs.com/ru/guides/local-ai-on-laptop-without-gpu/"}]}]</script>
 <style>
 :root{color-scheme:dark;--bg:#0d0d0f;--bg2:#121214;--card:#161618;--line:#27272c;--ink:#f3f1ee;--mute:#a9a6a1;--dim:#908d88;--ember:#f29a5c;--gold:#ffd9a8;--deep:#d9653a;--ok:#8fd49a}
 *{box-sizing:border-box;min-width:0}
@@ -150,14 +150,14 @@ footer a{color:var(--mute)}
     <div class="crumbs"><a href="../../">Athena</a><span>/</span><a href="../">Руководства</a></div>
     <span class="tag">Железо</span>
     <h1>Локальная нейросеть на ноутбуке без видеокарты: что реально работает</h1>
-    <div class="byline"><span><svg><use href="#mark"/></svg>Aegis Pocket Labs, разработчик Athena</span><span>Обновлено 2026-12-23</span><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>3 мин чтения</span></div>
+    <div class="byline"><span><svg><use href="#mark"/></svg>Aegis Pocket Labs, разработчик Athena</span><span>Обновлено 2026-12-26</span><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>6 мин чтения</span></div>
   </div>
 </header>
 
 <div class="wrap">
-<div class="toc" role="navigation" aria-label="На этой странице"><b>На этой странице</b><ol><li><a href="#s1">Коротко</a></li><li><a href="#s2">Как ИИ работает без видеокарты</a></li><li><a href="#s3">Чего ожидать, если честно</a></li><li><a href="#s4">Как выжать из ноутбука максимум</a></li><li><a href="#s5">Когда ноутбука хватает, а когда нет</a></li><li><a href="#s6">Стоит ли оно того на слабой машине?</a></li></ol></div>
+<div class="toc" role="navigation" aria-label="На этой странице"><b>На этой странице</b><ol><li><a href="#s1">Коротко</a></li><li><a href="#s2">Как ИИ работает без видеокарты</a></li><li><a href="#s3">Какая модель для какого объёма оперативной памяти</a></li><li><a href="#s4">Помогает ли встроенная графика?</a></li><li><a href="#s5">Чего ожидать, если честно</a></li><li><a href="#s6">Как выжать из ноутбука максимум</a></li><li><a href="#s7">Когда ноутбука хватает, а когда нет</a></li><li><a href="#s8">Стоит ли оно того на слабой машине?</a></li><li><a href="#s9">Частые вопросы</a></li></ol></div>
 <article>
-<p class="lead">Чтобы запустить ИИ на своём компьютере, игровой компьютер не нужен. Справится и обычный ноутбук — в пределах, о которых стоит знать заранее. Здесь прямо сказано, что работает, что работает медленно, а что недостижимо.</p>
+<p class="lead">Да, ноутбук без видеокарты может запускать ИИ: небольшие нейросети работают на процессоре и пишут несколько слов в секунду. То же относится к ИИ на ПК без видеокарты. Большие модели, быстрые картинки и видео — нереально. Чтобы запустить ИИ на своём компьютере, игровой компьютер не нужен. Справится и обычный ноутбук — в пределах, о которых стоит знать заранее. Здесь прямо сказано, что работает, что работает медленно, а что недостижимо.</p>
 
 <h2 id="s1">Коротко</h2>
 <div class="card"><p><b>Чат работает.</b> Небольшие языковые модели запускаются на процессоре почти любого ноутбука последних нескольких лет. Отвечают они медленнее, чем на видеокарте, но этого хватает для вопросов, кратких пересказов, перевода и помощи с текстами.</p><p><b>Картинки возможны, но медленно.</b> <b>Видео — нереально.</b></p></div>
@@ -171,7 +171,22 @@ footer a{color:var(--mute)}
 </ul>
 <p>Встроенная графика (та, что является частью процессора) немного помогает в некоторых программах, но она делит с ноутбуком его обычную оперативную память, так что общую картину меняет мало.</p>
 
-<h2 id="s3">Чего ожидать, если честно</h2>
+<h2 id="s3">Какая модель для какого объёма оперативной памяти</h2>
+<p>Без видеокарты файл модели должен поместиться в оперативную память, и ещё несколько гигабайт должно остаться для Windows, остальных программ и самого разговора. Поэтому именно объём памяти решает, какие нейросети вообще запустятся.</p>
+<div class="tw"><table>
+<thead><tr><th>Оперативная память</th><th>Какие модели запускаются</th><th>Чего ожидать</th></tr></thead>
+<tbody>
+<tr><td>8 ГБ</td><td>Небольшие модели примерно на 4 миллиарда параметров: Qwen 3.5 · 4B (3,3–4,0 ГБ), Phi-4 Mini (2,5 ГБ), Gemma 3 · 4B (3,4 ГБ). Если памяти совсем мало — Gemma 3 · 1B (около 0,8 ГБ)</td><td>Несколько слов в секунду. Хватает для вопросов, кратких пересказов и коротких текстов; сначала закрой браузер и другие тяжёлые программы</td></tr>
+<tr><td>16 ГБ</td><td>Те же небольшие модели, и остаётся место для других программ и более длинного разговора. Запустится и средняя модель: Qwen 3.5 · 9B (6,6–7,6 ГБ), Gemma 3 · 12B (8,2 ГБ), Phi-4 · 14B (9,1 ГБ)</td><td>Небольшие модели — комфортно. Средние отвечают лучше, но медленно, и для повседневных задач большинство возвращается к небольшой</td></tr>
+<tr><td>32 ГБ</td><td>Всё перечисленное выше; средняя модель помещается рядом с остальными программами, и остаётся место для длинного документа</td><td>Больше памяти — значит, поместится модель крупнее, но быстрее она не станет. Скорость определяет процессор, так что модель на 12–14B всё равно пишет медленно</td></tr>
+</tbody></table></div>
+<p>Чтобы узнать, сколько у тебя памяти, открой «Диспетчер задач» (<b>Ctrl+Shift+Esc</b>), перейди на вкладку <b>Производительность</b> и посмотри раздел <b>Память</b>. Размеры и названия здесь — срез на декабрь 2026 года. Пошаговые инструкции для небольших моделей — в статьях <a href="../run-phi-locally/">как запустить Phi</a>, <a href="../run-gemma-locally/">как запустить Gemma</a> и <a href="../run-qwen-locally/">как запустить Qwen</a> на своём компьютере.</p>
+
+<h2 id="s4">Помогает ли встроенная графика?</h2>
+<p>В основном нет. У встроенной графики нет собственной памяти: она занимает обычную оперативную память ноутбука — ту же, с которой работает процессор. Привычные программы для локальных нейросетей на Windows рассчитаны прежде всего на отдельные видеокарты, и на ноутбуке с одной только встроенной графикой они обычно запускают модель на процессоре. Там, где программа умеет использовать встроенную графику, выигрыш, как правило, невелик.</p>
+<p>Что действительно важно — это процессор (число ядер и поколение) и объём оперативной памяти. Если ты сравниваешь ноутбуки для этой задачи, смотри на эти две вещи, а не на название встроенной графики.</p>
+
+<h2 id="s5">Чего ожидать, если честно</h2>
 <div class="tw"><table>
 <thead><tr><th>Задача</th><th>На типичном ноутбуке без видеокарты</th></tr></thead>
 <tbody>
@@ -186,7 +201,7 @@ footer a{color:var(--mute)}
 </tbody></table></div>
 <p>Скорость сильно различается от ноутбука к ноутбуку, так что считай это ориентиром и попробуй на своей машине.</p>
 
-<h2 id="s4">Как выжать из ноутбука максимум</h2>
+<h2 id="s6">Как выжать из ноутбука максимум</h2>
 <ul>
 <li><b>Выбирай небольшую модель сознательно.</b> Модель примерно на 4 миллиарда параметров, которая отвечает сразу, полезнее более крупной, которая заставляет ждать. Больше — не значит лучше, если она не помещается.</li>
 <li><b>Подключи зарядку.</b> При работе от батареи Windows замедляет процессор, а вместе с ним и модель.</li>
@@ -196,13 +211,23 @@ footer a{color:var(--mute)}
 <li><b>Используй SSD.</b> Модель загружается с диска при каждом запуске; на старом жёстком диске одно только это может занять минуту.</li>
 </ul>
 
-<h2 id="s5">Когда ноутбука хватает, а когда нет</h2>
+<h2 id="s7">Когда ноутбука хватает, а когда нет</h2>
 <p><b>Хватает</b>, если тебе нужен приватный ассистент для повседневных вопросов, для текстов и писем, для перевода, для пересказа документов, которые ты предпочёл бы никуда не загружать, — и ты готов немного подождать.</p>
 <p><b>Не хватает</b>, если тебе нужны быстрые картинки, видео или самые сильные модели для серьёзной работы. Для этого нужна видеокарта с собственной памятью; сколько именно — объясняет наше руководство о <a href="../graphics-card-for-local-ai/">видеокартах для локального ИИ</a>.</p>
 <p>Промежуточный вариант, который многие упускают: ноутбук <b>с</b> дискретной видеокартой ведёт себя как настольный компьютер с тем же объёмом видеопамяти. Если ты выбираешь новый ноутбук и хочешь на нём ИИ, сравнивать надо именно это число — память этой видеокарты.</p>
 
-<h2 id="s6">Стоит ли оно того на слабой машине?</h2>
+<h2 id="s8">Стоит ли оно того на слабой машине?</h2>
 <p>Ради приватности — да. Даже небольшая локальная модель прочитает договор, медицинскую выписку или личную заметку, и этот текст никуда не уйдёт. Что касается чистой мощности, облачный ассистент на том же ноутбуке будет быстрее и умнее, потому что работа выполняется на чужом железе. Многие держат оба и выбирают по тому, что содержится в вопросе.</p>
+
+<h2 id="s9">Частые вопросы</h2>
+<h3>Можно ли запустить ИИ на ноутбуке без видеокарты?</h3>
+<p>Да. Небольшая языковая модель работает на процессоре и пишет несколько слов в секунду — этого хватает для вопросов, кратких пересказов, перевода и коротких текстов. Большие модели и видео недоступны. То же верно для ИИ на ПК без видеокарты.</p>
+<h3>Сколько нужно оперативной памяти?</h3>
+<p>8 ГБ хватает для небольшой модели, например Qwen 3.5 · 4B или <a href="../run-phi-locally/">Phi-4 Mini</a>. С 16 ГБ комфортно, и остаётся место для остальных программ. С 32 ГБ поместится средняя модель, но быстрее она от этого не станет.</p>
+<h3>Безопасно ли это для ноутбука?</h3>
+<p>Да. Для ноутбука это тяжёлая нагрузка того же рода, что и игра: вентиляторы шумят, корпус нагревается, батарея быстро садится. При перегреве ноутбук сам себя замедляет, чтобы защититься, так что держи его на твёрдой поверхности и подключённым к зарядке.</p>
+<h3>Можно ли делать картинки без видеокарты?</h3>
+<p>Да, но медленно. Без подходящей видеокарты модель для изображений работает на процессоре, и на одну картинку у лёгкой модели уходят минуты — там, где видеокарте хватает секунд. Подробнее — в статье <a href="../ai-image-generator-on-your-pc/">как запустить нейросеть для генерации картинок на своём компьютере</a>.</p>
 
 </article>
 
@@ -218,7 +243,7 @@ footer a{color:var(--mute)}
 
 <div class="more">
 <b>Другие руководства</b>
-<div class="g"><a href="../lm-studio-ollama-alternatives/">Сравнение программ для локальных нейросетей на Windows: LM Studio, Ollama, Jan, Open WebUI, ComfyUI и Athena<small>5 мин чтения</small></a><a href="../ai-without-subscription/">Нейросеть без подписки: сколько стоит свой ассистент и от чего придётся отказаться<small>3 мин чтения</small></a><a href="../ai-image-generator-on-your-pc/">Как запустить нейросеть для генерации картинок на своём компьютере<small>4 мин чтения</small></a><a href="../">Все руководства<small>Полный список</small></a></div>
+<div class="g"><a href="../lm-studio-ollama-alternatives/">Сравнение программ для локальных нейросетей на Windows: LM Studio, Ollama, Jan, Open WebUI, ComfyUI и Athena<small>5 мин чтения</small></a><a href="../ai-without-subscription/">Нейросеть без подписки: сколько стоит свой ассистент и от чего придётся отказаться<small>4 мин чтения</small></a><a href="../ai-image-generator-on-your-pc/">Как запустить нейросеть для генерации картинок на своём компьютере<small>4 мин чтения</small></a><a href="../">Все руководства<small>Полный список</small></a></div>
 </div>
 </div>
 
