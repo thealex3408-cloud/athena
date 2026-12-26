@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Ollama или LM Studio: что выбрать для запуска нейросети на компьютере | Athena</title>
+<title>Ollama или LM Studio (2026): что выбрать | Athena</title>
 <meta name="description" content="Простое сравнение Ollama и LM Studio для запуска нейросети на своём компьютере: чем они отличаются, в чём сильна каждая и как выбрать за минуту.">
 <link rel="canonical" href="https://athena.aegispocketlabs.com/ru/guides/ollama-vs-lm-studio/">
 <link rel="alternate" hreflang="en" href="https://athena.aegispocketlabs.com/guides/ollama-vs-lm-studio/">
@@ -19,14 +19,14 @@
 <meta name="theme-color" content="#0d0d0f">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Athena">
-<meta property="og:title" content="Ollama или LM Studio: что выбрать для запуска нейросети на компьютере | Athena">
+<meta property="og:title" content="Ollama или LM Studio (2026): что выбрать | Athena">
 <meta property="og:description" content="Простое сравнение Ollama и LM Studio для запуска нейросети на своём компьютере: чем они отличаются, в чём сильна каждая и как выбрать за минуту.">
 <meta property="og:url" content="https://athena.aegispocketlabs.com/ru/guides/ollama-vs-lm-studio/">
 <meta property="og:image" content="https://athena.aegispocketlabs.com/og.png">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preload" href="../../../fonts/onest-latin.woff2" as="font" type="font/woff2" crossorigin>
 <style>@font-face{font-family:"Onest";font-style:normal;font-weight:400 700;font-display:swap;src:url(../../../fonts/onest-cyrillic-ext.woff2) format("woff2");unicode-range:U+0460-052F,U+1C80-1C8A,U+20B4,U+2DE0-2DFF,U+A640-A69F,U+FE2E-FE2F}@font-face{font-family:"Onest";font-style:normal;font-weight:400 700;font-display:swap;src:url(../../../fonts/onest-cyrillic.woff2) format("woff2");unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}@font-face{font-family:"Onest";font-style:normal;font-weight:400 700;font-display:swap;src:url(../../../fonts/onest-latin-ext.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF}@font-face{font-family:"Onest";font-style:normal;font-weight:400 700;font-display:swap;src:url(../../../fonts/onest-latin.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}</style>
-<script type="application/ld+json">[{"@context":"https://schema.org","@type":"Article","headline":"Ollama или LM Studio: что выбрать для локальной нейросети?","description":"Простое сравнение Ollama и LM Studio для запуска нейросети на своём компьютере: чем они отличаются, в чём сильна каждая и как выбрать за минуту.","dateModified":"2026-12-23","mainEntityOfPage":"https://athena.aegispocketlabs.com/ru/guides/ollama-vs-lm-studio/","inLanguage":"ru","image":"https://athena.aegispocketlabs.com/og.png","author":{"@type":"Organization","name":"Aegis Pocket Labs","url":"https://athena.aegispocketlabs.com/"},"publisher":{"@type":"Organization","name":"Aegis Pocket Labs","logo":{"@type":"ImageObject","url":"https://athena.aegispocketlabs.com/icon-512.png"}}},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Athena","item":"https://athena.aegispocketlabs.com/ru/"},{"@type":"ListItem","position":2,"name":"Руководства","item":"https://athena.aegispocketlabs.com/ru/guides/"},{"@type":"ListItem","position":3,"name":"Ollama или LM Studio: что выбрать для локальной нейросети?","item":"https://athena.aegispocketlabs.com/ru/guides/ollama-vs-lm-studio/"}]}]</script>
+<script type="application/ld+json">[{"@context":"https://schema.org","@type":"Article","headline":"Ollama или LM Studio: что выбрать для локальной нейросети?","description":"Простое сравнение Ollama и LM Studio для запуска нейросети на своём компьютере: чем они отличаются, в чём сильна каждая и как выбрать за минуту.","dateModified":"2026-12-26","mainEntityOfPage":"https://athena.aegispocketlabs.com/ru/guides/ollama-vs-lm-studio/","inLanguage":"ru","image":"https://athena.aegispocketlabs.com/og.png","author":{"@type":"Organization","name":"Aegis Pocket Labs","url":"https://athena.aegispocketlabs.com/"},"publisher":{"@type":"Organization","name":"Aegis Pocket Labs","logo":{"@type":"ImageObject","url":"https://athena.aegispocketlabs.com/icon-512.png"}}},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Athena","item":"https://athena.aegispocketlabs.com/ru/"},{"@type":"ListItem","position":2,"name":"Руководства","item":"https://athena.aegispocketlabs.com/ru/guides/"},{"@type":"ListItem","position":3,"name":"Ollama или LM Studio: что выбрать для локальной нейросети?","item":"https://athena.aegispocketlabs.com/ru/guides/ollama-vs-lm-studio/"}]}]</script>
 <style>
 :root{color-scheme:dark;--bg:#0d0d0f;--bg2:#121214;--card:#161618;--line:#27272c;--ink:#f3f1ee;--mute:#a9a6a1;--dim:#908d88;--ember:#f29a5c;--gold:#ffd9a8;--deep:#d9653a;--ok:#8fd49a}
 *{box-sizing:border-box;min-width:0}
@@ -150,12 +150,12 @@ footer a{color:var(--mute)}
     <div class="crumbs"><a href="../../">Athena</a><span>/</span><a href="../">Руководства</a></div>
     <span class="tag">Сравнение</span>
     <h1>Ollama или LM Studio: что выбрать для локальной нейросети?</h1>
-    <div class="byline"><span><svg><use href="#mark"/></svg>Aegis Pocket Labs, разработчик Athena</span><span>Обновлено 2026-12-23</span><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>5 мин чтения</span></div>
+    <div class="byline"><span><svg><use href="#mark"/></svg>Aegis Pocket Labs, разработчик Athena</span><span>Обновлено 2026-12-26</span><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>7 мин чтения</span></div>
   </div>
 </header>
 
 <div class="wrap">
-<div class="toc" role="navigation" aria-label="На этой странице"><b>На этой странице</b><ol><li><a href="#s1">Что у них общего</a></li><li><a href="#s2">Главное отличие: приложение или служба</a></li><li><a href="#s3">Бок о бок</a></li><li><a href="#lm-studio">Выбирай LM Studio, если…</a></li><li><a href="#ollama">Выбирай Ollama, если…</a></li><li><a href="#s6">Скорость: какая из них быстрее?</a></li><li><a href="#s7">Чего не делает ни одна из них</a></li><li><a href="#athena">А при чём тут Athena</a></li></ol></div>
+<div class="toc" role="navigation" aria-label="На этой странице"><b>На этой странице</b><ol><li><a href="#s1">Что у них общего</a></li><li><a href="#s2">Главное отличие: приложение или служба</a></li><li><a href="#s3">Бок о бок</a></li><li><a href="#lm-studio">Выбирай LM Studio, если…</a></li><li><a href="#ollama">Выбирай Ollama, если…</a></li><li><a href="#s6">Скорость: какая из них быстрее?</a></li><li><a href="#s7">Чего не делает ни одна из них</a></li><li><a href="#s8">Частые вопросы</a></li><li><a href="#athena">А при чём тут Athena</a></li></ol></div>
 <article>
 <p class="lead">Ollama и LM Studio — два самых популярных бесплатных способа запустить нейросеть на своём компьютере. Они делают одно и то же, но по-разному. Здесь — как выбрать за минуту и чего каждая из них не умеет.</p>
 
@@ -221,6 +221,18 @@ footer a{color:var(--mute)}
 
 <h2 id="s7">Чего не делает ни одна из них</h2>
 <p>Ни одна не делает видео и музыку. Картинок на Windows нет: LM Studio не рисует, а генерация картинок в Ollama пока экспериментальная и работает только на macOS. Голос есть лишь отчасти: в LM Studio есть голосовой ввод, но ответов голосом в описании на её сайте нет; Ollama начала добавлять речевые модели через API, а голосового разговора в её приложении, насколько нам известно, нет. Если тебе это нужно, придётся самому добавлять другие программы — генератор изображений со своими файлами моделей, голос — и связывать их между собой. Это вполне выполнимо и описано в статье <a href="../run-ai-locally-on-windows/">как запустить нейросеть локально на Windows</a>; просто это больше того, на что рассчитана каждая из этих программ.</p>
+
+<h2 id="s8">Частые вопросы</h2>
+<h3>Что лучше для новичка: Ollama или LM Studio?</h3>
+<p>LM Studio. Это обычное приложение с окном чата, каталогом моделей и подсказкой, какие из них подходят твоему железу, так что вводить команды не нужно. Ollama подойдёт больше, когда ты захочешь, чтобы модель работала в фоне для других программ.</p>
+<h3>Можно ли установить обе?</h3>
+<p>Да. Они друг другу не мешают. Каждая хранит собственные копии файлов моделей, поэтому одна и та же модель, скачанная в обеих, займёт место на диске дважды, а модели, загруженной в обеих одновременно, придётся делить одну и ту же видеопамять.</p>
+<h3>Какая из них расходует меньше памяти?</h3>
+<p>Сама модель занимает в обеих примерно одинаково, потому что они используют одинаковые файлы моделей и одну и ту же технологию в основе. Ollama — фоновая служба без окна, так что сама программа добавляет совсем немного; приложение LM Studio добавляет несколько больше, но это мало рядом с моделью на несколько гигабайт. По-настоящему расход памяти определяют размер модели и размер контекстного окна.</p>
+<h3>Работают ли они без интернета?</h3>
+<p>Да. Когда модель скачана, обе запускают её на твоём компьютере без подключения к интернету, и ничего не отправляется на сервер. Интернет нужен, чтобы скачивать модели, а также для необязательных облачных моделей Ollama и поиска в интернете.</p>
+<h3>Можно ли бесплатно пользоваться ими для работы?</h3>
+<p>У Ollama открытый исходный код под лицензией MIT, которая разрешает коммерческое использование. У LM Studio исходный код закрытый, сама программа бесплатна; её лицензия охватывает личное использование и внутреннее использование в компании, а для всего, что выходит за эти рамки, прочитай условия LM Studio. У моделей свои лицензии, отдельные от программы, которая их запускает.</p>
 
 <h2 id="athena">А при чём тут Athena</h2>
 <p>Athena — не столько конкурент этим двум, сколько слой поверх них: она устанавливает Ollama для языковых моделей и управляет ею, добавляет генератор изображений, голос и инструменты для документов, подбирает модели под твоё железо и собирает всё в одном окне. Если ты уже пользуешься Ollama, Athena работает с той копией, что у тебя стоит. Она стоит $10 один раз; Ollama и LM Studio бесплатны. Если тебе нужен только чат, их тебе хватит. Более полное сравнение, где программ больше, — в статье <a href="../lm-studio-ollama-alternatives/">сравнение программ для локальных нейросетей</a>.</p>
