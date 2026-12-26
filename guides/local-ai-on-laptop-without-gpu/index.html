@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Local AI on a laptop without a graphics card: what really works | Athena</title>
-<meta name="description" content="What an ordinary laptop or office PC without a discrete graphics card can do with local AI, how fast it is, and how to get the most out of it.">
+<title>Local AI on a laptop without a GPU: what really works | Athena</title>
+<meta name="description" content="Can a laptop or PC without a graphics card run AI? Yes: small models on the processor. Which model fits 8, 16 or 32 GB of RAM, and what to expect.">
 <link rel="canonical" href="https://athena.aegispocketlabs.com/guides/local-ai-on-laptop-without-gpu/">
 <link rel="alternate" hreflang="en" href="https://athena.aegispocketlabs.com/guides/local-ai-on-laptop-without-gpu/">
 <link rel="alternate" hreflang="ru" href="https://athena.aegispocketlabs.com/ru/guides/local-ai-on-laptop-without-gpu/">
@@ -19,14 +19,14 @@
 <meta name="theme-color" content="#0d0d0f">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Athena">
-<meta property="og:title" content="Local AI on a laptop without a graphics card: what really works | Athena">
-<meta property="og:description" content="What an ordinary laptop or office PC without a discrete graphics card can do with local AI, how fast it is, and how to get the most out of it.">
+<meta property="og:title" content="Local AI on a laptop without a GPU: what really works | Athena">
+<meta property="og:description" content="Can a laptop or PC without a graphics card run AI? Yes: small models on the processor. Which model fits 8, 16 or 32 GB of RAM, and what to expect.">
 <meta property="og:url" content="https://athena.aegispocketlabs.com/guides/local-ai-on-laptop-without-gpu/">
 <meta property="og:image" content="https://athena.aegispocketlabs.com/og.png">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preload" href="../../fonts/onest-latin.woff2" as="font" type="font/woff2" crossorigin>
 <style>@font-face{font-family:"Onest";font-style:normal;font-weight:400 700;font-display:swap;src:url(../../fonts/onest-cyrillic-ext.woff2) format("woff2");unicode-range:U+0460-052F,U+1C80-1C8A,U+20B4,U+2DE0-2DFF,U+A640-A69F,U+FE2E-FE2F}@font-face{font-family:"Onest";font-style:normal;font-weight:400 700;font-display:swap;src:url(../../fonts/onest-cyrillic.woff2) format("woff2");unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}@font-face{font-family:"Onest";font-style:normal;font-weight:400 700;font-display:swap;src:url(../../fonts/onest-latin-ext.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF}@font-face{font-family:"Onest";font-style:normal;font-weight:400 700;font-display:swap;src:url(../../fonts/onest-latin.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}</style>
-<script type="application/ld+json">[{"@context":"https://schema.org","@type":"Article","headline":"Local AI on a laptop without a graphics card: what really works","description":"What an ordinary laptop or office PC without a discrete graphics card can do with local AI, how fast it is, and how to get the most out of it.","dateModified":"2026-12-22","mainEntityOfPage":"https://athena.aegispocketlabs.com/guides/local-ai-on-laptop-without-gpu/","inLanguage":"en","image":"https://athena.aegispocketlabs.com/og.png","author":{"@type":"Organization","name":"Aegis Pocket Labs","url":"https://athena.aegispocketlabs.com/"},"publisher":{"@type":"Organization","name":"Aegis Pocket Labs","logo":{"@type":"ImageObject","url":"https://athena.aegispocketlabs.com/icon-512.png"}}},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Athena","item":"https://athena.aegispocketlabs.com/"},{"@type":"ListItem","position":2,"name":"Guides","item":"https://athena.aegispocketlabs.com/guides/"},{"@type":"ListItem","position":3,"name":"Local AI on a laptop without a graphics card: what really works","item":"https://athena.aegispocketlabs.com/guides/local-ai-on-laptop-without-gpu/"}]}]</script>
+<script type="application/ld+json">[{"@context":"https://schema.org","@type":"Article","headline":"Local AI on a laptop without a graphics card: what really works","description":"Can a laptop or PC without a graphics card run AI? Yes: small models on the processor. Which model fits 8, 16 or 32 GB of RAM, and what to expect.","dateModified":"2026-12-26","mainEntityOfPage":"https://athena.aegispocketlabs.com/guides/local-ai-on-laptop-without-gpu/","inLanguage":"en","image":"https://athena.aegispocketlabs.com/og.png","author":{"@type":"Organization","name":"Aegis Pocket Labs","url":"https://athena.aegispocketlabs.com/"},"publisher":{"@type":"Organization","name":"Aegis Pocket Labs","logo":{"@type":"ImageObject","url":"https://athena.aegispocketlabs.com/icon-512.png"}}},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Athena","item":"https://athena.aegispocketlabs.com/"},{"@type":"ListItem","position":2,"name":"Guides","item":"https://athena.aegispocketlabs.com/guides/"},{"@type":"ListItem","position":3,"name":"Local AI on a laptop without a graphics card: what really works","item":"https://athena.aegispocketlabs.com/guides/local-ai-on-laptop-without-gpu/"}]}]</script>
 <style>
 :root{color-scheme:dark;--bg:#0d0d0f;--bg2:#121214;--card:#161618;--line:#27272c;--ink:#f3f1ee;--mute:#a9a6a1;--dim:#908d88;--ember:#f29a5c;--gold:#ffd9a8;--deep:#d9653a;--ok:#8fd49a}
 *{box-sizing:border-box;min-width:0}
@@ -150,14 +150,14 @@ footer a{color:var(--mute)}
     <div class="crumbs"><a href="../../">Athena</a><span>/</span><a href="../">Guides</a></div>
     <span class="tag">Hardware</span>
     <h1>Local AI on a laptop without a graphics card: what really works</h1>
-    <div class="byline"><span><svg><use href="#mark"/></svg>Aegis Pocket Labs, the maker of Athena</span><span>Updated 2026-12-22</span><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>3 min read</span></div>
+    <div class="byline"><span><svg><use href="#mark"/></svg>Aegis Pocket Labs, the maker of Athena</span><span>Updated 2026-12-26</span><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>6 min read</span></div>
   </div>
 </header>
 
 <div class="wrap">
-<div class="toc" role="navigation" aria-label="On this page"><b>On this page</b><ol><li><a href="#the-short-version">The short version</a></li><li><a href="#how-ai-runs-without-a-graphics-card">How AI runs without a graphics card</a></li><li><a href="#what-to-expect-honestly">What to expect, honestly</a></li><li><a href="#how-to-get-the-most-out-of-a-laptop">How to get the most out of a laptop</a></li><li><a href="#when-a-laptop-is-enough-and-when-it-is-not">When a laptop is enough, and when it is not</a></li><li><a href="#is-it-worth-it-on-a-weak-machine">Is it worth it on a weak machine?</a></li></ol></div>
+<div class="toc" role="navigation" aria-label="On this page"><b>On this page</b><ol><li><a href="#the-short-version">The short version</a></li><li><a href="#how-ai-runs-without-a-graphics-card">How AI runs without a graphics card</a></li><li><a href="#which-model-for-how-much-memory-ram">Which model for how much memory (RAM)</a></li><li><a href="#does-integrated-graphics-help">Does integrated graphics help?</a></li><li><a href="#what-to-expect-honestly">What to expect, honestly</a></li><li><a href="#how-to-get-the-most-out-of-a-laptop">How to get the most out of a laptop</a></li><li><a href="#when-a-laptop-is-enough-and-when-it-is-not">When a laptop is enough, and when it is not</a></li><li><a href="#is-it-worth-it-on-a-weak-machine">Is it worth it on a weak machine?</a></li><li><a href="#common-questions">Common questions</a></li></ol></div>
 <article>
-<p class="lead">You do not need a gaming PC to run AI on your own computer. An ordinary laptop can do it — within limits that are worth knowing before you start. This page says plainly what works, what is slow, and what is out of reach.</p>
+<p class="lead">Yes, a laptop without a graphics card can run AI: small models work on the processor and write a few words per second. The same goes for a desktop PC without one. Large models, fast pictures and video are not realistic. You do not need a gaming PC to run AI on your own computer. An ordinary laptop can do it — within limits that are worth knowing before you start. This page says plainly what works, what is slow, and what is out of reach.</p>
 
 <h2 id="the-short-version">The short version</h2>
 <div class="card"><p><b>Chat works.</b> Small language models run on the processor of almost any laptop from the last several years. They answer more slowly than on a graphics card, but well enough for questions, summaries, translation and help with writing.</p><p><b>Pictures are possible but slow.</b> <b>Video is not realistic.</b></p></div>
@@ -170,6 +170,21 @@ footer a{color:var(--mute)}
 <li><b>The processor.</b> More cores and a newer generation mean more words per second. A four-core processor works; six or eight are noticeably better.</li>
 </ul>
 <p>Built-in graphics (the kind that is part of the processor) helps a little with some programs, but it shares the laptop's ordinary memory, so it does not change the picture much.</p>
+
+<h2 id="which-model-for-how-much-memory-ram">Which model for how much memory (RAM)</h2>
+<p>Without a graphics card the model's file has to fit into ordinary memory, with a few gigabytes left for Windows, your other programs and the conversation. So the amount of memory decides which models you can run at all.</p>
+<div class="tw"><table>
+<thead><tr><th>Memory (RAM)</th><th>Models that run</th><th>What to expect</th></tr></thead>
+<tbody>
+<tr><td>8 GB</td><td>Small models of about 4 billion parameters: Qwen 3.5 · 4B (3.3–4.0 GB), Phi-4 Mini (2.5 GB), Gemma 3 · 4B (3.4 GB). If memory is short, Gemma 3 · 1B (about 0.8 GB)</td><td>A few words per second. Fine for questions, summaries and short texts; close the browser and other heavy programs first</td></tr>
+<tr><td>16 GB</td><td>The same small models, with room left for other programs and a longer conversation. A mid-sized model will start: Qwen 3.5 · 9B (6.6–7.6 GB), Gemma 3 · 12B (8.2 GB), Phi-4 · 14B (9.1 GB)</td><td>Small models: comfortable. Mid-sized ones answer better but slowly, and most people go back to a small model for everyday use</td></tr>
+<tr><td>32 GB</td><td>Everything above, with a mid-sized model loaded next to your other programs and room for a long document</td><td>More memory lets a bigger model fit; it does not make it faster. Speed is decided by the processor, so a 12–14B model still writes slowly</td></tr>
+</tbody></table></div>
+<p>To see how much memory you have, open Task Manager (<b>Ctrl+Shift+Esc</b>), go to <b>Performance</b> and look at <b>Memory</b>. Sizes and names here are a December 2026 snapshot. Step-by-step instructions for the small models are in <a href="../run-phi-locally/">how to run Phi locally</a>, <a href="../run-gemma-locally/">how to run Gemma locally</a> and <a href="../run-qwen-locally/">how to run Qwen locally</a>.</p>
+
+<h2 id="does-integrated-graphics-help">Does integrated graphics help?</h2>
+<p>Mostly no. Integrated graphics has no memory of its own: it borrows the laptop's ordinary memory, the same memory the processor works with. The usual programs for local AI on Windows are built first of all for separate graphics cards, and on a laptop with only integrated graphics they normally run the model on the processor. Where a program can use integrated graphics, the gain is usually small.</p>
+<p>What does matter is the processor — its number of cores and its generation — and how much memory there is. If you are comparing laptops for this, look at those two, not at the name of the integrated graphics.</p>
 
 <h2 id="what-to-expect-honestly">What to expect, honestly</h2>
 <div class="tw"><table>
@@ -204,6 +219,16 @@ footer a{color:var(--mute)}
 <h2 id="is-it-worth-it-on-a-weak-machine">Is it worth it on a weak machine?</h2>
 <p>For privacy, yes. Even a small local model reads a contract, a medical letter or a personal note without that text going anywhere. For raw capability, a cloud assistant on the same laptop will be faster and smarter, because the work is done on someone else's hardware. Many people keep both and choose by what the question contains.</p>
 
+<h2 id="common-questions">Common questions</h2>
+<h3>Can I run AI on a laptop without a GPU?</h3>
+<p>Yes. A small language model runs on the processor and writes a few words per second, which is enough for questions, summaries, translation and short texts. Large models and video are out of reach.</p>
+<h3>How much RAM do I need?</h3>
+<p>8 GB is enough for a small model such as Qwen 3.5 · 4B or <a href="../run-phi-locally/">Phi-4 Mini</a>. 16 GB is comfortable and leaves room for your other programs. 32 GB lets a mid-sized model fit, but does not make it faster.</p>
+<h3>Is it safe for the laptop?</h3>
+<p>Yes. For the laptop this is heavy work of the same kind as a game: the fans get loud, the case gets warm and the battery runs down quickly. A laptop that gets too hot slows itself down to protect itself, so keep it on a hard surface and plugged in.</p>
+<h3>Can it make pictures without a graphics card?</h3>
+<p>Yes, but slowly. Without a suitable card an image model works on the processor, and a light model takes minutes per picture where a graphics card takes seconds. More in <a href="../ai-image-generator-on-your-pc/">how to run an AI image generator on your own PC</a>.</p>
+
 </article>
 
 <section class="cta" aria-label="Athena">
@@ -218,7 +243,7 @@ footer a{color:var(--mute)}
 
 <div class="more">
 <b>More guides</b>
-<div class="g"><a href="../lm-studio-ollama-alternatives/">Local AI apps for Windows compared: LM Studio, Ollama, Jan, Open WebUI, ComfyUI and Athena<small>4 min read</small></a><a href="../ai-without-subscription/">AI without a subscription: what your own assistant costs, and what you give up<small>3 min read</small></a><a href="../ai-image-generator-on-your-pc/">How to run an AI image generator on your own PC<small>4 min read</small></a><a href="../">All guides<small>The full list</small></a></div>
+<div class="g"><a href="../lm-studio-ollama-alternatives/">Local AI apps for Windows compared: LM Studio, Ollama, Jan, Open WebUI, ComfyUI and Athena<small>4 min read</small></a><a href="../ai-without-subscription/">AI without a subscription: what your own assistant costs, and what you give up<small>4 min read</small></a><a href="../ai-image-generator-on-your-pc/">How to run an AI image generator on your own PC<small>4 min read</small></a><a href="../">All guides<small>The full list</small></a></div>
 </div>
 </div>
 
