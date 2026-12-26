@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>IA local en un portátil sin tarjeta gráfica: qué funciona | Athena</title>
-<meta name="description" content="Qué puede hacer con IA local un portátil o un PC de oficina normal, sin tarjeta gráfica dedicada, a qué velocidad va y cómo sacarle el máximo partido.">
+<meta name="description" content="¿Puede un portátil sin tarjeta gráfica usar IA? Sí: modelos pequeños en el procesador. Qué modelo cabe con 8, 16 o 32 GB de memoria RAM y qué puedes esperar.">
 <link rel="canonical" href="https://athena.aegispocketlabs.com/es/guides/local-ai-on-laptop-without-gpu/">
 <link rel="alternate" hreflang="en" href="https://athena.aegispocketlabs.com/guides/local-ai-on-laptop-without-gpu/">
 <link rel="alternate" hreflang="ru" href="https://athena.aegispocketlabs.com/ru/guides/local-ai-on-laptop-without-gpu/">
@@ -20,13 +20,13 @@
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Athena">
 <meta property="og:title" content="IA local en un portátil sin tarjeta gráfica: qué funciona | Athena">
-<meta property="og:description" content="Qué puede hacer con IA local un portátil o un PC de oficina normal, sin tarjeta gráfica dedicada, a qué velocidad va y cómo sacarle el máximo partido.">
+<meta property="og:description" content="¿Puede un portátil sin tarjeta gráfica usar IA? Sí: modelos pequeños en el procesador. Qué modelo cabe con 8, 16 o 32 GB de memoria RAM y qué puedes esperar.">
 <meta property="og:url" content="https://athena.aegispocketlabs.com/es/guides/local-ai-on-laptop-without-gpu/">
 <meta property="og:image" content="https://athena.aegispocketlabs.com/og.png">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preload" href="../../../fonts/onest-latin.woff2" as="font" type="font/woff2" crossorigin>
 <style>@font-face{font-family:"Onest";font-style:normal;font-weight:400 700;font-display:swap;src:url(../../../fonts/onest-cyrillic-ext.woff2) format("woff2");unicode-range:U+0460-052F,U+1C80-1C8A,U+20B4,U+2DE0-2DFF,U+A640-A69F,U+FE2E-FE2F}@font-face{font-family:"Onest";font-style:normal;font-weight:400 700;font-display:swap;src:url(../../../fonts/onest-cyrillic.woff2) format("woff2");unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}@font-face{font-family:"Onest";font-style:normal;font-weight:400 700;font-display:swap;src:url(../../../fonts/onest-latin-ext.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF}@font-face{font-family:"Onest";font-style:normal;font-weight:400 700;font-display:swap;src:url(../../../fonts/onest-latin.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}</style>
-<script type="application/ld+json">[{"@context":"https://schema.org","@type":"Article","headline":"IA local en un portátil sin tarjeta gráfica: qué funciona de verdad","description":"Qué puede hacer con IA local un portátil o un PC de oficina normal, sin tarjeta gráfica dedicada, a qué velocidad va y cómo sacarle el máximo partido.","dateModified":"2026-12-22","mainEntityOfPage":"https://athena.aegispocketlabs.com/es/guides/local-ai-on-laptop-without-gpu/","inLanguage":"es","image":"https://athena.aegispocketlabs.com/og.png","author":{"@type":"Organization","name":"Aegis Pocket Labs","url":"https://athena.aegispocketlabs.com/"},"publisher":{"@type":"Organization","name":"Aegis Pocket Labs","logo":{"@type":"ImageObject","url":"https://athena.aegispocketlabs.com/icon-512.png"}}},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Athena","item":"https://athena.aegispocketlabs.com/es/"},{"@type":"ListItem","position":2,"name":"Guías","item":"https://athena.aegispocketlabs.com/es/guides/"},{"@type":"ListItem","position":3,"name":"IA local en un portátil sin tarjeta gráfica: qué funciona de verdad","item":"https://athena.aegispocketlabs.com/es/guides/local-ai-on-laptop-without-gpu/"}]}]</script>
+<script type="application/ld+json">[{"@context":"https://schema.org","@type":"Article","headline":"IA local en un portátil sin tarjeta gráfica: qué funciona de verdad","description":"¿Puede un portátil sin tarjeta gráfica usar IA? Sí: modelos pequeños en el procesador. Qué modelo cabe con 8, 16 o 32 GB de memoria RAM y qué puedes esperar.","dateModified":"2026-12-26","mainEntityOfPage":"https://athena.aegispocketlabs.com/es/guides/local-ai-on-laptop-without-gpu/","inLanguage":"es","image":"https://athena.aegispocketlabs.com/og.png","author":{"@type":"Organization","name":"Aegis Pocket Labs","url":"https://athena.aegispocketlabs.com/"},"publisher":{"@type":"Organization","name":"Aegis Pocket Labs","logo":{"@type":"ImageObject","url":"https://athena.aegispocketlabs.com/icon-512.png"}}},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Athena","item":"https://athena.aegispocketlabs.com/es/"},{"@type":"ListItem","position":2,"name":"Guías","item":"https://athena.aegispocketlabs.com/es/guides/"},{"@type":"ListItem","position":3,"name":"IA local en un portátil sin tarjeta gráfica: qué funciona de verdad","item":"https://athena.aegispocketlabs.com/es/guides/local-ai-on-laptop-without-gpu/"}]}]</script>
 <style>
 :root{color-scheme:dark;--bg:#0d0d0f;--bg2:#121214;--card:#161618;--line:#27272c;--ink:#f3f1ee;--mute:#a9a6a1;--dim:#908d88;--ember:#f29a5c;--gold:#ffd9a8;--deep:#d9653a;--ok:#8fd49a}
 *{box-sizing:border-box;min-width:0}
@@ -150,14 +150,14 @@ footer a{color:var(--mute)}
     <div class="crumbs"><a href="../../">Athena</a><span>/</span><a href="../">Guías</a></div>
     <span class="tag">Hardware</span>
     <h1>IA local en un portátil sin tarjeta gráfica: qué funciona de verdad</h1>
-    <div class="byline"><span><svg><use href="#mark"/></svg>Aegis Pocket Labs, creadores de Athena</span><span>Actualizado 2026-12-22</span><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>3 min de lectura</span></div>
+    <div class="byline"><span><svg><use href="#mark"/></svg>Aegis Pocket Labs, creadores de Athena</span><span>Actualizado 2026-12-26</span><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>6 min de lectura</span></div>
   </div>
 </header>
 
 <div class="wrap">
-<div class="toc" role="navigation" aria-label="En esta página"><b>En esta página</b><ol><li><a href="#en-pocas-palabras">En pocas palabras</a></li><li><a href="#c-mo-funciona-la-ia-sin-tarjeta-gr-fica">Cómo funciona la IA sin tarjeta gráfica</a></li><li><a href="#qu-puedes-esperar-sin-adornos">Qué puedes esperar, sin adornos</a></li><li><a href="#c-mo-sacarle-el-m-ximo-partido-a-un-port-til">Cómo sacarle el máximo partido a un portátil</a></li><li><a href="#cu-ndo-basta-con-un-port-til-y-cu-ndo-no">Cuándo basta con un portátil y cuándo no</a></li><li><a href="#merece-la-pena-en-un-equipo-poco-potente">¿Merece la pena en un equipo poco potente?</a></li></ol></div>
+<div class="toc" role="navigation" aria-label="En esta página"><b>En esta página</b><ol><li><a href="#en-pocas-palabras">En pocas palabras</a></li><li><a href="#c-mo-funciona-la-ia-sin-tarjeta-gr-fica">Cómo funciona la IA sin tarjeta gráfica</a></li><li><a href="#qu-modelo-para-cu-nta-memoria-ram">Qué modelo para cuánta memoria RAM</a></li><li><a href="#ayudan-los-gr-ficos-integrados">¿Ayudan los gráficos integrados?</a></li><li><a href="#qu-puedes-esperar-sin-adornos">Qué puedes esperar, sin adornos</a></li><li><a href="#c-mo-sacarle-el-m-ximo-partido-a-un-port-til">Cómo sacarle el máximo partido a un portátil</a></li><li><a href="#cu-ndo-basta-con-un-port-til-y-cu-ndo-no">Cuándo basta con un portátil y cuándo no</a></li><li><a href="#merece-la-pena-en-un-equipo-poco-potente">¿Merece la pena en un equipo poco potente?</a></li><li><a href="#preguntas-frecuentes">Preguntas frecuentes</a></li></ol></div>
 <article>
-<p class="lead">No necesitas un PC para juegos para tener IA en tu propio ordenador. Un portátil normal puede con ella, dentro de unos límites que conviene conocer antes de empezar. Esta página dice sin rodeos qué funciona, qué va lento y qué queda fuera de su alcance.</p>
+<p class="lead">Sí, un portátil sin tarjeta gráfica puede usar IA: los modelos pequeños funcionan en el procesador y escriben unas pocas palabras por segundo. Lo mismo vale para un PC de sobremesa sin tarjeta gráfica. Los modelos grandes, las imágenes rápidas y el vídeo no son realistas. No necesitas un PC para juegos para tener IA en tu propio ordenador. Un portátil normal puede con ella, dentro de unos límites que conviene conocer antes de empezar. Esta página dice sin rodeos qué funciona, qué va lento y qué queda fuera de su alcance.</p>
 
 <h2 id="en-pocas-palabras">En pocas palabras</h2>
 <div class="card"><p><b>El chat funciona.</b> Los modelos de lenguaje pequeños se ejecutan en el procesador de casi cualquier portátil de los últimos años. Responden más despacio que en una tarjeta gráfica, pero lo bastante bien para preguntas, resúmenes, traducciones y ayuda para redactar.</p><p><b>Las imágenes son posibles, pero lentas.</b> <b>El vídeo no es realista.</b></p></div>
@@ -170,6 +170,21 @@ footer a{color:var(--mute)}
 <li><b>El procesador.</b> Más núcleos y una generación más reciente significan más palabras por segundo. Un procesador de cuatro núcleos sirve; con seis u ocho se nota la mejora.</li>
 </ul>
 <p>Los gráficos integrados (los que forman parte del procesador) ayudan un poco con algunos programas, pero comparten la memoria normal del portátil, así que no cambian gran cosa.</p>
+
+<h2 id="qu-modelo-para-cu-nta-memoria-ram">Qué modelo para cuánta memoria RAM</h2>
+<p>Sin tarjeta gráfica, el archivo del modelo tiene que caber en la memoria normal, y deben quedar unos gigabytes para Windows, tus otros programas y la conversación. Por eso la cantidad de memoria decide qué modelos puedes usar.</p>
+<div class="tw"><table>
+<thead><tr><th>Memoria RAM</th><th>Modelos que funcionan</th><th>Qué puedes esperar</th></tr></thead>
+<tbody>
+<tr><td>8 GB</td><td>Modelos pequeños, de unos 4000 millones de parámetros: Qwen 3.5 · 4B (3,3–4,0 GB), Phi-4 Mini (2,5 GB), Gemma 3 · 4B (3,4 GB). Si la memoria va justa, Gemma 3 · 1B (unos 0,8 GB)</td><td>Unas pocas palabras por segundo. Sirve para preguntas, resúmenes y textos cortos; cierra antes el navegador y otros programas pesados</td></tr>
+<tr><td>16 GB</td><td>Los mismos modelos pequeños, con sitio de sobra para otros programas y una conversación más larga. Un modelo mediano arranca: Qwen 3.5 · 9B (6,6–7,6 GB), Gemma 3 · 12B (8,2 GB), Phi-4 · 14B (9,1 GB)</td><td>Con los modelos pequeños, cómodo. Los medianos responden mejor, pero despacio, y la mayoría vuelve a un modelo pequeño para el día a día</td></tr>
+<tr><td>32 GB</td><td>Todo lo anterior, con un modelo mediano cargado junto a tus otros programas y sitio para un documento largo</td><td>Más memoria permite que quepa un modelo mayor; no lo hace más rápido. La velocidad la decide el procesador, así que un modelo de 12–14B sigue escribiendo despacio</td></tr>
+</tbody></table></div>
+<p>Para ver cuánta memoria tienes, abre el Administrador de tareas (<b>Ctrl+Shift+Esc</b>), ve a <b>Rendimiento</b> y mira <b>Memoria</b>. Los tamaños y nombres de esta página son una foto de diciembre de 2026. Las instrucciones paso a paso para los modelos pequeños están en <a href="../run-phi-locally/">cómo usar Phi en local</a>, <a href="../run-gemma-locally/">cómo usar Gemma en local</a> y <a href="../run-qwen-locally/">cómo usar Qwen en local</a>.</p>
+
+<h2 id="ayudan-los-gr-ficos-integrados">¿Ayudan los gráficos integrados?</h2>
+<p>Casi nunca. Los gráficos integrados no tienen memoria propia: toman prestada la memoria normal del portátil, la misma con la que trabaja el procesador. Los programas habituales de IA local para Windows están hechos ante todo para tarjetas gráficas dedicadas, y en un portátil que solo tiene gráficos integrados lo normal es que ejecuten el modelo en el procesador. Cuando un programa sí puede usar los gráficos integrados, la mejora suele ser pequeña.</p>
+<p>Lo que sí importa es el procesador (cuántos núcleos tiene y de qué generación es) y cuánta memoria hay. Si estás comparando portátiles para esto, fíjate en esas dos cosas y no en el nombre de los gráficos integrados.</p>
 
 <h2 id="qu-puedes-esperar-sin-adornos">Qué puedes esperar, sin adornos</h2>
 <div class="tw"><table>
@@ -204,6 +219,16 @@ footer a{color:var(--mute)}
 <h2 id="merece-la-pena-en-un-equipo-poco-potente">¿Merece la pena en un equipo poco potente?</h2>
 <p>Por privacidad, sí. Hasta un modelo local pequeño lee un contrato, un informe médico o una nota personal sin que ese texto vaya a ninguna parte. En capacidad pura, un asistente en la nube usado desde ese mismo portátil será más rápido y más inteligente, porque el trabajo se hace en hardware ajeno. Mucha gente tiene los dos y elige según lo que contenga la pregunta.</p>
 
+<h2 id="preguntas-frecuentes">Preguntas frecuentes</h2>
+<h3>¿Puedo usar IA en un portátil sin tarjeta gráfica?</h3>
+<p>Sí. Un modelo de lenguaje pequeño funciona en el procesador y escribe unas pocas palabras por segundo, lo que basta para preguntas, resúmenes, traducciones y textos cortos. Los modelos grandes y el vídeo quedan fuera de su alcance.</p>
+<h3>¿Cuánta memoria RAM necesito?</h3>
+<p>Con 8 GB basta para un modelo pequeño como Qwen 3.5 · 4B o <a href="../run-phi-locally/">Phi-4 Mini</a>. Con 16 GB vas cómodo y queda sitio para tus otros programas. Con 32 GB cabe un modelo mediano, pero no por eso va más rápido.</p>
+<h3>¿Es seguro para el portátil?</h3>
+<p>Sí. Para el portátil es un trabajo intenso, del mismo tipo que un juego: los ventiladores hacen ruido, la carcasa se calienta y la batería se gasta deprisa. Un portátil que se calienta demasiado se frena solo para protegerse, así que tenlo sobre una superficie dura y enchufado.</p>
+<h3>¿Puede crear imágenes sin tarjeta gráfica?</h3>
+<p>Sí, pero despacio. Sin una tarjeta adecuada, el modelo de imágenes trabaja en el procesador, y un modelo ligero tarda minutos por imagen donde una tarjeta gráfica tarda segundos. Más en <a href="../ai-image-generator-on-your-pc/">cómo usar un generador de imágenes con IA en tu propio PC</a>.</p>
+
 </article>
 
 <section class="cta" aria-label="Athena">
@@ -218,7 +243,7 @@ footer a{color:var(--mute)}
 
 <div class="more">
 <b>Más guías</b>
-<div class="g"><a href="../lm-studio-ollama-alternatives/">Comparativa de apps de IA local para Windows: LM Studio, Ollama, Jan, Open WebUI, ComfyUI y Athena<small>4 min de lectura</small></a><a href="../ai-without-subscription/">IA sin suscripción: cuánto cuesta tu propio asistente y a qué renuncias<small>3 min de lectura</small></a><a href="../ai-image-generator-on-your-pc/">Cómo usar un generador de imágenes con IA en tu propio PC<small>4 min de lectura</small></a><a href="../">Todas las guías<small>La lista completa</small></a></div>
+<div class="g"><a href="../lm-studio-ollama-alternatives/">Comparativa de apps de IA local para Windows: LM Studio, Ollama, Jan, Open WebUI, ComfyUI y Athena<small>4 min de lectura</small></a><a href="../ai-without-subscription/">IA sin suscripción: cuánto cuesta tu propio asistente y a qué renuncias<small>4 min de lectura</small></a><a href="../ai-image-generator-on-your-pc/">Cómo usar un generador de imágenes con IA en tu propio PC<small>4 min de lectura</small></a><a href="../">Todas las guías<small>La lista completa</small></a></div>
 </div>
 </div>
 
