@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Ollama vs LM Studio : lequel choisir pour l'IA locale | Athena</title>
+<title>Ollama vs LM Studio (2026) : lequel choisir | Athena</title>
 <meta name="description" content="Un comparatif simple d'Ollama et de LM Studio pour faire tourner une IA sur ton PC : leurs différences, leurs points forts et comment choisir en une minute.">
 <link rel="canonical" href="https://athena.aegispocketlabs.com/fr/guides/ollama-vs-lm-studio/">
 <link rel="alternate" hreflang="en" href="https://athena.aegispocketlabs.com/guides/ollama-vs-lm-studio/">
@@ -19,14 +19,14 @@
 <meta name="theme-color" content="#0d0d0f">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Athena">
-<meta property="og:title" content="Ollama vs LM Studio : lequel choisir pour l'IA locale | Athena">
+<meta property="og:title" content="Ollama vs LM Studio (2026) : lequel choisir | Athena">
 <meta property="og:description" content="Un comparatif simple d'Ollama et de LM Studio pour faire tourner une IA sur ton PC : leurs différences, leurs points forts et comment choisir en une minute.">
 <meta property="og:url" content="https://athena.aegispocketlabs.com/fr/guides/ollama-vs-lm-studio/">
 <meta property="og:image" content="https://athena.aegispocketlabs.com/og.png">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preload" href="../../../fonts/onest-latin.woff2" as="font" type="font/woff2" crossorigin>
 <style>@font-face{font-family:"Onest";font-style:normal;font-weight:400 700;font-display:swap;src:url(../../../fonts/onest-cyrillic-ext.woff2) format("woff2");unicode-range:U+0460-052F,U+1C80-1C8A,U+20B4,U+2DE0-2DFF,U+A640-A69F,U+FE2E-FE2F}@font-face{font-family:"Onest";font-style:normal;font-weight:400 700;font-display:swap;src:url(../../../fonts/onest-cyrillic.woff2) format("woff2");unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}@font-face{font-family:"Onest";font-style:normal;font-weight:400 700;font-display:swap;src:url(../../../fonts/onest-latin-ext.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF}@font-face{font-family:"Onest";font-style:normal;font-weight:400 700;font-display:swap;src:url(../../../fonts/onest-latin.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}</style>
-<script type="application/ld+json">[{"@context":"https://schema.org","@type":"Article","headline":"Ollama vs LM Studio : lequel choisir ?","description":"Un comparatif simple d'Ollama et de LM Studio pour faire tourner une IA sur ton PC : leurs différences, leurs points forts et comment choisir en une minute.","dateModified":"2026-12-23","mainEntityOfPage":"https://athena.aegispocketlabs.com/fr/guides/ollama-vs-lm-studio/","inLanguage":"fr","image":"https://athena.aegispocketlabs.com/og.png","author":{"@type":"Organization","name":"Aegis Pocket Labs","url":"https://athena.aegispocketlabs.com/"},"publisher":{"@type":"Organization","name":"Aegis Pocket Labs","logo":{"@type":"ImageObject","url":"https://athena.aegispocketlabs.com/icon-512.png"}}},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Athena","item":"https://athena.aegispocketlabs.com/fr/"},{"@type":"ListItem","position":2,"name":"Guides","item":"https://athena.aegispocketlabs.com/fr/guides/"},{"@type":"ListItem","position":3,"name":"Ollama vs LM Studio : lequel choisir ?","item":"https://athena.aegispocketlabs.com/fr/guides/ollama-vs-lm-studio/"}]}]</script>
+<script type="application/ld+json">[{"@context":"https://schema.org","@type":"Article","headline":"Ollama vs LM Studio : lequel choisir ?","description":"Un comparatif simple d'Ollama et de LM Studio pour faire tourner une IA sur ton PC : leurs différences, leurs points forts et comment choisir en une minute.","dateModified":"2026-12-26","mainEntityOfPage":"https://athena.aegispocketlabs.com/fr/guides/ollama-vs-lm-studio/","inLanguage":"fr","image":"https://athena.aegispocketlabs.com/og.png","author":{"@type":"Organization","name":"Aegis Pocket Labs","url":"https://athena.aegispocketlabs.com/"},"publisher":{"@type":"Organization","name":"Aegis Pocket Labs","logo":{"@type":"ImageObject","url":"https://athena.aegispocketlabs.com/icon-512.png"}}},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Athena","item":"https://athena.aegispocketlabs.com/fr/"},{"@type":"ListItem","position":2,"name":"Guides","item":"https://athena.aegispocketlabs.com/fr/guides/"},{"@type":"ListItem","position":3,"name":"Ollama vs LM Studio : lequel choisir ?","item":"https://athena.aegispocketlabs.com/fr/guides/ollama-vs-lm-studio/"}]}]</script>
 <style>
 :root{color-scheme:dark;--bg:#0d0d0f;--bg2:#121214;--card:#161618;--line:#27272c;--ink:#f3f1ee;--mute:#a9a6a1;--dim:#908d88;--ember:#f29a5c;--gold:#ffd9a8;--deep:#d9653a;--ok:#8fd49a}
 *{box-sizing:border-box;min-width:0}
@@ -150,12 +150,12 @@ footer a{color:var(--mute)}
     <div class="crumbs"><a href="../../">Athena</a><span>/</span><a href="../">Guides</a></div>
     <span class="tag">Comparatif</span>
     <h1>Ollama vs LM Studio : lequel choisir ?</h1>
-    <div class="byline"><span><svg><use href="#mark"/></svg>Aegis Pocket Labs, créateur d’Athena</span><span>Mis à jour 2026-12-23</span><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>5 min de lecture</span></div>
+    <div class="byline"><span><svg><use href="#mark"/></svg>Aegis Pocket Labs, créateur d’Athena</span><span>Mis à jour 2026-12-26</span><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>7 min de lecture</span></div>
   </div>
 </header>
 
 <div class="wrap">
-<div class="toc" role="navigation" aria-label="Sur cette page"><b>Sur cette page</b><ol><li><a href="#ce-qu-ils-ont-en-commun">Ce qu'ils ont en commun</a></li><li><a href="#la-vraie-diff-rence-une-application-ou-un-service">La vraie différence : une application, ou un service</a></li><li><a href="#c-te-c-te">Côte à côte</a></li><li><a href="#choisis-lm-studio-si">Choisis LM Studio si…</a></li><li><a href="#choisis-ollama-si">Choisis Ollama si…</a></li><li><a href="#vitesse-l-un-est-il-plus-rapide">Vitesse : l'un est-il plus rapide ?</a></li><li><a href="#ce-qu-aucun-des-deux-ne-fait">Ce qu'aucun des deux ne fait</a></li><li><a href="#la-place-d-athena">La place d'Athena</a></li></ol></div>
+<div class="toc" role="navigation" aria-label="Sur cette page"><b>Sur cette page</b><ol><li><a href="#ce-qu-ils-ont-en-commun">Ce qu'ils ont en commun</a></li><li><a href="#la-vraie-diff-rence-une-application-ou-un-service">La vraie différence : une application, ou un service</a></li><li><a href="#c-te-c-te">Côte à côte</a></li><li><a href="#choisis-lm-studio-si">Choisis LM Studio si…</a></li><li><a href="#choisis-ollama-si">Choisis Ollama si…</a></li><li><a href="#vitesse-l-un-est-il-plus-rapide">Vitesse : l'un est-il plus rapide ?</a></li><li><a href="#ce-qu-aucun-des-deux-ne-fait">Ce qu'aucun des deux ne fait</a></li><li><a href="#questions-fr-quentes">Questions fréquentes</a></li><li><a href="#la-place-d-athena">La place d'Athena</a></li></ol></div>
 <article>
 <p class="lead">Ollama et LM Studio sont les deux moyens gratuits les plus populaires de faire tourner des modèles d'IA sur ton propre ordinateur. Ils font le même travail dans des styles différents. Voici comment choisir en une minute, et ce que chacun ne fera pas.</p>
 
@@ -221,6 +221,18 @@ footer a{color:var(--mute)}
 
 <h2 id="ce-qu-aucun-des-deux-ne-fait">Ce qu'aucun des deux ne fait</h2>
 <p>Aucun ne crée de vidéo ni de musique. Les images manquent sur Windows : LM Studio ne dessine pas, et la génération d'images d'Ollama est expérimentale et réservée à macOS pour l'instant. La voix est partielle : LM Studio a la saisie vocale, mais son site n'annonce pas de réponses à voix haute ; Ollama a commencé à ajouter des modèles de parole via son API, sans conversation vocale dans son application à notre connaissance. Si tu veux tout ça, tu ajoutes d'autres programmes toi-même — un générateur d'images avec ses propres fichiers de modèles, une voix — et tu les relies entre eux. C'est tout à fait faisable, et c'est expliqué dans <a href="../run-ai-locally-on-windows/">comment faire tourner une IA en local sur Windows</a> ; c'est simplement plus que ce que l'un ou l'autre outil cherche à faire.</p>
+
+<h2 id="questions-fr-quentes">Questions fréquentes</h2>
+<h3>Ollama ou LM Studio : lequel est le mieux pour débuter ?</h3>
+<p>LM Studio. C'est une application ordinaire, avec une fenêtre de chat, un catalogue de modèles et l'indication de ceux qui conviennent à ton matériel : tu n'as donc aucune commande à taper. Ollama te conviendra mieux le jour où tu voudras que le modèle travaille en arrière-plan pour d'autres programmes.</p>
+<h3>Peut-on installer les deux ?</h3>
+<p>Oui. Ils ne se gênent pas. Chacun garde ses propres copies des fichiers de modèles : le même modèle téléchargé dans les deux prend donc deux fois sa place sur le disque, et un modèle chargé dans les deux en même temps doit se partager la même mémoire vidéo.</p>
+<h3>Lequel utilise le moins de mémoire ?</h3>
+<p>Le modèle occupe à peu près la même mémoire dans les deux, parce qu'ils utilisent le même type de fichiers de modèles et la même technologie de base. Ollama est un service en arrière-plan, sans fenêtre : le programme lui-même n'ajoute donc presque rien. L'application LM Studio en ajoute un peu plus, ce qui reste peu à côté d'un modèle de plusieurs gigaoctets. Ce qui décide vraiment de la mémoire utilisée, c'est la taille du modèle et celle de la fenêtre de contexte.</p>
+<h3>Fonctionnent-ils hors ligne ?</h3>
+<p>Oui. Une fois le modèle téléchargé, les deux le font tourner sur ton PC sans connexion internet, et rien n'est envoyé à un serveur. Il te faut internet pour télécharger les modèles, et pour les modèles cloud et la recherche sur le web d'Ollama, qui sont en option.</p>
+<h3>Sont-ils gratuits pour un usage professionnel ?</h3>
+<p>Ollama est open source, sous licence MIT, qui autorise l'usage commercial. LM Studio est gratuit et son code est fermé ; sa licence couvre l'usage personnel et l'usage interne en entreprise, et pour tout ce qui va au-delà, lis les conditions de LM Studio. Les modèles ont leurs propres licences, distinctes de celle du programme qui les fait tourner.</p>
 
 <h2 id="la-place-d-athena">La place d'Athena</h2>
 <p>Athena n'est pas tant une concurrente de ces deux outils qu'une couche par-dessus : elle installe et gère Ollama pour les modèles de langage, ajoute un générateur d'images, la voix et des outils pour les documents, choisit les modèles selon ton matériel et réunit le tout dans une seule fenêtre. Si tu utilises déjà Ollama, Athena fonctionne avec la copie que tu as. Elle coûte $10 une seule fois ; Ollama et LM Studio sont gratuits. Si le chat est tout ce qu'il te faut, ils te suffisent. Un comparatif plus complet, avec d'autres outils, se trouve dans <a href="../lm-studio-ollama-alternatives/">les applications d'IA locale comparées</a>.</p>
