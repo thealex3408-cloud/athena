@@ -26,7 +26,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preload" href="../../../fonts/onest-latin.woff2" as="font" type="font/woff2" crossorigin>
 <style>@font-face{font-family:"Onest";font-style:normal;font-weight:400 700;font-display:swap;src:url(../../../fonts/onest-cyrillic-ext.woff2) format("woff2");unicode-range:U+0460-052F,U+1C80-1C8A,U+20B4,U+2DE0-2DFF,U+A640-A69F,U+FE2E-FE2F}@font-face{font-family:"Onest";font-style:normal;font-weight:400 700;font-display:swap;src:url(../../../fonts/onest-cyrillic.woff2) format("woff2");unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}@font-face{font-family:"Onest";font-style:normal;font-weight:400 700;font-display:swap;src:url(../../../fonts/onest-latin-ext.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF}@font-face{font-family:"Onest";font-style:normal;font-weight:400 700;font-display:swap;src:url(../../../fonts/onest-latin.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}</style>
-<script type="application/ld+json">[{"@context":"https://schema.org","@type":"Article","headline":"KI lokal auf dem Windows-PC nutzen: so geht es","description":"Was du brauchst, um KI auf dem eigenen Windows-PC zu nutzen: Hardware, Programme, Modelle und die Schritte – von Hand oder mit einem einzigen Installer.","dateModified":"2026-12-22","mainEntityOfPage":"https://athena.aegispocketlabs.com/de/guides/run-ai-locally-on-windows/","inLanguage":"de","image":"https://athena.aegispocketlabs.com/og.png","author":{"@type":"Organization","name":"Aegis Pocket Labs","url":"https://athena.aegispocketlabs.com/"},"publisher":{"@type":"Organization","name":"Aegis Pocket Labs","logo":{"@type":"ImageObject","url":"https://athena.aegispocketlabs.com/icon-512.png"}}},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Athena","item":"https://athena.aegispocketlabs.com/de/"},{"@type":"ListItem","position":2,"name":"Anleitungen","item":"https://athena.aegispocketlabs.com/de/guides/"},{"@type":"ListItem","position":3,"name":"KI lokal auf dem Windows-PC nutzen: so geht es","item":"https://athena.aegispocketlabs.com/de/guides/run-ai-locally-on-windows/"}]}]</script>
+<script type="application/ld+json">[{"@context":"https://schema.org","@type":"Article","headline":"KI lokal auf dem Windows-PC nutzen: so geht es","description":"Was du brauchst, um KI auf dem eigenen Windows-PC zu nutzen: Hardware, Programme, Modelle und die Schritte – von Hand oder mit einem einzigen Installer.","dateModified":"2026-12-28","mainEntityOfPage":"https://athena.aegispocketlabs.com/de/guides/run-ai-locally-on-windows/","inLanguage":"de","image":"https://athena.aegispocketlabs.com/og.png","author":{"@type":"Organization","name":"Aegis Pocket Labs","url":"https://athena.aegispocketlabs.com/"},"publisher":{"@type":"Organization","name":"Aegis Pocket Labs","logo":{"@type":"ImageObject","url":"https://athena.aegispocketlabs.com/icon-512.png"}}},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Athena","item":"https://athena.aegispocketlabs.com/de/"},{"@type":"ListItem","position":2,"name":"Anleitungen","item":"https://athena.aegispocketlabs.com/de/guides/"},{"@type":"ListItem","position":3,"name":"KI lokal auf dem Windows-PC nutzen: so geht es","item":"https://athena.aegispocketlabs.com/de/guides/run-ai-locally-on-windows/"}]}]</script>
 <style>
 :root{color-scheme:dark;--bg:#0d0d0f;--bg2:#121214;--card:#161618;--line:#27272c;--ink:#f3f1ee;--mute:#a9a6a1;--dim:#908d88;--ember:#f29a5c;--gold:#ffd9a8;--deep:#d9653a;--ok:#8fd49a}
 *{box-sizing:border-box;min-width:0}
@@ -113,6 +113,11 @@ table.cmp thead th:last-child{color:var(--gold)}
 .cta .pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:left top}
 @media(max-width:760px){.cta{grid-template-columns:1fr}.cta .pic{min-height:210px;border-left:0;border-top:1px solid #3a281b}}
 
+.cta .sure{margin:16px 0 0;font-size:14px;line-height:1.5;color:var(--mute)}
+.cta .sure a{color:var(--gold)}
+.langs{display:flex;flex-wrap:wrap;gap:4px 16px;margin-top:14px;font-size:14.5px}
+.langs a{color:var(--mute);padding:4px 0}.langs span{color:var(--ink);padding:4px 0}
+.shot img{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:16px}
 .more{margin-top:46px}
 .more>b{display:block;font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--dim);margin-bottom:12px}
 .more .g{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}
@@ -150,12 +155,13 @@ footer a{color:var(--mute)}
     <div class="crumbs"><a href="../../">Athena</a><span>/</span><a href="../">Anleitungen</a></div>
     <span class="tag">Anleitung</span>
     <h1>KI lokal auf dem Windows-PC nutzen: so geht es</h1>
-    <div class="byline"><span><svg><use href="#mark"/></svg>Aegis Pocket Labs, die Entwickler von Athena</span><span>Aktualisiert 2026-12-22</span><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>4 Min. Lesezeit</span></div>
+    <div class="byline"><span><svg><use href="#mark"/></svg>Aegis Pocket Labs, die Entwickler von Athena</span><span>Aktualisiert 2026-12-28</span><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>5 Min. Lesezeit</span></div>
+    <div class="langs" role="navigation" aria-label="Sprachen"><a href="../../../guides/run-ai-locally-on-windows/" hreflang="en" lang="en">English</a><a href="../../../ru/guides/run-ai-locally-on-windows/" hreflang="ru" lang="ru">Русский</a><a href="../../../es/guides/run-ai-locally-on-windows/" hreflang="es" lang="es">Español</a><span aria-current="page">Deutsch</span><a href="../../../fr/guides/run-ai-locally-on-windows/" hreflang="fr" lang="fr">Français</a></div>
   </div>
 </header>
 
 <div class="wrap">
-<div class="toc" role="navigation" aria-label="Auf dieser Seite"><b>Auf dieser Seite</b><ol><li><a href="#was-lokale-ki-bedeutet">Was „lokale KI“ bedeutet</a></li><li><a href="#welche-hardware-du-brauchst">Welche Hardware du brauchst</a></li><li><a href="#die-bausteine-einer-lokalen-ki">Die Bausteine einer lokalen KI</a></li><li><a href="#von-hand-einrichten-die-schritte">Von Hand einrichten: die Schritte</a></li><li><a href="#h-ufige-probleme-und-was-sie-bedeuten">Häufige Probleme und was sie bedeuten</a></li><li><a href="#ist-ein-lokales-modell-so-gut-wie-eines-aus-der-cloud">Ist ein lokales Modell so gut wie eines aus der Cloud?</a></li></ol></div>
+<div class="toc" role="navigation" aria-label="Auf dieser Seite"><b>Auf dieser Seite</b><ol><li><a href="#was-lokale-ki-bedeutet">Was „lokale KI“ bedeutet</a></li><li><a href="#welche-hardware-du-brauchst">Welche Hardware du brauchst</a></li><li><a href="#die-bausteine-einer-lokalen-ki">Die Bausteine einer lokalen KI</a></li><li><a href="#von-hand-einrichten-die-schritte">Von Hand einrichten: die Schritte</a></li><li><a href="#h-ufige-probleme-und-was-sie-bedeuten">Häufige Probleme und was sie bedeuten</a></li><li><a href="#der-kurze-weg-ein-installer">Der kurze Weg: ein Installer</a></li><li><a href="#ist-ein-lokales-modell-so-gut-wie-eines-aus-der-cloud">Ist ein lokales Modell so gut wie eines aus der Cloud?</a></li></ol></div>
 <article>
 <p class="lead">Ein leistungsfähiger KI-Assistent kann auf deinem eigenen Windows-PC laufen – ohne Abo, und nichts geht an einen Server. Diese Anleitung erklärt, was du dafür brauchst: die Hardware, die beteiligten Programme und die Schritte. Erst von Hand, dann auf dem kurzen Weg.</p>
 
@@ -215,6 +221,11 @@ footer a{color:var(--mute)}
 <li><b>Zu wenig Speicherplatz.</b> Prüf das Laufwerk, auf dem die Modelle landen, nicht nur das Systemlaufwerk.</li>
 </ul>
 
+<h2 id="der-kurze-weg-ein-installer">Der kurze Weg: ein Installer</h2>
+<p>Wir entwickeln Athena, eine Windows-App, die dir diese Schritte abnimmt. Sie prüft Grafikkarte, Speicher und Festplatte, markiert die Modelle, die gut laufen sollten, und installiert Ollama, ComfyUI, Sprache und Dokument-Werkzeuge hinter einem einzigen Chatfenster.</p>
+<p>Sie kostet einmalig $10, ist Closed Source und hat keine Testversion. Der Installer ist noch nicht digital signiert, Windows zeigt deshalb eventuell eine Warnung. Wenn dir die Schritte oben Spaß machen: Von Hand ist es kostenlos, und du bekommst ein ähnliches Ergebnis.</p>
+<p><a href="../../#devices">Läuft es auf meinem PC?</a> · <a href="../../#guide">Installation Schritt für Schritt</a></p>
+
 <h2 id="ist-ein-lokales-modell-so-gut-wie-eines-aus-der-cloud">Ist ein lokales Modell so gut wie eines aus der Cloud?</h2>
 <p>Für den Alltag – erklären, schreiben, zusammenfassen, übersetzen, Code, ein Foto oder ein Dokument lesen – sind aktuelle offene Modelle auf einer ordentlichen Grafikkarte gut und schnell. Bei den schwierigsten Denkaufgaben liegen die größten Cloud-Modelle noch vorn, und sie hängen nicht von deiner Hardware ab. Viele nutzen beides: lokal für alles Private und für den Alltag ohne Limit, die Cloud für das gelegentliche harte Problem.</p>
 
@@ -224,8 +235,9 @@ footer a{color:var(--mute)}
   <div class="t">
     <h2>Der kurze Weg: ein Installer</h2>
     <p>Athena richtet all das unter Windows für dich ein und bündelt es in einem einzigen Chatfenster.</p>
-    <ul><li><svg><use href="#ok"/></svg>Prüft deine Hardware und installiert passende Modelle</li><li><svg><use href="#ok"/></svg>Chat, Fotos, Bilder, Video, Musik, Sprache, Dokumente</li><li><svg><use href="#ok"/></svg>Läuft offline; kein Konto, nichts verlässt deinen PC</li><li><svg><use href="#ok"/></svg>Einmalig $10, kein Abo</li></ul>
-    <div class="row"><a class="btn buy" href="../../#buy">Athena kaufen · $10</a><a class="btn ghost" href="../../">So funktioniert es</a></div>
+    <ul><li><svg><use href="#ok"/></svg>Prüft deine Hardware und installiert passende Modelle</li><li><svg><use href="#ok"/></svg>Chat, Fotos, Sprache, Dokumente; Bilder, Musik und Video mit passender Grafikkarte</li><li><svg><use href="#ok"/></svg>Läuft offline; Chats bleiben auf deinem PC, Websuche nur, wenn du sie erlaubst</li><li><svg><use href="#ok"/></svg>Einmalig $10, kein Abo</li></ul>
+    <div class="row"><a class="btn buy" href="../../#buy">Athena kaufen · $10</a><a class="btn ghost" href="../../#devices">Läuft es auf meinem PC?</a></div>
+    <p class="sure">Wenn dein PC die Anforderungen erfüllt und wir Athena gemeinsam nicht zum Laufen bekommen, erhältst du den vollen Preis zurück: Schreib uns innerhalb von 14 Tagen. Der Installer ist noch nicht digital signiert, Windows zeigt deshalb eventuell eine Warnung. <a href="../../../terms/">Erstattungsbedingungen</a> · <a href="../../#guide">Installation Schritt für Schritt</a></p>
   </div>
   <div class="pic"><img src="../../../img/app-chat.jpg" alt="Athena beantwortet eine Frage mit Websuche auf einem Windows-PC" width="1200" height="750" loading="lazy"></div>
 </section>
