@@ -113,6 +113,11 @@ table.cmp thead th:last-child{color:var(--gold)}
 .cta .pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:left top}
 @media(max-width:760px){.cta{grid-template-columns:1fr}.cta .pic{min-height:210px;border-left:0;border-top:1px solid #3a281b}}
 
+.cta .sure{margin:16px 0 0;font-size:14px;line-height:1.5;color:var(--mute)}
+.cta .sure a{color:var(--gold)}
+.langs{display:flex;flex-wrap:wrap;gap:4px 16px;margin-top:14px;font-size:14.5px}
+.langs a{color:var(--mute);padding:4px 0}.langs span{color:var(--ink);padding:4px 0}
+.shot img{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:16px}
 .more{margin-top:46px}
 .more>b{display:block;font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--dim);margin-bottom:12px}
 .more .g{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}
@@ -151,6 +156,7 @@ footer a{color:var(--mute)}
     <span class="tag">Costes</span>
     <h1>IA sin suscripción: cuánto cuesta tu propio asistente y a qué renuncias</h1>
     <div class="byline"><span><svg><use href="#mark"/></svg>Aegis Pocket Labs, creadores de Athena</span><span>Actualizado 2026-12-26</span><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>4 min de lectura</span></div>
+    <div class="langs" role="navigation" aria-label="Idiomas"><a href="../../../guides/ai-without-subscription/" hreflang="en" lang="en">English</a><a href="../../../ru/guides/ai-without-subscription/" hreflang="ru" lang="ru">Русский</a><span aria-current="page">Español</span><a href="../../../de/guides/ai-without-subscription/" hreflang="de" lang="de">Deutsch</a><a href="../../../fr/guides/ai-without-subscription/" hreflang="fr" lang="fr">Français</a></div>
   </div>
 </header>
 
@@ -219,8 +225,9 @@ footer a{color:var(--mute)}
   <div class="t">
     <h2>El camino corto: un solo instalador</h2>
     <p>Athena lo configura todo por ti en Windows y lo reúne en una sola ventana de chat.</p>
-    <ul><li><svg><use href="#ok"/></svg>Revisa tu equipo e instala los modelos que le van bien</li><li><svg><use href="#ok"/></svg>Chat, fotos, imágenes, vídeo, música, voz, documentos</li><li><svg><use href="#ok"/></svg>Funciona sin internet; sin cuenta, nada sale de tu PC</li><li><svg><use href="#ok"/></svg>$10 una vez, sin suscripción</li></ul>
-    <div class="row"><a class="btn buy" href="../../#buy">Comprar Athena · $10</a><a class="btn ghost" href="../../">Mira cómo funciona</a></div>
+    <ul><li><svg><use href="#ok"/></svg>Revisa tu equipo e instala los modelos que le van bien</li><li><svg><use href="#ok"/></svg>Chat, fotos, voz y documentos; imágenes, música y vídeo con una tarjeta gráfica adecuada</li><li><svg><use href="#ok"/></svg>Funciona sin internet; los chats se quedan en tu PC y solo busca en la web si lo permites</li><li><svg><use href="#ok"/></svg>$10 una vez, sin suscripción</li></ul>
+    <div class="row"><a class="btn buy" href="../../#buy">Comprar Athena · $10</a><a class="btn ghost" href="../../#devices">¿Funcionará en mi PC?</a></div>
+    <p class="sure">Si tu PC cumple los requisitos y no conseguimos juntos que Athena funcione, te devolvemos todo el dinero: escríbenos en un plazo de 14 días. El instalador todavía no lleva firma digital, así que Windows puede mostrar un aviso. <a href="../../../terms/">Condiciones de reembolso</a> · <a href="../../#guide">Instalación paso a paso</a></p>
   </div>
   <div class="pic"><img src="../../../img/app-chat.jpg" alt="Athena responde a una pregunta con búsqueda web en un PC con Windows" width="1200" height="750" loading="lazy"></div>
 </section>
