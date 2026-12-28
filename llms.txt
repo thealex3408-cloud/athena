@@ -10,6 +10,8 @@
 ## Guides
 
 - [How to run AI locally on a Windows PC](https://athena.aegispocketlabs.com/guides/run-ai-locally-on-windows/): What you need to run AI on your own Windows computer: the hardware, the programs, the models, and the steps, by hand or with one installer.
+- [Can my PC run AI? Check it by graphics card and memory](https://athena.aegispocketlabs.com/guides/can-my-pc-run-ai/): Pick your graphics card and RAM and see what AI your own Windows PC can run: chat models, pictures, music and video, with download sizes. Nothing is sent anywhere.
+- [How fast is local AI? Our measurements on one home PC](https://athena.aegispocketlabs.com/guides/local-ai-speed-test/): Real speeds of local AI on one PC with 16 GB of video memory: Qwen 4, Qwen 3.8, Muse Glimmer and an 80B coding model, plus a video clip and a song.
 - [A local alternative to ChatGPT: your own AI chat on a PC, with no subscription](https://athena.aegispocketlabs.com/guides/local-chatgpt-alternative/): A fair comparison of a cloud chat like ChatGPT and an AI chat on your own PC: cost, privacy, quality, speed and limits, plus two ways to set one up.
 - [Best local AI models to run on your PC: text, images, video, music and voice](https://athena.aegispocketlabs.com/guides/top-local-neural-networks/): Which AI models you can install on your own PC and use offline: models for text, images, video, music and speech, and the programs that run them.
 - [The best local AI models for your graphics card: 4, 8, 12, 16 and 24 GB of video memory](https://athena.aegispocketlabs.com/guides/best-local-ai-models-by-vram/): Which open AI models to run on your own PC by the amount of video memory: picks for chat, reasoning and code at 4, 8, 12, 16 and 24 GB, as of December 2026.
