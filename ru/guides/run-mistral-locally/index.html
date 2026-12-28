@@ -113,6 +113,11 @@ table.cmp thead th:last-child{color:var(--gold)}
 .cta .pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:left top}
 @media(max-width:760px){.cta{grid-template-columns:1fr}.cta .pic{min-height:210px;border-left:0;border-top:1px solid #3a281b}}
 
+.cta .sure{margin:16px 0 0;font-size:14px;line-height:1.5;color:var(--mute)}
+.cta .sure a{color:var(--gold)}
+.langs{display:flex;flex-wrap:wrap;gap:4px 16px;margin-top:14px;font-size:14.5px}
+.langs a{color:var(--mute);padding:4px 0}.langs span{color:var(--ink);padding:4px 0}
+.shot img{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:16px}
 .more{margin-top:46px}
 .more>b{display:block;font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--dim);margin-bottom:12px}
 .more .g{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}
@@ -151,6 +156,7 @@ footer a{color:var(--mute)}
     <span class="tag">Инструкция</span>
     <h1>Как запустить Mistral на своём компьютере</h1>
     <div class="byline"><span><svg><use href="#mark"/></svg>Aegis Pocket Labs, разработчик Athena</span><span>Обновлено 2026-12-23</span><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>8 мин чтения</span></div>
+    <div class="langs" role="navigation" aria-label="Языки"><a href="../../../guides/run-mistral-locally/" hreflang="en" lang="en">English</a><span aria-current="page">Русский</span><a href="../../../es/guides/run-mistral-locally/" hreflang="es" lang="es">Español</a><a href="../../../de/guides/run-mistral-locally/" hreflang="de" lang="de">Deutsch</a><a href="../../../fr/guides/run-mistral-locally/" hreflang="fr" lang="fr">Français</a></div>
   </div>
 </header>
 
@@ -255,15 +261,16 @@ footer a{color:var(--mute)}
   <div class="t">
     <h2>Короткий путь: один установщик</h2>
     <p>Athena сама настроит всё это на Windows и соберёт в одном окне чата.</p>
-    <ul><li><svg><use href="#ok"/></svg>Проверяет железо и ставит модели, которые на нём пойдут</li><li><svg><use href="#ok"/></svg>Чат, фото, картинки, видео, музыка, голос, документы</li><li><svg><use href="#ok"/></svg>Работает без интернета; без аккаунта, ничего не уходит с ПК</li><li><svg><use href="#ok"/></svg>$10 один раз, без подписки</li></ul>
-    <div class="row"><a class="btn buy" href="../../#buy">Купить Athena · $10</a><a class="btn ghost" href="../../">Как это работает</a></div>
+    <ul><li><svg><use href="#ok"/></svg>Проверяет железо и ставит модели, которые на нём пойдут</li><li><svg><use href="#ok"/></svg>Чат, фото, голос, документы; картинки, музыка и видео — с подходящей видеокартой</li><li><svg><use href="#ok"/></svg>Работает без интернета; чаты остаются на ПК, поиск в сети — только с твоего разрешения</li><li><svg><use href="#ok"/></svg>$10 один раз, без подписки</li></ul>
+    <div class="row"><a class="btn buy" href="../../#buy">Купить Athena · $10</a><a class="btn ghost" href="../../#devices">Пойдёт ли на моём ПК?</a></div>
+    <p class="sure">Если ПК подходит по требованиям, а запустить Athena вместе с нами не получилось, вернём деньги полностью: напиши в течение 14 дней. Установщик пока без цифровой подписи, поэтому Windows может показать предупреждение. <a href="../../../terms/">Условия возврата</a> · <a href="../../#guide">Установка по шагам</a></p>
   </div>
   <div class="pic"><img src="../../../img/app-chat.jpg" alt="Athena отвечает на вопрос с поиском в интернете на компьютере с Windows" width="1200" height="750" loading="lazy"></div>
 </section>
 
 <div class="more">
 <b>Другие руководства</b>
-<div class="g"><a href="../run-phi-locally/">Как запустить Phi от Microsoft на своём компьютере или ноутбуке<small>8 мин чтения</small></a><a href="../run-stable-diffusion-flux-locally/">Как запустить Stable Diffusion и Flux на своём компьютере<small>7 мин чтения</small></a><a href="../local-ai-on-rtx-3060-4060-4070/">Какие нейросети потянет RTX 3060, 4060, 4070, 4090 и другие видеокарты<small>7 мин чтения</small></a><a href="../">Все руководства<small>Полный список</small></a></div>
+<div class="g"><a href="../run-llama-locally/">Как запустить Llama на своём компьютере<small>7 мин чтения</small></a><a href="../run-qwen-locally/">Как запустить Qwen на своём компьютере<small>8 мин чтения</small></a><a href="../run-phi-locally/">Как запустить Phi от Microsoft на своём компьютере или ноутбуке<small>8 мин чтения</small></a><a href="../local-ai-coding-assistant/">Локальный ИИ для программирования: помощник по коду на своём ПК<small>6 мин чтения</small></a><a href="../local-ai-on-rtx-3060-4060-4070/">Какие нейросети потянет RTX 3060, 4060, 4070, 4090 и другие видеокарты<small>7 мин чтения</small></a><a href="../local-ai-russian-language/">Какая локальная нейросеть лучше понимает русский язык<small>4 мин чтения</small></a><a href="../">Все руководства<small>Полный список</small></a></div>
 </div>
 </div>
 
